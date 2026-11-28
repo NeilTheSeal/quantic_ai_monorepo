@@ -172,6 +172,8 @@ git config core.hooksPath .githooks
 git -C browser_extensions/sync_server config core.hooksPath .githooks
 git -C browser_extensions/repo_watch config core.hooksPath .githooks
 git -C web_apps/anthropic_personal_chat config core.hooksPath .githooks
+git -C projects/project_2_web_application_and_interface_design/frontend config core.hooksPath .githooks
+git -C projects/project_2_web_application_and_interface_design/backend config core.hooksPath .githooks
 ```
 
 ### Shared config in nested repos

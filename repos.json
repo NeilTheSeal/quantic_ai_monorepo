@@ -80,6 +80,30 @@
         }
       },
       "auto-pull": true
+    },
+    {
+      "name": "quantic-web-app-interface-design-frontend",
+      "path": "projects/project_2_web_application_and_interface_design/frontend",
+      "branch": "main",
+      "remotes": {
+        "origin": {
+          "fetch": "https://github.com/NeilTheSeal/quantic-web-app-interface-design-frontend.git",
+          "push": "https://github.com/NeilTheSeal/quantic-web-app-interface-design-frontend.git"
+        }
+      },
+      "auto-pull": true
+    },
+    {
+      "name": "quantic-web-app-interface-design-backend",
+      "path": "projects/project_2_web_application_and_interface_design/backend",
+      "branch": "main",
+      "remotes": {
+        "origin": {
+          "fetch": "https://github.com/NeilTheSeal/quantic-web-app-interface-design-backend.git",
+          "push": "https://github.com/NeilTheSeal/quantic-web-app-interface-design-backend.git"
+        }
+      },
+      "auto-pull": true
     }
   ]
 }
