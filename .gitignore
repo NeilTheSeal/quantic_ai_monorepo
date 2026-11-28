@@ -27,6 +27,9 @@ browser_extensions/repo_watch/
 web_apps/anthropic_personal_chat/
 web_apps/groq-local-proxy
 
+projects/project_2_web_application_and_interface_design/frontend/
+projects/project_2_web_application_and_interface_design/backend/
+
 **/.DS_Store
 
 # Saved Quantic pages and API responses (course content, user ids): never publish
