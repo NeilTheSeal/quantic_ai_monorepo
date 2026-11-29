@@ -137,7 +137,7 @@ only needs an email address, so the name is empty.
 
 ## 9. Reservations (4:45 to 6:30)
 
-[The reservations tab prepared earlier, with `<DATE>` already chosen]
+[The reservations tab prepared earlier]
 
 The reservation form asks for a time slot, the number of guests, a name, an email address and an
 optional phone number. Picking a date loads live availability from the API. Seatings run every
@@ -225,7 +225,7 @@ notes, and links to the live site. Thanks for watching.
 
 ## Appendix: queries
 
-Paste these into `heroku pg:psql`. Replace `<DATE>` with the demo date.
+Paste these into `heroku pg:psql`.
 
 ```sql
 -- Newest customers (section 8, and section 9 at the end)
@@ -238,6 +238,6 @@ FROM reservations ORDER BY created_at DESC LIMIT 3;
 
 -- Tables booked per seating on the demo date (section 9)
 SELECT time_slot, count(*) AS tables_booked
-FROM reservations WHERE time_slot::date = '<DATE>'
+FROM reservations WHERE time_slot::date = '2026-11-29'
 GROUP BY time_slot ORDER BY time_slot;
 ```
