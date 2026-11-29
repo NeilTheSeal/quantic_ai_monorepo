@@ -104,6 +104,18 @@
         }
       },
       "auto-pull": true
+    },
+    {
+      "name": "quantic-web-app-interface-design-submission",
+      "path": "projects/project_2_web_application_and_interface_design/submission",
+      "branch": "main",
+      "remotes": {
+        "origin": {
+          "fetch": "https://github.com/NeilTheSeal/quantic-web-app-interface-design.git",
+          "push": "https://github.com/NeilTheSeal/quantic-web-app-interface-design.git"
+        }
+      },
+      "auto-pull": true
     }
   ]
 }
