@@ -80,8 +80,9 @@ no real fix, and then say why in the comment.
     Prettier ignore them.
   - `tampermonkey/course_summarize/` is a tracked TypeScript + Python project, not a nested repo,
     with its own CLAUDE.md, `.venv`, and `node_modules/`.
-- `scripts/` — repo maintenance: `pull-all`, `fetch-all`, `sync-shared-files`, the three
-  `*-check-all` scripts, `summarize-courses`.
+- `scripts/` — repo maintenance: `pull-all`, `fetch-all`, `install-all` (toolchain check and
+  dependency install in every project), `sync-shared-files`, the three `*-check-all` scripts,
+  `summarize-courses`.
 - `.claude/` — rules, skills, agents, hooks, settings. `.github/copilot-instructions.md` points
   Copilot here; both tools read this file.
 - Put new lesson work under its course folder. Run `/new-lesson` to scaffold one.
@@ -95,7 +96,8 @@ don't look for a way around it. Read-only commands (`git status`, `git diff`, `g
 `git blame`, `gh pr view`) are fine and encouraged. The rule covers every nested repo too.
 
 Some repo scripts write git state, so leave them to Neil: `scripts/pull-all` (clones and
-fast-forwards) and `scripts/fetch-all` (fetches, and fast-forwards repos marked `auto-pull`).
+fast-forwards), `scripts/fetch-all` (fetches, and fast-forwards repos marked `auto-pull`), and
+`scripts/install-all --pull` (runs `pull-all` first; plain `install-all` leaves git alone).
 `scripts/fetch-all --no-fetch --pretty` is the read-only report of every repo's sync state, and
 `scripts/sync-shared-files --check` is the read-only form of that script.
 

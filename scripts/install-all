@@ -1,0 +1,473 @@
+#!/usr/bin/env python3
+"""Check the Node and Python toolchains, then install the dependencies of every project.
+
+Run it after pulling version bumps made on another machine.
+
+    install-all                       check, then install everything
+    install-all --dry-run             check and show what would run
+    install-all --pull                run scripts/pull-all first
+    install-all --install-toolchains  install a missing Node (nvm) or Python (pyenv) pin
+    install-all -v                    stream installer output instead of showing it on failure
+    install-all PATH...               only the projects at or under these paths
+
+Pins: Node is the exact `engines.node` in the root package.json, Python is the root
+.python-version. Every project is checked against them: `engines.node`, `.nvmrc` (major or
+exact), the `@types/node` major, and `.python-version`. Repos from repos.json that are not cloned
+or are behind upstream (as of the last fetch; this never fetches) are reported too.
+
+Exit code: 0 all installed with no warnings; 1 a warning above (pin mismatch, repo missing or
+behind), a missing toolchain, or a failed install, though the other installs still run; 2 bad
+usage, a path filter that matches no project, or root pins that are not exact x.y.z.
+
+`--pull` runs scripts/pull-all, which clones and fast-forwards; without it nothing touches git.
+
+Toolchains: the first interpreter that reports the exact pin wins. Node: `node` on PATH, then
+nvm's install of the pin (used for this run even when your shell has another version active).
+Python: pyenv's install of the pin, then `python3.<minor>`, then `python3`.
+
+Projects are discovered like the *-check-all scripts, skipping node_modules, .venv, sync_files,
+the new-project templates, and the submission snapshot:
+
+    Node    package.json + package-lock.json  ->  npm ci (exact lockfile, clean node_modules)
+    Python  .python-version + requirements.txt ->  .venv rebuilt if its Python is not the pin,
+            then pip install --upgrade -r requirements-dev.txt (or requirements.txt)
+
+Python has no lockfile here and requirements use `>=` floors, so pip upgrades each listed
+package to its latest release. Node installs exactly what package-lock.json records.
+
+Only the standard library is used, so this runs with any Python 3.11+ before a venv exists.
+"""
+
+from __future__ import annotations
+
+import argparse
+import io
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+from dataclasses import dataclass
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+PRUNE = {
+    "node_modules",
+    ".venv",
+    ".git",
+    "dist",
+    "build",
+    "sync_files",
+    "templates",
+    ".mypy_cache",
+    ".ruff_cache",
+    ".pytest_cache",
+}
+# Rebuilt from the frontend and backend repos by its own script; never installed here.
+SNAPSHOT = ROOT / "projects" / "project_2_web_application_and_interface_design" / "submission"
+SEMVER = re.compile(r"^\d+\.\d+\.\d+$")
+
+
+@dataclass(slots=True)
+class Report:
+    problems: list[str]
+    failures: list[str]
+
+    def problem(self, message: str) -> None:
+        self.problems.append(message)
+        print(f"\033[1;33mwarn\033[0m {message}", file=sys.stderr)
+
+
+@dataclass(slots=True, frozen=True)
+class Step:
+    label: str
+    cwd: Path
+    argv: list[str]
+
+
+def rel(path: Path) -> str:
+    return "." if path == ROOT else str(path.relative_to(ROOT))
+
+
+def discover() -> tuple[list[Path], list[Path]]:
+    """Node and Python project directories, root first, then sorted."""
+    node: list[Path] = []
+    python: list[Path] = []
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        here = Path(dirpath)
+        dirnames[:] = sorted(d for d in dirnames if d not in PRUNE and here / d != SNAPSHOT)
+        files = set(filenames)
+        if {"package.json", "package-lock.json"} <= files:
+            node.append(here)
+        if {".python-version", "requirements.txt"} <= files:
+            python.append(here)
+    return node, python
+
+
+def selected(dirs: list[Path], filters: list[Path]) -> list[Path]:
+    if not filters:
+        return dirs
+    return [d for d in dirs if any(d == f or f in d.parents for f in filters)]
+
+
+def read_json(path: Path) -> dict[str, object]:
+    with path.open(encoding="utf-8") as f:
+        data = json.load(f)
+    if not isinstance(data, dict):
+        raise ValueError(f"{path}: expected a JSON object")
+    return data
+
+
+def engines_node(package: dict[str, object]) -> str | None:
+    engines = package.get("engines")
+    if isinstance(engines, dict):
+        value = engines.get("node")
+        return value if isinstance(value, str) else None
+    return None
+
+
+def types_node_range(package: dict[str, object]) -> str | None:
+    for group in ("devDependencies", "dependencies"):
+        deps = package.get(group)
+        if isinstance(deps, dict):
+            value = deps.get("@types/node")
+            if isinstance(value, str):
+                return value
+    return None
+
+
+def check_specs(
+    node_dirs: list[Path], python_dirs: list[Path], node_pin: str, py_pin: str, report: Report
+) -> None:
+    major = node_pin.split(".")[0]
+    for d in node_dirs:
+        package = read_json(d / "package.json")
+        engine = engines_node(package)
+        if engine != node_pin:
+            report.problem(f"{rel(d)}: engines.node is {engine!r}, root pins {node_pin}")
+        nvmrc = d / ".nvmrc"
+        if nvmrc.is_file():
+            value = nvmrc.read_text(encoding="utf-8").strip().removeprefix("v")
+            if value not in (major, node_pin):
+                report.problem(f"{rel(d)}: .nvmrc is {value!r}, expected {major} or {node_pin}")
+        types = types_node_range(package)
+        if types is not None:
+            found = re.search(r"\d+", types)
+            if found is None or found.group() != major:
+                report.problem(f"{rel(d)}: @types/node is {types!r}, expected ^{major}")
+    for d in python_dirs:
+        value = (d / ".python-version").read_text(encoding="utf-8").strip()
+        if value != py_pin:
+            report.problem(f"{rel(d)}: .python-version is {value!r}, root pins {py_pin}")
+
+
+def version_of(argv: list[str]) -> str | None:
+    try:
+        out = subprocess.run(argv, capture_output=True, text=True, timeout=30, check=True)
+    # Separate clauses: ruff's py315 target would strip the parentheses from a tuple, and the
+    # bare form needs Python 3.14, but this script runs on any system python3.
+    except OSError:
+        return None
+    except subprocess.SubprocessError:
+        return None
+    return out.stdout.strip().removeprefix("v") or None
+
+
+def nvm_dir() -> Path:
+    return Path(os.environ.get("NVM_DIR") or Path.home() / ".nvm")
+
+
+def find_node(pin: str) -> Path | None:
+    """Directory holding the pinned `node` and `npm`."""
+    candidates: list[Path] = []
+    on_path = shutil.which("node")
+    if on_path:
+        candidates.append(Path(on_path).parent)
+    candidates.append(nvm_dir() / "versions" / "node" / f"v{pin}" / "bin")
+    for bindir in candidates:
+        if (bindir / "npm").exists() and version_of([str(bindir / "node"), "--version"]) == pin:
+            return bindir
+    return None
+
+
+def find_python(pin: str) -> Path | None:
+    candidates: list[str] = []
+    if shutil.which("pyenv"):
+        prefix = version_of(["pyenv", "prefix", pin])
+        if prefix:
+            candidates.append(str(Path(prefix) / "bin" / "python3"))
+    minor = ".".join(pin.split(".")[:2])
+    for name in (f"python{minor}", "python3"):
+        found = shutil.which(name)
+        if found:
+            candidates.append(found)
+    probe = "import platform; print(platform.python_version())"
+    for exe in candidates:
+        if version_of([exe, "-c", probe]) == pin:
+            return Path(exe)
+    return None
+
+
+def install_node(pin: str) -> None:
+    script = nvm_dir() / "nvm.sh"
+    if not script.is_file():
+        print(f"     nvm not found at {script}; install Node {pin} yourself", file=sys.stderr)
+        return
+    subprocess.run(["bash", "-c", '. "$1" && nvm install "$2"', "_", str(script), pin], check=False)
+
+
+def install_python(pin: str) -> None:
+    if not shutil.which("pyenv"):
+        print(f"     pyenv not on PATH; install Python {pin} yourself", file=sys.stderr)
+        return
+    subprocess.run(["pyenv", "install", "--skip-existing", pin], check=False)
+
+
+def resolve_toolchains(
+    node_pin: str, py_pin: str, need_node: bool, need_python: bool, args: argparse.Namespace
+) -> tuple[Path | None, Path | None]:
+    node_bin: Path | None = None
+    python: Path | None = None
+    if need_node:
+        node_bin = find_node(node_pin)
+        if node_bin is None and args.install_toolchains and not args.dry_run:
+            install_node(node_pin)
+            node_bin = find_node(node_pin)
+        if node_bin is None:
+            active = version_of(["node", "--version"]) or "none"
+            print(
+                f"FAIL node: need {node_pin}, active is {active}. "
+                f"Run `nvm install {node_pin} && nvm alias default {node_pin}` "
+                "or pass --install-toolchains. Skipping Node projects.",
+                file=sys.stderr,
+            )
+        else:
+            note = ""
+            if shutil.which("node") != str(node_bin / "node"):
+                note = f"  (not active in your shell: `nvm use {node_pin}`)"
+            print(f"ok   node {node_pin}: {node_bin / 'node'}{note}")
+    if need_python:
+        python = find_python(py_pin)
+        if python is None and args.install_toolchains and not args.dry_run:
+            install_python(py_pin)
+            python = find_python(py_pin)
+        if python is None:
+            print(
+                f"FAIL python: no {py_pin} interpreter found. "
+                f"Run `pyenv install {py_pin}` or pass --install-toolchains. "
+                "Skipping Python projects.",
+                file=sys.stderr,
+            )
+        else:
+            print(f"ok   python {py_pin}: {python}")
+    return node_bin, python
+
+
+def warn_git_state(report: Report) -> None:
+    """Missing or behind repos, from refs already fetched. Read-only: never fetches."""
+    manifest = read_json(ROOT / "repos.json")
+    repos = manifest.get("repositories")
+    if not isinstance(repos, list):
+        return
+    for repo in repos:
+        if not isinstance(repo, dict) or not isinstance(repo.get("path"), str):
+            continue
+        path = (ROOT / repo["path"]).resolve()
+        if not (path / ".git").exists():
+            report.problem(f"{rel(path)}: not cloned (run scripts/pull-all)")
+            continue
+        counts = subprocess.run(
+            ["git", "-C", str(path), "rev-list", "--count", "HEAD..@{upstream}"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        behind = counts.stdout.strip()
+        if counts.returncode == 0 and behind not in ("", "0"):
+            report.problem(
+                f"{rel(path)}: {behind} commit(s) behind upstream as of the last fetch "
+                "(run scripts/pull-all, or pass --pull)"
+            )
+
+
+def run_step(step: Step, env: dict[str, str], args: argparse.Namespace, report: Report) -> bool:
+    shown = " ".join(step.argv)
+    if args.dry_run:
+        print(f"     {step.label}: would run `{shown}`")
+        return True
+    start = time.monotonic()
+    if args.verbose:
+        print(f"---- {step.label}: {shown}", flush=True)
+        result = subprocess.run(step.argv, cwd=step.cwd, env=env, text=True, check=False)
+        output = ""
+    else:
+        result = subprocess.run(
+            step.argv,
+            cwd=step.cwd,
+            env=env,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        output = result.stdout + result.stderr
+    elapsed = time.monotonic() - start
+    if result.returncode == 0:
+        print(f"\033[1;32mok\033[0m   {step.label}: {shown} ({elapsed:.0f}s)")
+        return True
+    print(f"\033[1;31mFAIL\033[0m {step.label}: {shown} (exit {result.returncode})")
+    for line in output.rstrip().splitlines():
+        print(f"     {line}")
+    report.failures.append(step.label)
+    return False
+
+
+def install_node_projects(
+    dirs: list[Path], node_bin: Path, args: argparse.Namespace, report: Report
+) -> None:
+    env = dict(os.environ, PATH=f"{node_bin}{os.pathsep}{os.environ.get('PATH', '')}")
+    for d in dirs:
+        argv = [str(node_bin / "npm"), "ci", "--no-audit", "--no-fund"]
+        run_step(Step(rel(d), d, argv), env, args, report)
+
+
+def venv_python_version(venv: Path) -> str | None:
+    exe = venv / "bin" / "python"
+    if not exe.exists():
+        return None
+    return version_of([str(exe), "-c", "import platform; print(platform.python_version())"])
+
+
+def install_python_projects(
+    dirs: list[Path], python: Path, py_pin: str, args: argparse.Namespace, report: Report
+) -> None:
+    env = dict(os.environ)
+    env.pop("VIRTUAL_ENV", None)
+    env["PIP_DISABLE_PIP_VERSION_CHECK"] = "1"
+    for d in dirs:
+        label = rel(d)
+        venv = d / ".venv"
+        reason: str | None = None
+        if not (venv / "bin" / "python").exists():
+            reason = "missing" if not venv.exists() else "missing bin/python"
+        else:
+            current = venv_python_version(venv)
+            if current is None:
+                # A probe that fails or times out says nothing about the version; don't wipe a
+                # venv that may be fine.
+                print(f"\033[1;31mFAIL\033[0m {label}: .venv/bin/python did not report a version")
+                report.failures.append(label)
+                continue
+            if current != py_pin:
+                reason = f"Python {current}"
+        if reason is not None:
+            if args.dry_run:
+                print(f"     {label}: .venv is {reason}; would recreate it with {python}")
+            else:
+                print(f"     {label}: .venv is {reason}; recreating with Python {py_pin}")
+                try:
+                    if venv.is_symlink() or venv.is_file():
+                        venv.unlink()
+                    elif venv.exists():
+                        shutil.rmtree(venv)
+                except OSError as exc:
+                    print(f"\033[1;31mFAIL\033[0m {label}: could not remove .venv: {exc}")
+                    report.failures.append(label)
+                    continue
+            create = Step(label, d, [str(python), "-m", "venv", ".venv"])
+            if not run_step(create, env, args, report):
+                continue
+        req = "requirements.txt"
+        if (d / "requirements-dev.txt").is_file():
+            req = "requirements-dev.txt"
+        pip = [".venv/bin/python", "-m", "pip", "install", "--upgrade"]
+        if run_step(Step(label, d, [*pip, "pip"]), env, args, report):
+            run_step(Step(label, d, [*pip, "-r", req]), env, args, report)
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        prog="install-all",
+        description="Check Node/Python pins, then install every project's dependencies.",
+    )
+    parser.add_argument("paths", nargs="*", type=Path, help="limit to projects under these paths")
+    parser.add_argument("--dry-run", action="store_true", help="check and print, install nothing")
+    parser.add_argument("--pull", action="store_true", help="run scripts/pull-all first")
+    parser.add_argument(
+        "--install-toolchains",
+        action="store_true",
+        help="install a missing Node pin with nvm or Python pin with pyenv",
+    )
+    parser.add_argument("-v", "--verbose", action="store_true", help="stream installer output")
+    return parser.parse_args()
+
+
+def main() -> int:
+    # Keep stdout and stderr in order when piped (stdout is block-buffered off a terminal).
+    if isinstance(sys.stdout, io.TextIOWrapper):
+        sys.stdout.reconfigure(line_buffering=True)
+    args = parse_args()
+    filters = [p.resolve() for p in args.paths]
+    for f in filters:
+        if not f.is_dir() or not f.is_relative_to(ROOT):
+            print(f"install-all: {f} is not a directory in this repo", file=sys.stderr)
+            return 2
+
+    if args.pull:
+        pull = [str(ROOT / "scripts" / "pull-all"), *(["--dry-run"] if args.dry_run else [])]
+        if subprocess.run(pull, check=False).returncode != 0:
+            print("install-all: pull-all failed; fix that first", file=sys.stderr)
+            return 1
+
+    report = Report(problems=[], failures=[])
+    warn_git_state(report)
+
+    node_pin = engines_node(read_json(ROOT / "package.json")) or ""
+    py_pin = (ROOT / ".python-version").read_text(encoding="utf-8").strip()
+    if not SEMVER.match(node_pin) or not SEMVER.match(py_pin):
+        print(
+            f"install-all: root pins must be exact x.y.z (node {node_pin!r}, python {py_pin!r})",
+            file=sys.stderr,
+        )
+        return 2
+
+    all_node, all_python = discover()
+    check_specs(all_node, all_python, node_pin, py_pin, report)
+    node_dirs = selected(all_node, filters)
+    python_dirs = selected(all_python, filters)
+    if filters and not node_dirs and not python_dirs:
+        names = ", ".join(rel(f) for f in filters)
+        print(f"install-all: no Node or Python projects under {names}", file=sys.stderr)
+        return 2
+
+    node_bin, python = resolve_toolchains(
+        node_pin, py_pin, bool(node_dirs), bool(python_dirs), args
+    )
+    if node_dirs and node_bin is None:
+        report.failures.append("node toolchain")
+    if python_dirs and python is None:
+        report.failures.append("python toolchain")
+
+    if node_bin is not None and node_dirs:
+        print(f"\n== Node projects ({len(node_dirs)})")
+        install_node_projects(node_dirs, node_bin, args, report)
+    if python is not None and python_dirs:
+        print(f"\n== Python projects ({len(python_dirs)})")
+        install_python_projects(python_dirs, python, py_pin, args, report)
+
+    print()
+    if report.failures:
+        print(f"install-all: failed: {', '.join(report.failures)}", file=sys.stderr)
+    if report.problems:
+        print(f"install-all: {len(report.problems)} warning(s) above", file=sys.stderr)
+    if not report.failures and not report.problems:
+        if args.dry_run:
+            print("install-all: pins and toolchains are in step (dry run, nothing installed)")
+        else:
+            print("install-all: everything is on the pinned versions and installed")
+    return 1 if report.failures or report.problems else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

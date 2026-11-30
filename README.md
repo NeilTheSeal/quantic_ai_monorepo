@@ -195,7 +195,13 @@ scripts/pull-all --dry-run   # show what would be cloned or fetched
 scripts/pull-all
 ```
 
-A fresh clone has no dependencies installed. Install them in each project you plan to work on:
+A fresh clone has no dependencies installed. [scripts/install-all](scripts/install-all) installs
+them in every project, and is also the way to catch up after pulling version bumps made on
+another machine. It checks that the active Node and Python match the pins (`--install-toolchains`
+installs a missing one with nvm or pyenv) and that every project agrees with them, then runs
+`npm ci` in each Node project and `pip install --upgrade -r` in each Python project's `.venv`,
+rebuilding a venv whose Python is not the pin. `--dry-run` shows the plan; `--pull` runs
+`pull-all` first. To install one project by hand instead:
 
 - Node projects: `npm ci` in the project folder.
 - Python projects: `python -m venv .venv` in the project folder (its `.python-version` selects
@@ -298,6 +304,7 @@ terminal `PATH`.
 | [pull-all](scripts/pull-all)                   | Clones missing repos from `repos.json` and fast-forwards `main` in each               |
 | [fetch-all](scripts/fetch-all)                 | Fetches every repo and prints its sync state as JSON; fast-forwards `auto-pull` repos |
 | [sync-shared-files](scripts/sync-shared-files) | Copies the shared config files into the nested repos; `--check` lists stale copies    |
+| [install-all](scripts/install-all)             | Checks the Node and Python pins, then installs every project's dependencies           |
 | [type-check-all](scripts/type-check-all)       | Runs `tsc` or mypy in every project                                                   |
 | [lint-check-all](scripts/lint-check-all)       | Runs ESLint or `ruff check` in every project                                          |
 | [format-check-all](scripts/format-check-all)   | Runs Prettier or `ruff format --check` in every project                               |
