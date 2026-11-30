@@ -1,4 +1,5 @@
-// Answer key for ungraded lessons, built from each frame's `tutor_bot_description`.
+// Answer key for ungraded lessons, built from each frame's `tutor_bot_description`, or from
+// its components when the API leaves that out.
 //
 // Graded content is excluded: a lesson goes in only when the API says `assessment: false` and
 // `test: false` and its course isn't an `exam`. A missing flag counts as graded. As a second
@@ -78,6 +79,106 @@ function readFrame(description: JsonObject): FrameKey {
   return { instructions: text(description.instructions), challenges, highlightIds };
 }
 
+/** Last segment of a `ComponentizedFrame.X` type. */
+function componentType(component: JsonObject): string {
+  return typeof component.component_type === "string"
+    ? (component.component_type.split(".").at(-1) ?? "")
+    : "";
+}
+
+function stringArray(value: unknown): string[] {
+  return Array.isArray(value) ? value.filter((v): v is string => typeof v === "string") : [];
+}
+
+/**
+ * The same key, read from the frame's component graph. Some lessons arrive without
+ * `tutor_bot_description`; their answers are only here:
+ * `Challenges.challenge_ids` → challenge → `validator_id` → `ChallengeValidator`
+ * → `expected_answer_matcher_ids` → `SimilarToSelectableAnswer` (an answer button) or
+ * `MatchesExpectedText` (a typed answer).
+ */
+export function readFrameComponents(rawComponents: unknown): FrameKey {
+  const byId = new Map<string, JsonObject>();
+  for (const component of Array.isArray(rawComponents) ? rawComponents : []) {
+    if (isObject(component) && typeof component.id === "string") {
+      byId.set(component.id, component);
+    }
+  }
+  const textOf = (id: unknown): string | null => {
+    if (typeof id !== "string") return null;
+    const component = byId.get(id);
+    return component === undefined ? null : text(component.text);
+  };
+
+  // Card prompts by challenge id: tiles, matching buttons, and "this or that" cards (an
+  // overlay whose text is the prompt, holding the challenge's blank).
+  const prompts = new Map<string, string>();
+  for (const component of byId.values()) {
+    const type = componentType(component);
+    if (type === "TilePrompt" || type === "MatchingChallengeButton") {
+      const prompt = textOf(component.text_id);
+      if (typeof component.challenge_id === "string" && prompt !== null) {
+        prompts.set(component.challenge_id, prompt);
+      }
+    } else if (type === "InteractiveCards") {
+      for (const overlayId of stringArray(component.overlay_ids)) {
+        const overlay = byId.get(overlayId);
+        const prompt = overlay === undefined ? null : textOf(overlay.text_id);
+        if (overlay === undefined || prompt === null) continue;
+        for (const blankId of stringArray(overlay.overlay_component_ids)) {
+          const challengeId = byId.get(blankId)?.challenge_id;
+          if (typeof challengeId === "string") prompts.set(challengeId, prompt);
+        }
+      }
+    }
+  }
+
+  const challenges: ChallengeKey[] = [];
+  const correctIn = new Map<string, number>();
+  const seenIn = new Map<string, number>();
+  const challengeIds = [...byId.values()]
+    .filter((component) => componentType(component) === "Challenges")
+    .flatMap((component) => stringArray(component.challenge_ids));
+
+  for (const challengeId of challengeIds) {
+    const challenge = byId.get(challengeId);
+    if (challenge === undefined) continue;
+    const validator = byId.get(
+      typeof challenge.validator_id === "string" ? challenge.validator_id : "",
+    );
+    const correct: string[] = [];
+    const correctIds = new Set<string>();
+    for (const matcherId of stringArray(validator?.expected_answer_matcher_ids)) {
+      const matcher = byId.get(matcherId);
+      if (matcher === undefined) continue;
+      const type = componentType(matcher);
+      if (type === "MatchesExpectedText") {
+        const typed = text(matcher.expectedText);
+        if (typed !== null) correct.push(unescapeAnswer(typed));
+      } else if (type === "SimilarToSelectableAnswer" && typeof matcher.answer_id === "string") {
+        correctIds.add(matcher.answer_id);
+      }
+    }
+    // Every answer the challenge offers, in button order, so ids shared across cards can be
+    // counted and the panel lists answers in the order they appear.
+    const listId = challenge.answer_list_id;
+    const offered = new Set(
+      stringArray(typeof listId === "string" ? byId.get(listId)?.answer_ids : undefined),
+    );
+    for (const id of correctIds) offered.add(id);
+    for (const id of offered) {
+      seenIn.set(id, (seenIn.get(id) ?? 0) + 1);
+      if (!correctIds.has(id)) continue;
+      correctIn.set(id, (correctIn.get(id) ?? 0) + 1);
+      correct.push(textOf(byId.get(id)?.text_id) ?? "(image answer)");
+    }
+    if (correct.length > 0) challenges.push({ prompt: prompts.get(challengeId) ?? null, correct });
+  }
+
+  const highlightIds = [...correctIn].filter(([id, n]) => seenIn.get(id) === n).map(([id]) => id);
+  return { instructions: null, challenges, highlightIds };
+}
+
 /** Answer keys for the ungraded lessons with content in a lesson_streams body. */
 export function buildAnswerKey(body: unknown): AnswerKey {
   const result: AnswerKey = { keys: new Map(), gradedFrameIds: [] };
@@ -97,8 +198,9 @@ export function buildAnswerKey(body: unknown): AnswerKey {
           continue;
         }
         const description = frame.tutor_bot_description;
-        if (!isObject(description)) continue;
-        const frameKey = readFrame(description);
+        const frameKey = isObject(description)
+          ? readFrame(description)
+          : readFrameComponents(frame.components);
         if (frameKey.challenges.length > 0) result.keys.set(frame.id, frameKey);
       }
     }

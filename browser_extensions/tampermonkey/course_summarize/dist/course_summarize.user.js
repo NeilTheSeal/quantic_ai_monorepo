@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Quantic Course Capture
 // @namespace    http://tampermonkey.net
-// @version      0.2.1
+// @version      0.2.2
 // @description  Captures Quantic lesson content from the app's API and uploads it to the WebDAV sync server for later summarization.
 // @author       Neil Hendren
 // @updateURL    https://raw.githubusercontent.com/NeilTheSeal/quantic_ai_monorepo/refs/heads/main/browser_extensions/tampermonkey/course_summarize/dist/course_summarize.user.js
@@ -264,6 +264,83 @@
     const highlightIds = [...correctIn].filter(([id, n]) => seenIn.get(id) === n).map(([id]) => id);
     return { instructions: text(description.instructions), challenges, highlightIds };
   }
+  function componentType(component) {
+    return typeof component.component_type === "string" ? component.component_type.split(".").at(-1) ?? "" : "";
+  }
+  function stringArray(value) {
+    return Array.isArray(value) ? value.filter((v) => typeof v === "string") : [];
+  }
+  function readFrameComponents(rawComponents) {
+    const byId = /* @__PURE__ */ new Map();
+    for (const component of Array.isArray(rawComponents) ? rawComponents : []) {
+      if (isObject2(component) && typeof component.id === "string") {
+        byId.set(component.id, component);
+      }
+    }
+    const textOf = (id) => {
+      if (typeof id !== "string") return null;
+      const component = byId.get(id);
+      return component === void 0 ? null : text(component.text);
+    };
+    const prompts = /* @__PURE__ */ new Map();
+    for (const component of byId.values()) {
+      const type = componentType(component);
+      if (type === "TilePrompt" || type === "MatchingChallengeButton") {
+        const prompt = textOf(component.text_id);
+        if (typeof component.challenge_id === "string" && prompt !== null) {
+          prompts.set(component.challenge_id, prompt);
+        }
+      } else if (type === "InteractiveCards") {
+        for (const overlayId of stringArray(component.overlay_ids)) {
+          const overlay = byId.get(overlayId);
+          const prompt = overlay === void 0 ? null : textOf(overlay.text_id);
+          if (overlay === void 0 || prompt === null) continue;
+          for (const blankId of stringArray(overlay.overlay_component_ids)) {
+            const challengeId = byId.get(blankId)?.challenge_id;
+            if (typeof challengeId === "string") prompts.set(challengeId, prompt);
+          }
+        }
+      }
+    }
+    const challenges = [];
+    const correctIn = /* @__PURE__ */ new Map();
+    const seenIn = /* @__PURE__ */ new Map();
+    const challengeIds = [...byId.values()].filter((component) => componentType(component) === "Challenges").flatMap((component) => stringArray(component.challenge_ids));
+    for (const challengeId of challengeIds) {
+      const challenge = byId.get(challengeId);
+      if (challenge === void 0) continue;
+      const validator = byId.get(
+        typeof challenge.validator_id === "string" ? challenge.validator_id : ""
+      );
+      const correct = [];
+      const correctIds = /* @__PURE__ */ new Set();
+      for (const matcherId of stringArray(validator?.expected_answer_matcher_ids)) {
+        const matcher = byId.get(matcherId);
+        if (matcher === void 0) continue;
+        const type = componentType(matcher);
+        if (type === "MatchesExpectedText") {
+          const typed = text(matcher.expectedText);
+          if (typed !== null) correct.push(unescapeAnswer(typed));
+        } else if (type === "SimilarToSelectableAnswer" && typeof matcher.answer_id === "string") {
+          correctIds.add(matcher.answer_id);
+        }
+      }
+      const listId = challenge.answer_list_id;
+      const offered = new Set(
+        stringArray(typeof listId === "string" ? byId.get(listId)?.answer_ids : void 0)
+      );
+      for (const id of correctIds) offered.add(id);
+      for (const id of offered) {
+        seenIn.set(id, (seenIn.get(id) ?? 0) + 1);
+        if (!correctIds.has(id)) continue;
+        correctIn.set(id, (correctIn.get(id) ?? 0) + 1);
+        correct.push(textOf(byId.get(id)?.text_id) ?? "(image answer)");
+      }
+      if (correct.length > 0) challenges.push({ prompt: prompts.get(challengeId) ?? null, correct });
+    }
+    const highlightIds = [...correctIn].filter(([id, n]) => seenIn.get(id) === n).map(([id]) => id);
+    return { instructions: null, challenges, highlightIds };
+  }
   function buildAnswerKey(body) {
     const result = { keys: /* @__PURE__ */ new Map(), gradedFrameIds: [] };
     for (const stream of readStreams(body)) {
@@ -278,8 +355,7 @@
             continue;
           }
           const description = frame.tutor_bot_description;
-          if (!isObject2(description)) continue;
-          const frameKey = readFrame(description);
+          const frameKey = isObject2(description) ? readFrame(description) : readFrameComponents(frame.components);
           if (frameKey.challenges.length > 0) result.keys.set(frame.id, frameKey);
         }
       }

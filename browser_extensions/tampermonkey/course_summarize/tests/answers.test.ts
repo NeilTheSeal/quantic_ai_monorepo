@@ -146,6 +146,114 @@ test("garbage in, empty key out", () => {
   );
 });
 
+function component(type: string, id: string, fields: Record<string, unknown> = {}) {
+  return { id, component_type: `ComponentizedFrame.${type}`, behaviors: {}, ...fields };
+}
+
+/** A challenge answered by picking from `list`, correct when it picks `correct`. */
+function choiceChallenge(id: string, list: string, correct: string[]) {
+  return [
+    component("MultipleChoiceChallenge", id, { answer_list_id: list, validator_id: `${id}-v` }),
+    component("ChallengeValidator", `${id}-v`, {
+      challenge_id: id,
+      expected_answer_matcher_ids: correct.map((answerId) => `${id}-m-${answerId}`),
+    }),
+    ...correct.map((answerId) =>
+      component("SimilarToSelectableAnswer", `${id}-m-${answerId}`, { answer_id: answerId }),
+    ),
+  ];
+}
+
+function textAnswer(id: string, label: string) {
+  return [
+    component("SelectableAnswer", id, { text_id: `${id}-t` }),
+    component("Text", `${id}-t`, { text: label }),
+  ];
+}
+
+test("without tutor_bot_description, the key comes from the components", () => {
+  const frame = {
+    id: "f-comp",
+    components: [
+      component("Challenges", "chs", { challenge_ids: ["c1"] }),
+      component("AnswerList", "list", { answer_ids: [A, B, C] }),
+      ...textAnswer(A, "first"),
+      ...textAnswer(B, "second"),
+      ...textAnswer(C, "third"),
+      // Matchers in a different order from the buttons: the panel follows the buttons.
+      ...choiceChallenge("c1", "list", [C, A]),
+    ],
+  };
+  const key = buildAnswerKey(body([frame])).keys.get("f-comp");
+  assert.deepEqual(key?.challenges, [{ prompt: null, correct: ["first", "third"] }]);
+  assert.deepEqual(key.highlightIds.sort(), [A, C]);
+  assert.equal(key.instructions, null);
+});
+
+test("components: card prompts are read and shared pools aren't highlighted", () => {
+  const card = (n: number) => [
+    component("ComponentOverlay", `card${n}`, {
+      text_id: `card${n}-t`,
+      overlay_component_ids: [`blank${n}`],
+    }),
+    component("Text", `card${n}-t`, { text: `card ${n}` }),
+    component("ChallengeOverlayBlank", `blank${n}`, { challenge_id: `c${n}` }),
+  ];
+  const frame = {
+    id: "f-cards",
+    components: [
+      component("Challenges", "chs", { challenge_ids: ["c1", "c2"] }),
+      component("InteractiveCards", "cards", { overlay_ids: ["card1", "card2"] }),
+      ...card(1),
+      ...card(2),
+      component("AnswerList", "list", { answer_ids: [A, B] }),
+      ...textAnswer(A, "true"),
+      ...textAnswer(B, "false"),
+      ...choiceChallenge("c1", "list", [A]),
+      ...choiceChallenge("c2", "list", [B]),
+    ],
+  };
+  const key = buildAnswerKey(body([frame])).keys.get("f-cards");
+  assert.deepEqual(key?.challenges, [
+    { prompt: "card 1", correct: ["true"] },
+    { prompt: "card 2", correct: ["false"] },
+  ]);
+  assert.deepEqual(key.highlightIds, []);
+});
+
+test("components: typed answers are listed and unescaped", () => {
+  const frame = {
+    id: "f-typed",
+    components: [
+      component("Challenges", "chs", { challenge_ids: ["c1"] }),
+      component("UserInputChallenge", "c1", { validator_id: "v1" }),
+      component("ChallengeValidator", "v1", {
+        challenge_id: "c1",
+        expected_answer_matcher_ids: ["m1"],
+      }),
+      component("MatchesExpectedText", "m1", { expectedText: "isn\\'t", mode: "exact" }),
+    ],
+  };
+  const key = buildAnswerKey(body([frame])).keys.get("f-typed");
+  assert.deepEqual(key?.challenges, [{ prompt: null, correct: ["isn't"] }]);
+  assert.deepEqual(key.highlightIds, []);
+});
+
+test("components: graded lessons still get no key", () => {
+  const frame = {
+    id: "f-graded",
+    components: [
+      component("Challenges", "chs", { challenge_ids: ["c1"] }),
+      component("AnswerList", "list", { answer_ids: [A] }),
+      ...textAnswer(A, "first"),
+      ...choiceChallenge("c1", "list", [A]),
+    ],
+  };
+  const key = buildAnswerKey(body([frame], { assessment: true }));
+  assert.equal(key.keys.size, 0);
+  assert.deepEqual(key.gradedFrameIds, ["f-graded"]);
+});
+
 const SAMPLE = new URL(
   "../../course_html_examples/api_calls/b3ebdcba-6b6d-406a-a238-88c6832656ba.json",
   import.meta.url,
