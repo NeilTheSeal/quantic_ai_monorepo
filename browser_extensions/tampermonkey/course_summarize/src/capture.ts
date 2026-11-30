@@ -1,7 +1,8 @@
 // Turns a `GET /api/lesson_streams/<id>.json` response into the files to upload.
 //
 // The response carries the whole course outline, plus full `frames` for the lesson named by
-// `load_full_content_for_lesson_id` (other lessons have `frames: null`). Each captured file is
+// `load_full_content_for_lesson_id` (other lessons have `frames: null`), or for every lesson
+// with `load_full_content_for_all_lessons=true`. Each captured file is
 // the API object verbatim, wrapped with a `capture` block saying where it came from and where
 // the lesson sits in the course. Nothing is converted here; that happens later in Python, so
 // the converter can improve without recapturing.
@@ -39,6 +40,8 @@ interface LessonView {
 interface ChapterView {
   title: string;
   lessonIds: string[];
+  /** Lesson ids not marked `coming_soon`: the ones a finished course must have captured. */
+  releasedLessonIds: string[];
 }
 
 interface StreamView {
@@ -78,10 +81,16 @@ function readChapter(value: unknown): ChapterView | null {
   if (!isObject(value)) return null;
   const hashes = value.lesson_hashes;
   if (!Array.isArray(hashes)) return null;
-  const lessonIds = hashes
-    .map((hash) => (isObject(hash) ? stringField(hash, "lesson_id") : null))
-    .filter((id): id is string => id !== null);
-  return { title: stringField(value, "title") ?? "", lessonIds };
+  const lessonIds: string[] = [];
+  const releasedLessonIds: string[] = [];
+  for (const hash of hashes as unknown[]) {
+    if (!isObject(hash)) continue;
+    const id = stringField(hash, "lesson_id");
+    if (id === null) continue;
+    lessonIds.push(id);
+    if (hash.coming_soon !== true) releasedLessonIds.push(id);
+  }
+  return { title: stringField(value, "title") ?? "", lessonIds, releasedLessonIds };
 }
 
 function readStream(value: unknown): StreamView | null {
@@ -108,6 +117,34 @@ export function readStreams(body: unknown): StreamView[] {
   const streams = contents.lesson_streams;
   if (!Array.isArray(streams)) return [];
   return streams.map(readStream).filter((s): s is StreamView => s !== null);
+}
+
+/** Dedupe key of a lesson file; matches `UploadFile.key` from `planCapture`. */
+export function lessonKey(streamId: string, lessonId: string): string {
+  return `lesson:${streamId}:${lessonId}`;
+}
+
+export interface MissingLessons {
+  streamId: string;
+  /** Released lessons in the outline that are neither in this response nor `known`. */
+  lessonIds: string[];
+}
+
+/**
+ * Per course in the response, the released lessons still to capture. `known` says whether a
+ * lesson key is already captured or queued. Same rule as the summarizer's
+ * `Course.missing_lesson_ids`, so a course with nothing missing here is ready to summarize.
+ */
+export function missingLessons(body: unknown, known: (key: string) => boolean): MissingLessons[] {
+  return readStreams(body).map((stream) => {
+    const present = new Set(
+      stream.lessons.filter((l) => l.frames !== null && l.frames.length > 0).map((l) => l.id),
+    );
+    const lessonIds = stream.chapters
+      .flatMap((chapter) => chapter.releasedLessonIds)
+      .filter((id) => !present.has(id) && !known(lessonKey(stream.id, id)));
+    return { streamId: stream.id, lessonIds: [...new Set(lessonIds)] };
+  });
 }
 
 function locateLesson(stream: StreamView, lessonId: string): LessonPosition {
@@ -229,7 +266,7 @@ export function planCapture(body: unknown, context: CaptureContext): CapturePlan
       const fileName = lessonFileName(position.chapterNumber, position.lessonNumber, lesson.title);
       plan.files.push({
         path: `${courseDir}/lessons/${fileName}`,
-        key: `lesson:${stream.id}:${lesson.id}`,
+        key: lessonKey(stream.id, lesson.id),
         label: `${position.chapterNumber}.${position.lessonNumber} ${lesson.title}`,
         body: lessonBody,
       });

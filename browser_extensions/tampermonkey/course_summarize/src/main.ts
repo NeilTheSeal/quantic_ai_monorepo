@@ -2,9 +2,9 @@
 // GM_* globals are used only here and in webdav.ts so the other modules run under node:test.
 
 import { buildAnswerKey } from "./answers.ts";
-import { planCapture } from "./capture.ts";
+import { missingLessons, planCapture } from "./capture.ts";
 import { AnswerHighlighter } from "./highlight.ts";
-import { installInterceptors } from "./intercept.ts";
+import { type Interceptors, fullCourseUrl, installInterceptors } from "./intercept.ts";
 import { type KeyValueStore, type QueueItem, UploadQueue } from "./queue.ts";
 import { showToast } from "./toast.ts";
 import { type SyncConfig, createGmDavClient, isSyncConfig, normalizeBaseUrl } from "./webdav.ts";
@@ -12,6 +12,12 @@ import { type SyncConfig, createGmDavClient, isSyncConfig, normalizeBaseUrl } fr
 const CONFIG_KEY = "config";
 /** Boolean: highlight correct answers in ungraded lessons. Off unless toggled on. */
 const HIGHLIGHT_KEY = "highlightAnswers";
+/**
+ * `fullCourse:<course id>` → the lesson ids that were missing when the whole course was last
+ * fetched. Some (graded lessons, say) may never come back with content; this stops every later
+ * lesson visit from fetching the course again, until a lesson not in the list goes missing.
+ */
+const FULL_COURSE_PREFIX = "fullCourse:";
 const FALLBACK_DELAY_MS = 5000;
 const LOG_TAG = "[course-capture]";
 
@@ -118,6 +124,39 @@ async function runFlush(): Promise<void> {
 }
 
 const highlighter = new AnswerHighlighter({ doc: document });
+let interceptors: Interceptors | null = null;
+/** Course ids fetched in full on this page, so concurrent payloads don't fetch twice. */
+const fullCourseRequested = new Set<string>();
+
+function triedLessonIds(streamId: string): ReadonlySet<string> {
+  const raw = store.get(FULL_COURSE_PREFIX + streamId);
+  return new Set(
+    Array.isArray(raw) ? raw.filter((id): id is string => typeof id === "string") : [],
+  );
+}
+
+/**
+ * After a single-lesson response, fetches the whole course in one request if any released
+ * lesson is still uncaptured. The response goes through onPayload like any other, so every
+ * lesson is queued from it; the app's own requests are left alone.
+ */
+function fetchFullCourseIfNeeded(url: string, body: unknown): void {
+  const fullUrl = fullCourseUrl(url, window.location.href);
+  if (fullUrl === null || interceptors === null) return;
+  for (const { streamId, lessonIds } of missingLessons(body, (key) => queue.has(key))) {
+    const tried = triedLessonIds(streamId);
+    if (lessonIds.every((id) => tried.has(id)) || fullCourseRequested.has(streamId)) continue;
+    fullCourseRequested.add(streamId);
+    console.info(
+      LOG_TAG,
+      `fetching all lessons of course ${streamId} (${lessonIds.length} missing)`,
+    );
+    void interceptors.fetchStream(fullUrl).then((ok) => {
+      if (ok) store.set(FULL_COURSE_PREFIX + streamId, lessonIds);
+      else fullCourseRequested.delete(streamId);
+    });
+  }
+}
 
 function onPayload(url: string, body: unknown): void {
   // Built even while highlighting is off, so toggling it on mid-lesson works.
@@ -138,6 +177,11 @@ function onPayload(url: string, body: unknown): void {
   if (added > 0) {
     console.info(LOG_TAG, `queued ${added} file(s) from ${url}`);
     scheduleFlush(0);
+  }
+  try {
+    fetchFullCourseIfNeeded(url, body);
+  } catch (err: unknown) {
+    console.warn(LOG_TAG, "fetching the full course failed", err);
   }
 }
 
@@ -197,11 +241,18 @@ function registerMenu(): void {
   });
   GM_registerMenuCommand("Forget local capture cache", () => {
     queue.forgetCaptured();
+    for (const name of store.keys()) {
+      if (name.startsWith(FULL_COURSE_PREFIX)) store.delete(name);
+    }
     showToast("Course capture: local cache cleared (the server still dedupes)");
   });
 }
 
-installInterceptors({ win: unsafeWindow, onPayload, fallbackDelayMs: FALLBACK_DELAY_MS });
+interceptors = installInterceptors({
+  win: unsafeWindow,
+  onPayload,
+  fallbackDelayMs: FALLBACK_DELAY_MS,
+});
 // Menus first, so the toggle to turn highlighting off exists even if starting it fails.
 registerHighlightToggle();
 registerMenu();

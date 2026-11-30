@@ -10,6 +10,9 @@
 //
 // Both feed one callback; the upload queue dedupes by lesson id, so a double delivery is
 // harmless. Every hook is wrapped so a failure here can never break the page's own request.
+//
+// The app only ever asks for one lesson's content. `fetchStream` lets the caller ask for more
+// (the whole course, via `fullCourseUrl`) through the unpatched fetch, delivered the same way.
 
 const LESSON_STREAM_PATH = /^\/api\/lesson_streams\/[0-9a-f-]{36}\.json$/i;
 const LOG_TAG = "[course-capture]";
@@ -33,6 +36,23 @@ export function requestsLessonContent(url: string, base: string): boolean {
   );
 }
 
+/**
+ * The same lesson_streams request with every lesson's content
+ * (`load_full_content_for_all_lessons=true` instead of `load_full_content_for_lesson_id`).
+ * Null unless `url` is a single-lesson content request, so a full-course response never
+ * triggers another one.
+ */
+export function fullCourseUrl(url: string, base: string): string | null {
+  if (!isLessonStreamUrl(url, base)) return null;
+  const parsed = new URL(url, base);
+  const params = parsed.searchParams;
+  if (params.get("load_full_content_for_all_lessons") === "true") return null;
+  if ((params.get("load_full_content_for_lesson_id") ?? "") === "") return null;
+  params.delete("load_full_content_for_lesson_id");
+  params.set("load_full_content_for_all_lessons", "true");
+  return parsed.href;
+}
+
 /** The parts of the page's window (`unsafeWindow`) the hooks touch. */
 export type PageWindow = Pick<
   Window & typeof globalThis,
@@ -54,7 +74,15 @@ type XhrOpenArgs = [
   password?: string | null,
 ];
 
-export function installInterceptors(options: InterceptOptions): void {
+export interface Interceptors {
+  /**
+   * Fetches a lesson_streams URL with the page's cookies and delivers it to `onPayload`.
+   * Resolves true once delivered (or already delivered), false on any failure.
+   */
+  fetchStream: (url: string) => Promise<boolean>;
+}
+
+export function installInterceptors(options: InterceptOptions): Interceptors {
   const { win, onPayload, fallbackDelayMs } = options;
   const base = win.location.href;
   const delivered = new Set<string>();
@@ -71,9 +99,31 @@ export function installInterceptors(options: InterceptOptions): void {
     }
   };
 
+  const fetchStream = async (url: string): Promise<boolean> => {
+    const absolute = new URL(url, base).href;
+    if (delivered.has(absolute)) return true;
+    try {
+      const response = await originalFetch(absolute, {
+        credentials: "include",
+        headers: { accept: "application/json", "fr-client": "web" },
+      });
+      if (!response.ok) {
+        console.warn(LOG_TAG, `fetch of ${absolute} returned HTTP ${response.status}`);
+        return false;
+      }
+      const body = (await response.json()) as unknown;
+      if (!delivered.has(absolute)) deliver(absolute, body);
+      return true;
+    } catch (err: unknown) {
+      console.warn(LOG_TAG, `fetch of ${absolute} failed`, err);
+      return false;
+    }
+  };
+
   patchXhr(win, base, deliver);
   patchFetch(win, base, deliver);
-  watchResourceTiming(win, base, fallbackDelayMs, delivered, originalFetch, deliver);
+  watchResourceTiming(win, base, fallbackDelayMs, delivered, fetchStream);
+  return { fetchStream };
 }
 
 function patchXhr(
@@ -148,33 +198,21 @@ function watchResourceTiming(
   base: string,
   delayMs: number,
   delivered: ReadonlySet<string>,
-  fetchFn: typeof fetch,
-  deliver: (url: string, body: unknown) => void,
+  fetchStream: (url: string) => Promise<boolean>,
 ): void {
   if (typeof win.PerformanceObserver !== "function") return;
   const scheduled = new Set<string>();
 
   const refetch = async (url: string): Promise<void> => {
-    if (delivered.has(url)) return;
-    try {
-      const response = await fetchFn(url, {
-        credentials: "include",
-        headers: { accept: "application/json", "fr-client": "web" },
-      });
-      if (!response.ok) {
-        console.warn(LOG_TAG, `re-fetch of ${url} returned HTTP ${response.status}`);
-        return;
-      }
-      if (!delivered.has(url)) deliver(url, await response.json());
-    } catch (err: unknown) {
-      console.warn(LOG_TAG, "re-fetch failed", err);
-    }
+    if (!delivered.has(url)) await fetchStream(url);
   };
 
   const observer = new win.PerformanceObserver((list) => {
     for (const entry of list.getEntries()) {
       const url = entry.name;
-      if (scheduled.has(url) || !requestsLessonContent(url, base)) continue;
+      // All-lessons requests come only from fetchStream's caller, which handles its own
+      // failures; re-fetching one here would bypass that bookkeeping.
+      if (scheduled.has(url) || fullCourseUrl(url, base) === null) continue;
       scheduled.add(url);
       win.setTimeout(() => void refetch(url), delayMs);
     }

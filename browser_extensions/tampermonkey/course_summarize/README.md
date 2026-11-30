@@ -17,7 +17,15 @@ app.quantic.edu ──lesson_streams JSON──▶ userscript ──WebDAV PUT�
 Opening a lesson makes the app call
 `GET /api/lesson_streams/<course_id>.json?…&load_full_content_for_lesson_id=<lesson_id>`. The
 response holds the whole course outline plus the full `frames` of the lesson you opened. The
-script saves both, verbatim, with a `capture` block saying where they came from:
+script saves both, verbatim, with a `capture` block saying where they came from.
+
+If any released lesson of that course is still uncaptured, the script then makes one request of
+its own: the same URL with `load_full_content_for_all_lessons=true` in place of
+`load_full_content_for_lesson_id`. That response, roughly 10× bigger, has every lesson's frames,
+so one lesson visit captures the whole course and `summarize.py` can run on it without you
+opening every lesson. Lessons that come back without frames anyway (graded ones, perhaps) are
+remembered per course in `fullCourse:<course id>`, so later visits don't repeat the request
+unless a newly released lesson is missing. The app's own requests are never changed.
 
 ```text
 sync_files/courses/python_1_fundamentals/
@@ -161,12 +169,6 @@ Python code lives in [summarizer/](summarizer/) (`pipeline.py` orchestrates; `co
 
 ## Future work
 
-- **Whole course in one request.** The same endpoint accepts
-  `load_full_content_for_all_lessons=true`, which returns every lesson's frames at once. That
-  would capture a course from a single lesson visit and allow summaries without finishing every
-  lesson. The capture code already saves every lesson in a response that has frames; what's
-  missing is a trigger that makes the request. The response is roughly 10× bigger, so keep the
-  per-lesson files.
 - **Archive assets.** Images and PDFs are only read from Quantic's CDN at summary time. To keep
   them after graduation, download them into each course folder in `sync_files` (skip videos).
 - SmartCases (the graded end-of-course quizzes) use the same lesson format and are captured

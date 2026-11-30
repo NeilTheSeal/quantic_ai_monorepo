@@ -116,6 +116,11 @@ export class UploadQueue {
     return this.store.get(DONE_PREFIX + key) !== undefined;
   }
 
+  /** Captured, or queued and waiting to upload. */
+  has(key: string): boolean {
+    return this.isCaptured(key) || this.store.get(ITEM_PREFIX + key) !== undefined;
+  }
+
   capturedCount(): number {
     return this.store.keys().filter((name) => name.startsWith(DONE_PREFIX)).length;
   }
@@ -141,9 +146,7 @@ export class UploadQueue {
   enqueue(files: readonly UploadFile[]): number {
     let added = 0;
     for (const file of files) {
-      if (this.isCaptured(file.key) || this.store.get(ITEM_PREFIX + file.key) !== undefined) {
-        continue;
-      }
+      if (this.has(file.key)) continue;
       // Body first: an item without a body is dropped, a body without an item is just garbage.
       this.store.set(BODY_PREFIX + file.key, file.body);
       this.save({

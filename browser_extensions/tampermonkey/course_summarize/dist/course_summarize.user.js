@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Quantic Course Capture
 // @namespace    http://tampermonkey.net
-// @version      0.2.2
+// @version      0.2.3
 // @description  Captures Quantic lesson content from the app's API and uploads it to the WebDAV sync server for later summarization.
 // @author       Neil Hendren
 // @updateURL    https://raw.githubusercontent.com/NeilTheSeal/quantic_ai_monorepo/refs/heads/main/browser_extensions/tampermonkey/course_summarize/dist/course_summarize.user.js
@@ -97,8 +97,16 @@
     if (!isObject(value)) return null;
     const hashes = value.lesson_hashes;
     if (!Array.isArray(hashes)) return null;
-    const lessonIds = hashes.map((hash) => isObject(hash) ? stringField(hash, "lesson_id") : null).filter((id) => id !== null);
-    return { title: stringField(value, "title") ?? "", lessonIds };
+    const lessonIds = [];
+    const releasedLessonIds = [];
+    for (const hash of hashes) {
+      if (!isObject(hash)) continue;
+      const id = stringField(hash, "lesson_id");
+      if (id === null) continue;
+      lessonIds.push(id);
+      if (hash.coming_soon !== true) releasedLessonIds.push(id);
+    }
+    return { title: stringField(value, "title") ?? "", lessonIds, releasedLessonIds };
   }
   function readStream(value) {
     if (!isObject(value)) return null;
@@ -122,6 +130,18 @@
     const streams = contents.lesson_streams;
     if (!Array.isArray(streams)) return [];
     return streams.map(readStream).filter((s) => s !== null);
+  }
+  function lessonKey(streamId, lessonId) {
+    return `lesson:${streamId}:${lessonId}`;
+  }
+  function missingLessons(body, known) {
+    return readStreams(body).map((stream) => {
+      const present = new Set(
+        stream.lessons.filter((l) => l.frames !== null && l.frames.length > 0).map((l) => l.id)
+      );
+      const lessonIds = stream.chapters.flatMap((chapter) => chapter.releasedLessonIds).filter((id) => !present.has(id) && !known(lessonKey(stream.id, id)));
+      return { streamId: stream.id, lessonIds: [...new Set(lessonIds)] };
+    });
   }
   function locateLesson(stream, lessonId) {
     for (const [chapterIndex, chapter] of stream.chapters.entries()) {
@@ -220,7 +240,7 @@
         const fileName = lessonFileName(position.chapterNumber, position.lessonNumber, lesson.title);
         plan.files.push({
           path: `${courseDir}/lessons/${fileName}`,
-          key: `lesson:${stream.id}:${lesson.id}`,
+          key: lessonKey(stream.id, lesson.id),
           label: `${position.chapterNumber}.${position.lessonNumber} ${lesson.title}`,
           body: lessonBody
         });
@@ -546,10 +566,15 @@
       return false;
     }
   }
-  function requestsLessonContent(url, base) {
-    if (!isLessonStreamUrl(url, base)) return false;
-    const params = new URL(url, base).searchParams;
-    return (params.get("load_full_content_for_lesson_id") ?? "") !== "" || params.get("load_full_content_for_all_lessons") === "true";
+  function fullCourseUrl(url, base) {
+    if (!isLessonStreamUrl(url, base)) return null;
+    const parsed = new URL(url, base);
+    const params = parsed.searchParams;
+    if (params.get("load_full_content_for_all_lessons") === "true") return null;
+    if ((params.get("load_full_content_for_lesson_id") ?? "") === "") return null;
+    params.delete("load_full_content_for_lesson_id");
+    params.set("load_full_content_for_all_lessons", "true");
+    return parsed.href;
   }
   function installInterceptors(options) {
     const { win, onPayload: onPayload2, fallbackDelayMs } = options;
@@ -565,9 +590,30 @@
         console.error(LOG_TAG, "handling a lesson_streams response failed", err);
       }
     };
+    const fetchStream = async (url) => {
+      const absolute = new URL(url, base).href;
+      if (delivered.has(absolute)) return true;
+      try {
+        const response = await originalFetch(absolute, {
+          credentials: "include",
+          headers: { accept: "application/json", "fr-client": "web" }
+        });
+        if (!response.ok) {
+          console.warn(LOG_TAG, `fetch of ${absolute} returned HTTP ${response.status}`);
+          return false;
+        }
+        const body = await response.json();
+        if (!delivered.has(absolute)) deliver(absolute, body);
+        return true;
+      } catch (err) {
+        console.warn(LOG_TAG, `fetch of ${absolute} failed`, err);
+        return false;
+      }
+    };
     patchXhr(win, base, deliver);
     patchFetch(win, base, deliver);
-    watchResourceTiming(win, base, fallbackDelayMs, delivered, originalFetch, deliver);
+    watchResourceTiming(win, base, fallbackDelayMs, delivered, fetchStream);
+    return { fetchStream };
   }
   function patchXhr(win, base, deliver) {
     const proto = win.XMLHttpRequest.prototype;
@@ -617,29 +663,16 @@
       return response;
     };
   }
-  function watchResourceTiming(win, base, delayMs, delivered, fetchFn, deliver) {
+  function watchResourceTiming(win, base, delayMs, delivered, fetchStream) {
     if (typeof win.PerformanceObserver !== "function") return;
     const scheduled = /* @__PURE__ */ new Set();
     const refetch = async (url) => {
-      if (delivered.has(url)) return;
-      try {
-        const response = await fetchFn(url, {
-          credentials: "include",
-          headers: { accept: "application/json", "fr-client": "web" }
-        });
-        if (!response.ok) {
-          console.warn(LOG_TAG, `re-fetch of ${url} returned HTTP ${response.status}`);
-          return;
-        }
-        if (!delivered.has(url)) deliver(url, await response.json());
-      } catch (err) {
-        console.warn(LOG_TAG, "re-fetch failed", err);
-      }
+      if (!delivered.has(url)) await fetchStream(url);
     };
     const observer = new win.PerformanceObserver((list) => {
       for (const entry of list.getEntries()) {
         const url = entry.name;
-        if (scheduled.has(url) || !requestsLessonContent(url, base)) continue;
+        if (scheduled.has(url) || fullCourseUrl(url, base) === null) continue;
         scheduled.add(url);
         win.setTimeout(() => void refetch(url), delayMs);
       }
@@ -700,6 +733,10 @@
     isCaptured(key) {
       return this.store.get(DONE_PREFIX + key) !== void 0;
     }
+    /** Captured, or queued and waiting to upload. */
+    has(key) {
+      return this.isCaptured(key) || this.store.get(ITEM_PREFIX + key) !== void 0;
+    }
     capturedCount() {
       return this.store.keys().filter((name) => name.startsWith(DONE_PREFIX)).length;
     }
@@ -721,9 +758,7 @@
     enqueue(files) {
       let added = 0;
       for (const file of files) {
-        if (this.isCaptured(file.key) || this.store.get(ITEM_PREFIX + file.key) !== void 0) {
-          continue;
-        }
+        if (this.has(file.key)) continue;
         this.store.set(BODY_PREFIX + file.key, file.body);
         this.save({
           path: file.path,
@@ -954,6 +989,7 @@
   // src/main.ts
   var CONFIG_KEY = "config";
   var HIGHLIGHT_KEY = "highlightAnswers";
+  var FULL_COURSE_PREFIX = "fullCourse:";
   var FALLBACK_DELAY_MS = 5e3;
   var LOG_TAG2 = "[course-capture]";
   var store = {
@@ -1046,6 +1082,31 @@
     if (next !== null && loadConfig() !== null && !queue.authBlocked()) scheduleFlush(next);
   }
   var highlighter = new AnswerHighlighter({ doc: document });
+  var interceptors = null;
+  var fullCourseRequested = /* @__PURE__ */ new Set();
+  function triedLessonIds(streamId) {
+    const raw = store.get(FULL_COURSE_PREFIX + streamId);
+    return new Set(
+      Array.isArray(raw) ? raw.filter((id) => typeof id === "string") : []
+    );
+  }
+  function fetchFullCourseIfNeeded(url, body) {
+    const fullUrl = fullCourseUrl(url, window.location.href);
+    if (fullUrl === null || interceptors === null) return;
+    for (const { streamId, lessonIds } of missingLessons(body, (key) => queue.has(key))) {
+      const tried = triedLessonIds(streamId);
+      if (lessonIds.every((id) => tried.has(id)) || fullCourseRequested.has(streamId)) continue;
+      fullCourseRequested.add(streamId);
+      console.info(
+        LOG_TAG2,
+        `fetching all lessons of course ${streamId} (${lessonIds.length} missing)`
+      );
+      void interceptors.fetchStream(fullUrl).then((ok) => {
+        if (ok) store.set(FULL_COURSE_PREFIX + streamId, lessonIds);
+        else fullCourseRequested.delete(streamId);
+      });
+    }
+  }
   function onPayload(url, body) {
     try {
       highlighter.addKeys(buildAnswerKey(body));
@@ -1064,6 +1125,11 @@
     if (added > 0) {
       console.info(LOG_TAG2, `queued ${added} file(s) from ${url}`);
       scheduleFlush(0);
+    }
+    try {
+      fetchFullCourseIfNeeded(url, body);
+    } catch (err) {
+      console.warn(LOG_TAG2, "fetching the full course failed", err);
     }
   }
   function highlightWanted() {
@@ -1115,10 +1181,17 @@
     });
     GM_registerMenuCommand("Forget local capture cache", () => {
       queue.forgetCaptured();
+      for (const name of store.keys()) {
+        if (name.startsWith(FULL_COURSE_PREFIX)) store.delete(name);
+      }
       showToast("Course capture: local cache cleared (the server still dedupes)");
     });
   }
-  installInterceptors({ win: unsafeWindow, onPayload, fallbackDelayMs: FALLBACK_DELAY_MS });
+  interceptors = installInterceptors({
+    win: unsafeWindow,
+    onPayload,
+    fallbackDelayMs: FALLBACK_DELAY_MS
+  });
   registerHighlightToggle();
   registerMenu();
   applyHighlightSetting();

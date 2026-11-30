@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
-import { type CaptureContext, planCapture, serialize } from "../src/capture.ts";
+import { type CaptureContext, missingLessons, planCapture, serialize } from "../src/capture.ts";
 
 const context: CaptureContext = {
   sourceUrl: "https://app.quantic.edu/api/lesson_streams/x.json",
@@ -98,6 +98,49 @@ test("responses without lesson content produce no files", () => {
   assert.deepEqual(planCapture({ contents: {} }, context).files, []);
   assert.deepEqual(planCapture("not json", context).files, []);
   assert.deepEqual(planCapture(null, context).files, []);
+});
+
+test("an all-lessons response captures every lesson with frames", () => {
+  const body = response([
+    lesson("l1", "Welcome", [frame]),
+    lesson("l2", "Scripts and Variables", [frame]),
+    lesson("l3", "Lists", [frame]),
+  ]);
+  assert.deepEqual(
+    planCapture(body, context).files.map((f) => f.key),
+    ["course:stream-1", "lesson:stream-1:l1", "lesson:stream-1:l2", "lesson:stream-1:l3"],
+  );
+});
+
+test("missingLessons lists released lessons neither in the response nor known", () => {
+  const body = response([
+    lesson("l1", "Welcome", null),
+    lesson("l2", "Scripts and Variables", [frame]),
+    lesson("l3", "Lists", null),
+  ]);
+  assert.deepEqual(
+    missingLessons(body, () => false),
+    [{ streamId: "stream-1", lessonIds: ["l1", "l3"] }],
+  );
+  assert.deepEqual(
+    missingLessons(body, (key) => key === "lesson:stream-1:l1"),
+    [{ streamId: "stream-1", lessonIds: ["l3"] }],
+  );
+});
+
+test("missingLessons skips coming_soon lessons", () => {
+  const body = response([lesson("l1", "Welcome", [frame])]);
+  const stream = body.contents.lesson_streams[0]!;
+  stream.chapters = [
+    {
+      title: "Basics",
+      lesson_hashes: [{ lesson_id: "l1" }, { lesson_id: "l2", coming_soon: true } as never],
+    },
+  ];
+  assert.deepEqual(
+    missingLessons(body, () => false),
+    [{ streamId: "stream-1", lessonIds: [] }],
+  );
 });
 
 test("serialize falls back to compact, then strips author comments, then gives up", () => {

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { type PageWindow, installInterceptors } from "../src/intercept.ts";
+import { type PageWindow, fullCourseUrl, installInterceptors } from "../src/intercept.ts";
 
 const ORIGIN = "https://app.quantic.edu";
 const STREAM_URL = `${ORIGIN}/api/lesson_streams/b3ebdcba-6b6d-406a-a238-88c6832656ba.json?load_full_content_for_lesson_id=abc`;
@@ -161,4 +161,60 @@ test("fallback does nothing when the hooks already delivered the response", asyn
 
   assert.deepEqual(h.fetchCalls, []);
   assert.deepEqual(got, [STREAM_URL]);
+});
+
+test("fullCourseUrl swaps the single-lesson parameter for all lessons", () => {
+  const url = `${ORIGIN}/api/lesson_streams/b3ebdcba-6b6d-406a-a238-88c6832656ba.json?include_progress=true&load_full_content_for_lesson_id=abc`;
+  const full = new URL(fullCourseUrl(url, ORIGIN) ?? "");
+  assert.equal(full.searchParams.get("load_full_content_for_all_lessons"), "true");
+  assert.equal(full.searchParams.has("load_full_content_for_lesson_id"), false);
+  assert.equal(full.searchParams.get("include_progress"), "true", "other parameters are kept");
+
+  assert.equal(fullCourseUrl(full.href, ORIGIN), null, "already a full-course request");
+  assert.equal(
+    fullCourseUrl(`${ORIGIN}/api/lesson_streams/b3ebdcba-6b6d-406a-a238-88c6832656ba.json`, ORIGIN),
+    null,
+    "outline-only requests are left alone",
+  );
+  assert.equal(
+    fullCourseUrl(`${ORIGIN}/api/lesson_progress.json?load_full_content_for_lesson_id=abc`, ORIGIN),
+    null,
+  );
+});
+
+test("fetchStream delivers through the unpatched fetch, once per URL", async () => {
+  const h = harness((url) => jsonResponse(url, PAYLOAD));
+  const got: string[] = [];
+  const { fetchStream } = installInterceptors({
+    win: h.win,
+    onPayload: (u) => got.push(u),
+    fallbackDelayMs: 1,
+  });
+  const full = fullCourseUrl(STREAM_URL, ORIGIN) ?? "";
+
+  assert.equal(await fetchStream(full), true);
+  assert.equal(await fetchStream(full), true, "already delivered");
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.deepEqual(h.fetchCalls, [full]);
+  assert.deepEqual(got, [full], "delivered once, not again through the fetch hook");
+});
+
+test("fetchStream reports failure without delivering", async () => {
+  const h = harness(() => new Response("nope", { status: 500 }));
+  const got: string[] = [];
+  const { fetchStream } = installInterceptors({
+    win: h.win,
+    onPayload: (u) => got.push(u),
+    fallbackDelayMs: 1,
+  });
+  assert.equal(await fetchStream(STREAM_URL), false);
+  assert.deepEqual(got, []);
+});
+
+test("fallback leaves all-lessons requests to their caller", async () => {
+  const h = harness((url) => jsonResponse(url, PAYLOAD));
+  installInterceptors({ win: h.win, onPayload: () => undefined, fallbackDelayMs: 1 });
+  h.observe(fullCourseUrl(STREAM_URL, ORIGIN) ?? "");
+  await h.runTimers();
+  assert.deepEqual(h.fetchCalls, []);
 });
