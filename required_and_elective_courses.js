@@ -18,6 +18,7 @@ const requiredCourses = [
   "Decision Trees and Random Forests",
   "Design and UML",
   "Enterprise Architectures",
+  "Entrepreneurship I: Customer Discovery",
   "Getting Oriented to the Quantic MSAIE",
   "Interactive Web Pages",
   "Introduction to Deep Learning",
@@ -181,7 +182,6 @@ allCourses.forEach((course) => {
   Blue Ocean Strategy
   Change Leadership
   Developing and Reaching Your Goals
-  Entrepreneurship I: Customer Discovery
   HTML and CSS Basics
   HTML and CSS Layouts
   Manager Mindset
