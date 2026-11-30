@@ -1,4 +1,4 @@
-# Python 3.14 (see .python-version)
+# Python 3.15 (see .python-version)
 
 # --- Runtime ---
 

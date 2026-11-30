@@ -6,7 +6,7 @@ Course project for `{{course}}` in the Quantic MS in AI Engineering program.
 
 ## Setup
 
-Requires Python 3.14 (see `.python-version`; install with pyenv).
+Requires Python 3.15 (see `.python-version`; install with pyenv).
 
 ```bash
 python -m venv .venv

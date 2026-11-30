@@ -2,10 +2,10 @@
 
 Coursework for the Quantic MS in AI Engineering: lesson exercises, course notes and summaries,
 course projects, and the tooling built around the program (userscripts, a sync server, a VS Code
-extension, web apps). Python 3.14 at the root; TypeScript + npm for web and Node work; nested
-projects pin their own versions. [README.md](README.md) covers setup; this file covers how to
-work here. Tasks range from a 20-line lesson script to a deployed web app with a database and an
-LLM behind it, so match the effort to the task.
+extension, web apps). Python 3.15 for Python work; TypeScript + npm on Node 26 for web and Node
+work. [README.md](README.md) covers setup; this file covers how to work here. Tasks range from a
+20-line lesson script to a deployed web app with a database and an LLM behind it, so match the
+effort to the task.
 
 ## Who you're working with
 
@@ -25,11 +25,14 @@ LLM behind it, so match the effort to the task.
 - Every toolchain is project-local: `.venv/` for Python, `node_modules/` for Node. Never install
   globally, never `sudo`, never `pip install` outside a venv.
 - Run Python tools through the venv explicitly instead of relying on activation:
-  `.venv/bin/python -m ruff check <path>`. The root `.venv` is Python 3.14.8. Projects with their
-  own `.venv` (`course_summarize`, the project 2 back end) use 3.15.2; use that venv there.
-- Node versions are per project (`.nvmrc` and `engines`: 24 or 26). ESLint, Prettier, and the
-  TypeScript that ESLint uses install once at the root (`npm install`); a project's
-  `node_modules/` holds only its own dependencies.
+  `.venv/bin/python -m ruff check <path>`. Every venv is Python 3.15.2, pinned by a
+  `.python-version` in the root, `course_summarize`, and the project 2 back end. Projects with
+  their own `.venv` (`course_summarize`, the project 2 back end) need it for their imports; use
+  that venv there.
+- Node is 26.13.1 everywhere: `.nvmrc` says `26` and `engines` pins `26.13.1` exactly (Heroku
+  installs that version). Keep the two, and `@types/node` at `^26`, in step when Node moves.
+  ESLint, Prettier, and the TypeScript that ESLint uses install once at the root (`npm install`);
+  a project's `node_modules/` holds only its own dependencies.
 - Not every machine has every project installed. When a gate fails with unresolved imports or
   missing modules, check for that project's `.venv` or `node_modules/` before debugging code, and
   say which install is missing.

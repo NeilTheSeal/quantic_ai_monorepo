@@ -7,7 +7,7 @@ paths:
 
 # Python
 
-Python 3.14. Ruff (lint + format, 100 columns) and mypy strict are configured in the nearest
+Python 3.15. Ruff (lint + format, 100 columns) and mypy strict are configured in the nearest
 `pyproject.toml`; that config is the source of truth. This file covers what config can't express.
 
 ## Style

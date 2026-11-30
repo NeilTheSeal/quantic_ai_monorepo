@@ -68,7 +68,7 @@ quantic_ai_monorepo/
 ├── repos.json                       # Manifest of every git repo in the tree: path, branch, remotes, auto-pull
 ├── pyproject.toml                   # Project metadata, Ruff, mypy, pytest config
 ├── requirements.txt                 # Python dependencies for the root .venv
-└── .python-version                  # Pinned Python version (3.14.8)
+└── .python-version                  # Pinned Python version (3.15.2)
 ```
 
 ### Naming conventions
@@ -95,15 +95,16 @@ Native Windows (PowerShell / `cmd`) is **not** a supported target. On a Windows 
 
 Every toolchain is project-local:
 
-- **Python**: a `.venv/` virtual environment. The root `.venv` (Python 3.14.8) serves code under
-  `courses/` and the hook scripts. Projects with their own Python code have their own `.venv` on
-  their own version. The project 2 back end pins Python 3.15.2 in its `.python-version`, and
-  [course_summarize](browser_extensions/tampermonkey/course_summarize/) names 3.15.2 in its
-  `requirements.txt` without a pin file, so create its venv with `python3.15`.
-- **Node.js**: a `node_modules/` folder in each project for its own dependencies. Each project
-  pins its Node version in `.nvmrc` and `engines` (24 or later, or 26.x); Node 26 satisfies all of
-  them. ESLint, Prettier and TypeScript install once at the repo root (`npm install` here) and
-  their configuration is shared: [eslint.config.js](eslint.config.js),
+- **Python**: a `.venv/` virtual environment, on Python 3.15.2 everywhere. The root `.venv`
+  serves code under `courses/` and the hook scripts. Projects with their own Python code
+  ([course_summarize](browser_extensions/tampermonkey/course_summarize/) and the project 2 back
+  end) have their own `.venv` and their own `.python-version`, so pyenv picks the right
+  interpreter in each folder.
+- **Node.js**: Node 26.13.1 (the current LTS) everywhere, and a `node_modules/` folder in each
+  project for its own dependencies. Each project's `.nvmrc` says `26`, which nvm resolves to the
+  newest installed 26.x, and its `package.json` pins `"engines": { "node": "26.13.1" }` exactly,
+  which is what Heroku installs. ESLint, Prettier and TypeScript install once at the repo root
+  (`npm install` here) and their configuration is shared: [eslint.config.js](eslint.config.js),
   [.prettierrc.json](.prettierrc.json), [.prettierignore](.prettierignore) and
   [tsconfig.base.json](tsconfig.base.json). A project's `tsconfig.json` extends the base and
   adds only compiler settings.
@@ -116,7 +117,8 @@ every OS.
 
 ## Installation
 
-Requires **Python 3.14.8**, pinned in [.python-version](.python-version), and **Node 26**.
+Requires **Python 3.15.2**, pinned in [.python-version](.python-version), and **Node 26.13.1**
+(`nvm install 26`).
 
 ### Ubuntu 26.04 (desktop or WSL2)
 
@@ -147,10 +149,10 @@ Requires **Python 3.14.8**, pinned in [.python-version](.python-version), and **
 4. From the repo root:
 
    ```bash
-   pyenv install 3.14.8
+   pyenv install 3.15.2
    python -m venv .venv
    source .venv/bin/activate
-   python --version   # should print Python 3.14.8
+   python --version   # should print Python 3.15.2
    python -m pip install -r requirements.txt
    npm install        # ESLint, Prettier, TypeScript for every JS/TS project
    ```
@@ -174,10 +176,10 @@ Requires **Python 3.14.8**, pinned in [.python-version](.python-version), and **
 3. From the repo root:
 
    ```bash
-   pyenv install 3.14.8
+   pyenv install 3.15.2
    python -m venv .venv
    source .venv/bin/activate
-   python --version   # should print Python 3.14.8
+   python --version   # should print Python 3.15.2
    python -m pip install -r requirements.txt
    npm install        # ESLint, Prettier, TypeScript for every JS/TS project
    ```
@@ -196,9 +198,8 @@ scripts/pull-all
 A fresh clone has no dependencies installed. Install them in each project you plan to work on:
 
 - Node projects: `npm ci` in the project folder.
-- Python projects: create the project's own `.venv` with the version in its README (the
-  [course_summarize](browser_extensions/tampermonkey/course_summarize/) folder and the project 2
-  back end need `pyenv install 3.15.2`), then install its requirements file.
+- Python projects: `python -m venv .venv` in the project folder (its `.python-version` selects
+  3.15.2), then install its requirements file with `.venv/bin/python -m pip install -r`.
 
 Until a project is installed, the [whole-tree checks](#scripts) skip it or report it as failing.
 
@@ -265,7 +266,7 @@ from their own folders with their own `.venv`.
 
 Code standards enforced by the config:
 
-- **Python 3.14** syntax (Ruff `UP` rules).
+- **Python 3.15** syntax (Ruff `UP` rules).
 - **100-character** line length.
 - **Type annotations required** on all functions (Ruff `ANN` and mypy `strict`). Test files
   (`test_*.py`) are exempt from the annotation lint.
