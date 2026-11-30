@@ -12,7 +12,7 @@ Python I is Quantic's first Python course. It takes you from installing Python t
 There are nine lessons. Each one is a series of short interactive slides, and you type the examples into Python yourself as you go ("any time we show examples, you should type them into Python too"). Each lesson ends with a **Coding Challenge** to do on your own, and most end with a "pro tip." The course was built on **Python 3.9** and the **IDLE** editor/shell. It also comes with a printable Summary, a Syntax Reference Sheet, a "Getting Started with Python" setup guide, and a Coding Challenges answer document. All of that material is folded into this guide.
 
 | Lesson | Topic |
-|---|---|
+| --- | --- |
 | 1.1 | Welcome to Python: shell, `print()`, quotes and escapes, errors |
 | 1.2 | Scripts and Variables: files, comments, assignment, naming |
 | 1.3 | Strings, Integers, and Floats: types, concatenation, type casting |
@@ -100,7 +100,7 @@ For `print("Hello World!")`, the input is *some text in quotes* and the output i
 ### Testing the rules of `print()`
 
 | Code | Result | Why |
-|---|---|---|
+| --- | --- | --- |
 | `primt("I love Python!")` | Error | "Python doesn't have AutoCorrect" |
 | `Print("Continue shopping?")` | Error | Capitalization matters: `Print`, `PRINT`, `priNt` are all different from `print` |
 | `print("#Pythonista")` | Works | Most special characters are fine inside quotes |
@@ -148,7 +148,7 @@ A traceback like this one shows three things: **the error type**, **the word cau
 - **SyntaxError**, also called a *parsing error*: Python "can't understand a line of code due to, say, a missing parenthesis or characters being out of order." In IDLE's shell a syntax error has no traceback. Instead, "Python highlights what it thinks *might* be the error," which is usually the first character after the point where Python got lost.
 
 | Bad code | Message | Fix |
-|---|---|---|
+| --- | --- | --- |
 | `print(Hello World!)` | `SyntaxError: invalid syntax` | add quotes |
 | `print('My dog's name is Caspian')` | `SyntaxError: invalid syntax` | add a backslash (`dog\'s`), or use double quotes |
 | `print"Hello World!"` | `SyntaxError: invalid syntax` | add parentheses |
@@ -206,7 +206,7 @@ A Python **script** is "a file that contains text-based code that the interprete
 Script files end in `.py`, and IDLE adds the extension for you.
 
 | Name | OK? | Why |
-|---|---|---|
+| --- | --- | --- |
 | `start_time.py` | Yes | short, lowercase, underscore |
 | `answer42.py` | Yes | numbers are fine if they don't come first |
 | `user_names.py` | Yes | |
@@ -307,7 +307,7 @@ print(food)        # tacos
 - Avoid abbreviations: `example_variable`, not `ex_var`. Quantic admits it sometimes abbreviates names in the courses to save space on the platform.
 
 | Name | Verdict |
-|---|---|
+| --- | --- |
 | `2_username` | illegal (starts with a number) |
 | `first+lastname` | illegal (`+` not allowed) |
 | `u_n` | legal but not ideal (not descriptive) |
@@ -400,7 +400,7 @@ print(total)       # 19
 Identifying types:
 
 | Value | Type | Note |
-|---|---|---|
+| --- | --- | --- |
 | `0` | integer | "a unicorn integer," but an integer |
 | `17800923` | integer | no digits after a decimal point |
 | `0.25`, `547.3`, `3.14159265358` | float | |
@@ -526,7 +526,7 @@ If a long `print()` won't fit on one line, break it before or after one of the `
 ### Arithmetic operators
 
 | Symbol | Operation |
-|---|---|
+| --- | --- |
 | `+` | addition |
 | `-` | subtraction |
 | `*` | multiplication (also repeats strings) |
@@ -708,7 +708,7 @@ The **modulo operator** is `%`:
 **Hayloft scenarios** (food-manufacturing efficiency):
 
 | Question | Expression | Answer |
-|---|---|---|
+| --- | --- | --- |
 | Full 24-hour days in a 99-hour pickle ferment | `99 // 24` | 4 |
 | Time of day ready, if started 7 AM Monday | `7 + (99 % 24)` | 10, i.e. 10 AM Friday |
 | Full 12-egg cartons from 5000 eggs | `5000 // 12` | 416 |
@@ -872,7 +872,7 @@ print(f"Hi, {name}!")          # Hi, Sam!
 - `f` or `F` both work. Stick with `f`.
 
 | Code | Output | Lesson |
-|---|---|---|
+| --- | --- | --- |
 | `bag_wt = 42`; `f"Weight: {bag_wt} lbs."` | `Weight: 42 lbs.` | the int is converted to a string automatically, so no TypeError |
 | `f"Weight: {bag_wt / 1.6} kg."` | `Weight: 26.25 kg.` | any expression; int / float gives float |
 | `name = "Phan"`; `f"Hi {name}!\nWelcome!"` | `Hi Phan!` / `Welcome!` | escapes outside the braces are fine |
@@ -927,7 +927,7 @@ model = "IF7680C"
 Each character has an **index**: "its distance from the start of the string." The first character is index **0**. Negative indices count from the end, and the last character is **-1**.
 
 | | | | | | | | |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | Positive | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
 | Character | I | F | 7 | 6 | 8 | 0 | C |
 | Negative | -7 | -6 | -5 | -4 | -3 | -2 | -1 |
@@ -1000,7 +1000,7 @@ print(f"Quality level: {model[-1].lower()}")   # Quality level: c
 Review with `category = "budget"`:
 
 | Want | Expression | Common wrong answers |
-|---|---|---|
+| --- | --- | --- |
 | `b` | `category[-6]` or `category[0]` | `category[1]`, `category[-5]`; `category[0:0]` gives an empty string |
 | `dg` | `category[2:4]` | `[2:3]` gives only `d`; `[3:5]` |
 | `et` | `category[-2:]` | `[-2:-1]` gives only `e`; `[5:]` gives `t` |
@@ -1152,7 +1152,7 @@ To remove `western` from the front, use `del genres[0]` or `genres.remove("weste
 **Which deletion tool to use?** (`snacks = ["popcorn", "nuggets", "gummis", "nachos"]`)
 
 | Situation | Tool |
-|---|---|
+| --- | --- |
 | Remove gummis without knowing their position | `remove()`: `snacks.remove("gummis")` |
 | Remove nachos and print "Sorry, we're out of nachos." | `pop()`: `snacks.pop()` in an f-string |
 | Remove the first item regardless of value | `del snacks[0]` (or `snacks.pop(0)`) |

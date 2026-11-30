@@ -308,6 +308,7 @@ terminal `PATH`.
 | [type-check-all](scripts/type-check-all)       | Runs `tsc` or mypy in every project                                                   |
 | [lint-check-all](scripts/lint-check-all)       | Runs ESLint or `ruff check` in every project                                          |
 | [format-check-all](scripts/format-check-all)   | Runs Prettier or `ruff format --check` in every project                               |
+| [format-fix-all](scripts/format-fix-all)       | Runs Prettier `--write` or `ruff format` in every project except `submission/`        |
 | [summarize-courses](scripts/summarize-courses) | Writes a study guide for each captured course that has none                           |
 
 The three `*-check-all` scripts find projects instead of listing them: a `package.json` that
@@ -316,10 +317,12 @@ parallel and print output only for failures. A Python project with no `.venv` is
 project whose dependencies are not installed fails its type and lint checks; its format check
 still runs, because Prettier resolves from the root.
 
+`format-fix-all` finds projects the same way and skips the generated `submission/` snapshots.
+
 The root counts as a project, and its Python checks run over the whole tree. Its mypy run
-therefore reports import errors from the nested Python projects, and its format checks flag
-tracked files that are kept as they came (course starter files, generated summaries, the Postman
-instruction files).
+therefore reports import errors from the nested Python projects. Files kept as they came
+(generated course summaries, the Postman instruction files) are excluded from both formatters in
+`.prettierignore` and `pyproject.toml`.
 
 `fetch-all` is what the [repo_watch](browser_extensions/repo_watch/) extension runs on a timer.
 A repo with `"auto-pull": true` in [repos.json](repos.json) is fast-forwarded after the fetch

@@ -6,11 +6,11 @@ This course teaches you to build working software by prompting a large language 
 
 The course has eight lessons in three parts:
 
-| Part | Lessons | Focus |
-|---|---|---|
-| Foundations and prompting | 1.1 Getting Started, 1.2 Prompts for Programming, 1.3 Developing Complex Programs | What a program is, setting up Python and IDLE, the prompt template, prompting strategies, libraries |
-| Code quality | 1.4 Debugging, 1.5 Testing, 1.6 Refactoring | Bug types and tracebacks, matching debugging strategies to bug types, unit tests and test cases, refactoring |
-| Scale and tooling | 1.7 Scaling Up, 1.8 AI-Assisted Software Development | SRS, system architecture, Git/GitHub, the four categories of AI coding tools and their tradeoffs |
+| Part                      | Lessons                                                                           | Focus                                                                                                        |
+| ------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Foundations and prompting | 1.1 Getting Started, 1.2 Prompts for Programming, 1.3 Developing Complex Programs | What a program is, setting up Python and IDLE, the prompt template, prompting strategies, libraries          |
+| Code quality              | 1.4 Debugging, 1.5 Testing, 1.6 Refactoring                                       | Bug types and tracebacks, matching debugging strategies to bug types, unit tests and test cases, refactoring |
+| Scale and tooling         | 1.7 Scaling Up, 1.8 AI-Assisted Software Development                              | SRS, system architecture, Git/GitHub, the four categories of AI coding tools and their tradeoffs             |
 
 Sources used: Quantic's course summary ("AI-Assisted Software Development"), the handouts "Getting Started with Python", "Prompts for Programming in ChatGPT" and "Binding to Events on Widgets", and the captured lessons. Most lesson slides were captured with only their learning objectives and images, not their body text. So the definitions and strategies below come mainly from Quantic's PDFs, the lesson images and the key-term lists. No practice-question text was captured. Each lesson's "What the practice questions checked" list is therefore built from that lesson's objectives and tutor review prompts.
 
@@ -47,9 +47,9 @@ A lesson screenshot shows ChatGPT's "Welcome back" dialog with the options **Log
 
 The lesson's slides on this objective weren't captured in text form. Quantic's Python guide frames the setup like this: you write code in **Python**, and "most computer languages work with an intermediary called an **Integrated Development Environment**, or IDE." In Quantic's words, IDEs "contain text editors, debuggers, and automation tools. They allow you to write code and send it to be processed by the language's interpreter."
 
-The tutor review prompt for this lesson asks: *What is the main purpose of a programming language?*
+The tutor review prompt for this lesson asks: _What is the main purpose of a programming language?_
 
-> **Beyond the course:** A computer program is a precise sequence of instructions a computer carries out. Processors only understand machine code, which is binary instructions specific to the chip. A programming language is a human-readable notation for instructions, with strict rules (syntax) and precise meanings (semantics), plus tooling that turns it into something the machine can run. A **compiler** translates the whole program ahead of time (C, Rust, Go). An **interpreter** reads and runs it on the fly. CPython, the standard Python, does both: it compiles your `.py` source to bytecode, then a virtual machine interprets the bytecode. That's why Python can report a syntax error before any of your code runs (see Lesson 1.4). A good short answer to the review prompt: *a programming language lets humans express instructions precisely and unambiguously, in a form that can be translated into something a computer can execute.* Prompting ChatGPT adds one more layer on top: natural language goes to the model, which writes Python, which the interpreter runs.
+> **Beyond the course:** A computer program is a precise sequence of instructions a computer carries out. Processors only understand machine code, which is binary instructions specific to the chip. A programming language is a human-readable notation for instructions, with strict rules (syntax) and precise meanings (semantics), plus tooling that turns it into something the machine can run. A **compiler** translates the whole program ahead of time (C, Rust, Go). An **interpreter** reads and runs it on the fly. CPython, the standard Python, does both: it compiles your `.py` source to bytecode, then a virtual machine interprets the bytecode. That's why Python can report a syntax error before any of your code runs (see Lesson 1.4). A good short answer to the review prompt: _a programming language lets humans express instructions precisely and unambiguously, in a form that can be translated into something a computer can execute._ Prompting ChatGPT adds one more layer on top: natural language goes to the model, which writes Python, which the interpreter runs.
 
 ### Installing Python and IDLE
 
@@ -57,7 +57,7 @@ These are the Quantic conventions worth remembering:
 
 - **Use Python 3.** The course doesn't work with Python 2 ("a small number of critical differences"). As of 2020, Python 2 is no longer supported.
 - **The course was built with Python 3.11.** Other versions may give different outputs, and "the farther back you go, the more likely it is that those differences will be significant."
-- **Version numbers have three parts**, as in 3.11.4. Quantic says there "should be no functional difference between two versions with the same first two numbers (e.g. 3.11.4 and 3.11.3)." Get the highest *x* in 3.11.*x*.
+- **Version numbers have three parts**, as in 3.11.4. Quantic says there "should be no functional difference between two versions with the same first two numbers (e.g. 3.11.4 and 3.11.3)." Get the highest _x_ in 3.11._x_.
 - **IDLE** stands for Integrated Development and Learning Environment. It comes with the Python installer and is "great for beginners", and you'll move to other environments as your skills grow. You can use any Python IDE you already like. The name is also a nod to Eric Idle of Monty Python, the comedy troupe that inspired Python's name.
 - **Windows install:** download from python.org. On the first installer screen, tick **"Add python.exe to PATH"** first, then click **Install Now** (which includes IDLE, pip and documentation). Windows 7 users can use Python 3.8.6, because Python 3.9+ won't run on Windows 7.
 - **Mac install:** download the macOS installer from python.org and click through it.
@@ -135,13 +135,13 @@ chances to guess a random number between 1 and 100. The game should say
 whether each guess is too high or too low.
 ```
 
-| Element | Part of the prompt |
-|---|---|
-| What it does | "number-guessing game", "random number between 1 and 100" |
-| Constraints | "Python program" (language and form) |
-| Inputs | "player has seven chances to guess" |
-| Outputs | "The game should say whether each guess is too high or too low." |
-| Not used | existing knowledge, other instructions |
+| Element      | Part of the prompt                                               |
+| ------------ | ---------------------------------------------------------------- |
+| What it does | "number-guessing game", "random number between 1 and 100"        |
+| Constraints  | "Python program" (language and form)                             |
+| Inputs       | "player has seven chances to guess"                              |
+| Outputs      | "The game should say whether each guess is too high or too low." |
+| Not used     | existing knowledge, other instructions                           |
 
 So **not every prompt needs every element**. Lesson 1.2 gives the full template.
 
@@ -149,7 +149,7 @@ So **not every prompt needs every element**. Lesson 1.2 gives the full template.
 
 Quantic notes that "part of learning Python is learning to debug your code", and that someone in the Python community has probably already written about your problem. It lists these resources in order:
 
-1. **Google**: search the error message, the goal, or the code that isn't working. Include the word *Python*, your operating system and your Python version.
+1. **Google**: search the error message, the goal, or the code that isn't working. Include the word _Python_, your operating system and your Python version.
 2. **Stack Overflow**: often the first search results. "Only post a question to Stack Overflow as a last resort", because contributors are volunteers, so search thoroughly first.
 3. **Python.org**: the official site, "comprehensive and oriented towards experienced programmers."
 4. **Python Wiki**: maintained by Python's writers and the wider community. Search it for a specific function or method.
@@ -202,14 +202,14 @@ interface, and long tons should appear to two decimal places of precision.
 Explain the code you write.
 ```
 
-| Element | Text |
-|---|---|
+| Element                    | Text                                                                             |
+| -------------------------- | -------------------------------------------------------------------------------- |
 | What it does + constraints | "Write a Python program to convert pounds to long tons" (Python is a constraint) |
-| Existing knowledge | "There are 2,240 pounds per long ton." |
-| Inputs | "The user will enter pounds" |
-| Constraints | "into a graphical user interface" |
-| Outputs | "long tons should appear to two decimal places of precision." |
-| Other instructions | "Explain the code you write." |
+| Existing knowledge         | "There are 2,240 pounds per long ton."                                           |
+| Inputs                     | "The user will enter pounds"                                                     |
+| Constraints                | "into a graphical user interface"                                                |
+| Outputs                    | "long tons should appear to two decimal places of precision."                    |
+| Other instructions         | "Explain the code you write."                                                    |
 
 > **Beyond the course:** Here is roughly what a good response to that prompt looks like. Use it to check ChatGPT's output: is there a GUI, the 2,240 constant, two-decimal formatting, and handling for non-numeric input? Python's built-in GUI toolkit is **Tkinter**. The pattern below (window, input widget, button whose `command` calls a function, label showing the result, and `mainloop()`) underlies most of the small GUI programs in this course, including the date calculator and the password manager.
 >
@@ -264,7 +264,7 @@ The lesson asks you to think ahead about what could go wrong and put it in the p
 - **Unavailable resources**: missing or unreadable files, no network, a website that changed.
 - **Unanticipated runtime errors**: while debugging, let them produce a traceback rather than hiding them.
 
-> **Beyond the course:** The reason for "let unanticipated runtime errors generate a traceback" is that a common AI-generated pattern, `try: ... except Exception: print("Something went wrong")`, swallows the traceback you need for debugging. Handle the errors you *expect* specifically (e.g., `except ValueError` for bad input) and let the rest crash loudly during development. Once the program is stable you can add friendlier top-level handling and logging.
+> **Beyond the course:** The reason for "let unanticipated runtime errors generate a traceback" is that a common AI-generated pattern, `try: ... except Exception: print("Something went wrong")`, swallows the traceback you need for debugging. Handle the errors you _expect_ specifically (e.g., `except ValueError` for bad input) and let the rest crash loudly during development. Once the program is stable you can add friendlier top-level handling and logging.
 
 ### Fixing incorrect code
 
@@ -361,10 +361,10 @@ The course summary says "ChatGPT does better with smaller, simpler tasks. Many o
 - **Generated knowledge strategy.** "Prompt ChatGPT to explain its approach to the problem before generating any code. Review that approach, and prompt ChatGPT to make changes where you see flaws in its logic. Then prompt ChatGPT to follow its approach, either all at once or in small steps as suggested by the least to most strategy."
 - **Give ChatGPT the steps.** Providing the steps "eliminat[es] one potential source of error (i.e., a flawed approach) and gives you more control over the operation of the resulting program."
 
-| Approach | When it fits | Tradeoff |
-|---|---|---|
-| One complex prompt | Small or well-understood programs; you can state everything up front | Fewer turns, but more ways to fail at once and harder to find what broke |
-| Incremental (least-to-most) | Larger programs, unfamiliar libraries, many features | More turns, but each step is small, checkable and easy to debug |
+| Approach                    | When it fits                                                         | Tradeoff                                                                 |
+| --------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| One complex prompt          | Small or well-understood programs; you can state everything up front | Fewer turns, but more ways to fail at once and harder to find what broke |
+| Incremental (least-to-most) | Larger programs, unfamiliar libraries, many features                 | More turns, but each step is small, checkable and easy to debug          |
 
 ### Context and the conversation log
 
@@ -403,7 +403,7 @@ Only Fluffy appears in both tables, so only Fluffy appears in the result. Withou
 
 The lesson's captured key terms include a garbled entry (`' lines: > ####`). It appears to refer to **delimiter** lines such as `####` or `***` that separate parts of a prompt, as described in Lesson 1.2.
 
-> **Beyond the course:** The merge shown is an **inner join**: keep only rows whose key appears in both tables. Other joins keep unmatched rows too. A *left join* keeps Fido with a blank Species, and an *outer join* keeps Fido and Whiskers. When prompting, say which one you want. Here is the pandas version with mismatched key names:
+> **Beyond the course:** The merge shown is an **inner join**: keep only rows whose key appears in both tables. Other joins keep unmatched rows too. A _left join_ keeps Fido with a blank Species, and an _outer join_ keeps Fido and Whiskers. When prompting, say which one you want. Here is the pandas version with mismatched key names:
 >
 > ```python
 > import pandas as pd
@@ -439,11 +439,11 @@ A tutor review prompt asks how to state your programming-language preference. Th
 
 Quantic: "**Bugs** are errors in computer programs, and the process of removing them is **debugging**. Bugs come in three general varieties:"
 
-| Type | Quantic's definition | Typical Python example |
-|---|---|---|
-| **Compile-time error** | "the program has bad syntax and won't even start" | Missing parenthesis, bad indentation → `SyntaxError`, `IndentationError` |
-| **Runtime error** | "the program starts but later crashes" | Dividing by zero, missing file, missing library → `ZeroDivisionError`, `FileNotFoundError`, `ModuleNotFoundError` |
-| **Logic error** | "the program runs to completion but doesn't give the correct result" | Wrong formula, off-by-one loop, wrong join type |
+| Type                   | Quantic's definition                                                 | Typical Python example                                                                                            |
+| ---------------------- | -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| **Compile-time error** | "the program has bad syntax and won't even start"                    | Missing parenthesis, bad indentation → `SyntaxError`, `IndentationError`                                          |
+| **Runtime error**      | "the program starts but later crashes"                               | Dividing by zero, missing file, missing library → `ZeroDivisionError`, `FileNotFoundError`, `ModuleNotFoundError` |
+| **Logic error**        | "the program runs to completion but doesn't give the correct result" | Wrong formula, off-by-one loop, wrong join type                                                                   |
 
 ### Tracebacks
 
@@ -477,7 +477,7 @@ One tutor review prompt asks how to identify the error type from a traceback. Th
 > 2. **Frames**: each frame shows the file, the line number, the function (`<module>` is top-level code), the source line, and in 3.11+ markers (`^`, `~`) pointing at the exact expression.
 > 3. **Exception line**: the type (`ZeroDivisionError`) and the message (`division by zero`).
 >
-> Read from the bottom up. First find the error type, then the deepest frame in *your* code, since frames inside libraries are usually not where the bug is. Syntax errors look different because nothing has run yet: Python shows the file, line and a caret, with no call stack.
+> Read from the bottom up. First find the error type, then the deepest frame in _your_ code, since frames inside libraries are usually not where the bug is. Syntax errors look different because nothing has run yet: Python shows the file, line and a caret, with no call stack.
 >
 > ```text
 >   File "/home/me/hello.py", line 1
@@ -494,19 +494,19 @@ Quantic's handout gives these strategies with explicit guidance on when to use e
 2. **Paste the traceback** from a runtime error. Because it gives the specific error and its location, "ChatGPT has lots of information to put the error in context." **"This strategy should always be your first choice when you have a traceback."**
 3. **Explain the problem** in plain language. Include the inputs that cause it and the expected behavior. If you can foresee a wrong "fix" (e.g., "you should change the format of your input"), tell ChatGPT that's not a valid solution. **Use early in the debugging process and for logic errors.** Runtime errors with tracebacks are better handled by pasting the traceback.
 4. **Prompt ChatGPT to explain the approach** it's taking, so you can spot fundamental flaws in its logic. If you find where it goes wrong, tell it to change that part, or ask it to explain the specific step that isn't working. **Use when earlier strategies aren't getting closer to correct code.**
-5. **Prompt ChatGPT to change the approach** when other techniques aren't helping *and you can't tell which part of the approach is flawed*. Say that the current approach isn't working and to try a different one. "That tells ChatGPT what to avoid," and makes it less likely that small bugs fixed earlier come back.
+5. **Prompt ChatGPT to change the approach** when other techniques aren't helping _and you can't tell which part of the approach is flawed_. Say that the current approach isn't working and to try a different one. "That tells ChatGPT what to avoid," and makes it less likely that small bugs fixed earlier come back.
 6. **Search the internet** when you can narrow the problem to a specific line that ChatGPT can't fix. Look for examples of that code used correctly. This is "especially useful for libraries whose interfaces may have changed after ChatGPT was trained." Then **prompt ChatGPT to make the change** so it has the correct version in its context for the rest of the conversation.
 
 A quick way to choose a strategy:
 
-| Situation | First move |
-|---|---|
-| Have a traceback (runtime error) | Paste the traceback |
-| Wrong result, no crash (logic error) | Explain the problem, with the inputs and expected output |
-| Simple prompt, first bad answer | Regenerate (stop after about three bad tries) |
-| Fixes keep failing; flaw identifiable | Ask it to explain its approach, then correct that part |
-| Fixes keep failing; flaw not identifiable | Tell it the approach isn't working and to try a different one |
-| One specific line, probably an outdated library API | Search for current examples, then have ChatGPT apply the fix |
+| Situation                                           | First move                                                    |
+| --------------------------------------------------- | ------------------------------------------------------------- |
+| Have a traceback (runtime error)                    | Paste the traceback                                           |
+| Wrong result, no crash (logic error)                | Explain the problem, with the inputs and expected output      |
+| Simple prompt, first bad answer                     | Regenerate (stop after about three bad tries)                 |
+| Fixes keep failing; flaw identifiable               | Ask it to explain its approach, then correct that part        |
+| Fixes keep failing; flaw not identifiable           | Tell it the approach isn't working and to try a different one |
+| One specific line, probably an outdated library API | Search for current examples, then have ChatGPT apply the fix  |
 
 **Common mistakes:**
 
@@ -626,7 +626,7 @@ The lesson has ChatGPT write the test cases. A good testing prompt names the fun
 >
 > Review generated tests as carefully as generated code. An LLM can write an expected value that is itself wrong.
 
-### Reading test results and fixing code *and* tests
+### Reading test results and fixing code _and_ tests
 
 The lesson ran a suite of nine tests. The first run's summary line was:
 
@@ -672,14 +672,14 @@ The lesson objective is fixing errors **in code and in tests**. When a test fail
 
 Quantic: "**Refactoring** is changing the underlying structure of code without changing what the code does. It's done for several reasons, including performance, modernization, rehosting, maintainability, and security." The lesson objectives add **readability**.
 
-| Reason | Meaning |
-|---|---|
-| Readability | Easier for people to understand (clear names, simpler logic, comments) |
-| Maintainability | Easier to change and fix later |
-| Performance | Runs faster or uses fewer resources |
-| Modernization | Uses current language features and libraries instead of outdated ones |
-| Rehosting | Moves code to a new platform or environment (e.g., desktop to web or cloud) |
-| Security | Removes vulnerabilities (e.g., hard-coded passwords, unsafe input handling) |
+| Reason          | Meaning                                                                     |
+| --------------- | --------------------------------------------------------------------------- |
+| Readability     | Easier for people to understand (clear names, simpler logic, comments)      |
+| Maintainability | Easier to change and fix later                                              |
+| Performance     | Runs faster or uses fewer resources                                         |
+| Modernization   | Uses current language features and libraries instead of outdated ones       |
+| Rehosting       | Moves code to a new platform or environment (e.g., desktop to web or cloud) |
+| Security        | Removes vulnerabilities (e.g., hard-coded passwords, unsafe input handling) |
 
 This definition answers the Lesson 1.7 tutor prompt about how refactoring differs from adding features. **Refactoring keeps behavior the same; adding a feature changes behavior.** Say which one you want when prompting, and don't mix them in one request.
 
@@ -720,7 +720,7 @@ Quantic's explanation:
 
 Quantic's notes: the lambda "could also be a function or method defined as normal with the `def` statement." Also, even though the function doesn't use the event data, "you still have to specify an `event` parameter because Tkinter will pass it when it calls the function."
 
-> **Beyond the course:** The handout spells the method `curseselection()`. The real Tkinter method is **`curselection()`** (one "e", short for "cursor selection"). Copying the handout's spelling gives `AttributeError: 'Listbox' object has no attribute 'curseselection'`. `curselection()` returns a *tuple* of selected indices, which may be empty. Here is the same behavior refactored for readability and robustness: a named method instead of a nested lambda, and a guard for an empty selection.
+> **Beyond the course:** The handout spells the method `curseselection()`. The real Tkinter method is **`curselection()`** (one "e", short for "cursor selection"). Copying the handout's spelling gives `AttributeError: 'Listbox' object has no attribute 'curseselection'`. `curselection()` returns a _tuple_ of selected indices, which may be empty. Here is the same behavior refactored for readability and robustness: a named method instead of a nested lambda, and a guard for an empty selection.
 >
 > ```python
 > def on_url_double_click(self, event):
@@ -767,12 +767,12 @@ Quantic's notes: the lambda "could also be a function or method defined as norma
 
 Quantic: "In addition to small utility programs, AI models like ChatGPT can help develop large, complex systems. Often the best place to start is a **software requirement specification (SRS)**, which documents the functional and non-functional requirements of the system in sufficient detail for a model to develop code."
 
-- **Functional requirements** are what the system must *do*: features and behaviors ("Users can add, edit and delete saved credentials").
+- **Functional requirements** are what the system must _do_: features and behaviors ("Users can add, edit and delete saved credentials").
 - **Non-functional requirements** are how well it must do it, and under what constraints: performance, security, usability, reliability, platform ("Passwords are stored encrypted"; "Search results appear within 1 second").
 
 The lesson's key terms also include the **product requirements document (PRD)** and **user stories**, used alongside the SRS. The captured material doesn't define them.
 
-> **Beyond the course:** A **PRD** is usually written from the product or business side. It describes the problem, target users, goals and features, and *why* the product should exist. An **SRS** is more technical and precise about *what the software must do*, and is detailed enough to build and test against. **User stories** are short requirement statements from a user's point of view, typically written as *"As a [type of user], I want [goal] so that [benefit]"*, often with acceptance criteria. For example: "As a returning user, I want to search my saved sites so that I can find a password quickly. *Acceptance:* the list filters as I type; search is case-insensitive."
+> **Beyond the course:** A **PRD** is usually written from the product or business side. It describes the problem, target users, goals and features, and _why_ the product should exist. An **SRS** is more technical and precise about _what the software must do_, and is detailed enough to build and test against. **User stories** are short requirement statements from a user's point of view, typically written as _"As a [type of user], I want [goal] so that [benefit]"_, often with acceptance criteria. For example: "As a returning user, I want to search my saved sites so that I can find a password quickly. _Acceptance:_ the list filters as I type; search is case-insensitive."
 >
 > A workable flow with an LLM:
 >
@@ -800,7 +800,7 @@ Quantic: "A **system architecture** documents a system's components and how they
 
 For AI-assisted work, an architecture also tells the model where new code belongs and which interfaces it must respect. That keeps each prompt focused on one component, which applies the course's "smaller, simpler tasks" principle at the system level.
 
-> **Beyond the course:** A lightweight architecture description lists components (e.g., *UI*, *application logic*, *storage*, *external APIs*), each one's responsibility, the data flowing between them, and the interfaces (function signatures, API endpoints, file formats). Diagrams help. The C4 model (context, containers, components, code) is a popular way to show architecture at increasing levels of zoom.
+> **Beyond the course:** A lightweight architecture description lists components (e.g., _UI_, _application logic_, _storage_, _external APIs_), each one's responsibility, the data flowing between them, and the interfaces (function signatures, API endpoints, file formats). Diagrams help. The C4 model (context, containers, components, code) is a popular way to show architecture at increasing levels of zoom.
 
 ### Version control: Git and GitHub
 
@@ -865,10 +865,10 @@ Quantic: "AI software engineering tools vary in their approach. The four categor
 
 Quantic's comparison table:
 
-| | Prompt only | AI IDE | Async agent | CLI AI agent |
-|---|---|---|---|---|
-| Tech expertise required | near zero | some | more | most |
-| Dev productivity multiplied | least | more | most | most |
+|                             | Prompt only | AI IDE | Async agent | CLI AI agent |
+| --------------------------- | ----------- | ------ | ----------- | ------------ |
+| Tech expertise required     | near zero   | some   | more        | most         |
+| Dev productivity multiplied | least       | more   | most        | most         |
 
 Note that the table rates async agents and CLI agents as **tied** for the most productivity. CLI agents are distinguished by requiring the most expertise.
 
@@ -876,12 +876,12 @@ The lesson's key terms also include **vibe coding**. In context it's associated 
 
 ### Analyzing the tradeoffs
 
-| Category | Best for | Strengths | Limitations |
-|---|---|---|---|
-| Prompt-only | Prototypes, simple web apps, non-programmers | Near-zero setup, hosting and deployment built in | Limited to simple apps inside the platform; least control; hard to maintain what you don't understand |
-| AI IDE | Day-to-day development of large, complex projects | Sees your whole project; you review each change as it's made; familiar editor | Requires knowing how to code and use an IDE; you're in the loop for every step |
-| Async agent | Well-defined tasks you can hand off (bug fixes, features, tests) | Works on its own in the cloud, possibly in parallel; you review the result | Needs clear task specs and good review skills; less immediate control |
-| CLI agent | Power users, scripted and automated workflows | Same autonomy as async agents, plus terminal use, scripting and integration with existing tooling | Requires the most expertise (command line, Git, environments); powerful actions need guardrails |
+| Category    | Best for                                                         | Strengths                                                                                         | Limitations                                                                                           |
+| ----------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Prompt-only | Prototypes, simple web apps, non-programmers                     | Near-zero setup, hosting and deployment built in                                                  | Limited to simple apps inside the platform; least control; hard to maintain what you don't understand |
+| AI IDE      | Day-to-day development of large, complex projects                | Sees your whole project; you review each change as it's made; familiar editor                     | Requires knowing how to code and use an IDE; you're in the loop for every step                        |
+| Async agent | Well-defined tasks you can hand off (bug fixes, features, tests) | Works on its own in the cloud, possibly in parallel; you review the result                        | Needs clear task specs and good review skills; less immediate control                                 |
+| CLI agent   | Power users, scripted and automated workflows                    | Same autonomy as async agents, plus terminal use, scripting and integration with existing tooling | Requires the most expertise (command line, Git, environments); powerful actions need guardrails       |
 
 A tutor prompt asks when you'd choose an async agent over an IDE-based tool. From Quantic's descriptions: choose an async agent when the task is well defined and can be handed off to work on independently, so you don't need to supervise each step. Use an AI IDE when you want to work interactively, steering and reviewing changes as they happen.
 
@@ -892,7 +892,7 @@ A tutor prompt asks when you'd choose an async agent over an IDE-based tool. Fro
 > - Git branches and diffs (Lesson 1.7) let you review and undo it.
 > - Refactoring discipline (Lesson 1.6) keeps an AI-grown codebase maintainable.
 >
-> Practical guardrails for agents: run them on a branch or in a sandbox, limit which commands they can run without approval, keep secrets out of the repository, and review every diff before merging. Tool names and features in this space change quickly. The four *categories* are the lasting idea.
+> Practical guardrails for agents: run them on a branch or in a sandbox, limit which commands they can run without approval, keep secrets out of the repository, and review every diff before merging. Tool names and features in this space change quickly. The four _categories_ are the lasting idea.
 
 ### What the practice questions checked
 
@@ -1004,4 +1004,4 @@ A tutor prompt asks when you'd choose an async agent over an IDE-based tool. Fro
 
 ---
 
-*Generated 2026-11-30 by `summarize.py` with claude-opus-5-5 from 8 ungraded lessons and Quantic's course PDFs. Quoted definitions are Quantic's; blockquotes marked Beyond the course are not.*
+_Generated 2026-11-30 by `summarize.py` with claude-opus-5-5 from 8 ungraded lessons and Quantic's course PDFs. Quoted definitions are Quantic's; blockquotes marked Beyond the course are not._

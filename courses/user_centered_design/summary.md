@@ -127,7 +127,7 @@ B. "Our mission is to use appealing imagery, visitor reviews, and in-app
 The parks service's board, combining Quantic's examples with the correct practice answers:
 
 | Dimension | Guiding question | Entries |
-|---|---|---|
+| --- | --- | --- |
 | **Offering** | What are their products and services? | expert guidance for exploration; *safe and easy access to natural wonders* |
 | **Approach** | How do they provide products and services? | via detailed signage and print literature; via conservation; *via visitor's guides and information centers* |
 | **Skill** | What are they good at? | first-hand expertise in regional flora and fauna; encouraging stewardship; *finding routes through the wilderness* |
@@ -147,7 +147,7 @@ Common mistakes from the practice feedback:
 The full list of stakeholders can be long, so **focus on high-priority stakeholders first**: tell them about the project and get their input. Quantic names four high-priority groups:
 
 | High-priority group | Parks-app example | Why they matter (Quantic's feedback) |
-|---|---|---|
+| --- | --- | --- |
 | Groups that will **contribute directly** to the app | Appex's dev team; tech specialists at the parks service | The app must integrate with the client's technical capabilities, and the builders know best what is feasible. |
 | Groups **in contact with prospective users** | Visitor support at the parks service; user analysts at Appex | The app's users don't exist yet, and these people already talk to park visitors and to users of similar apps. |
 | Groups **responsible for messaging** about the app | Marketing and brand strategists at the parks service | They shape how the app, and the client through it, is perceived, and they know how to fit the app to the existing brand. |
@@ -188,7 +188,7 @@ Users are the hiking app's "most influential stakeholders." Quantic says: "The m
 > **Beyond the course:** Brief notes on each method:
 >
 > | Method | Good for | Watch out for |
-> |---|---|---|
+> | --- | --- | --- |
 > | Interviews | Depth, motivations, the "why" | Small samples; leading questions |
 > | Direct observation (contextual inquiry) | What people actually *do*, which often differs from what they say | Observer effect; time cost |
 > | Surveys | Breadth and quantifying patterns | Shallow answers; bias from question wording |
@@ -233,7 +233,7 @@ User types can still be too abstract to design for. **User personas** let stakeh
 **Persona format** used in the course:
 
 | Field | Content |
-|---|---|
+| --- | --- |
 | Name and Type | e.g., Carl Watts, Type: "Dabbler" |
 | Photo | A realistic image that matches the persona's context |
 | Personal quote | One sentence in the persona's own voice |
@@ -345,7 +345,7 @@ The lesson begins with Carl's persona, the input for writing user stories, and w
 ### The units of Agile Scrum
 
 | Unit | Quantic's definition |
-|---|---|
+| --- | --- |
 | **Epics** | "The largest units, which are brief and generic descriptions of large sets of tasks to be completed. They're frequently confined to the backlog until it's time to allocate portions of them to sprints." |
 | **User stories** | "Informal descriptions of a user's goal regarding an app feature, written from that user's perspective." |
 | **Subtasks** | "The smallest units, which are the individual steps that must be taken to complete a user story." |
@@ -622,7 +622,7 @@ A design system breaks its assets into **five nested categories** and governs ho
 From smallest to largest:
 
 | Category | Quantic's definition |
-|---|---|
+| --- | --- |
 | **Elements** | "Items which can't be broken down any further without losing definition. They include buttons, search bars, and toggles." |
 | **Components** | "Groups of elements that function as a unit." |
 | **Modules** | "Groups of components that form a distinct section of an app's interface." |
@@ -648,7 +648,7 @@ The "atomic" analogy comes from **Brad Frost**, whose book *Atomic Design* was a
 These rulings, from the practice feedback, define how Quantic draws the lines:
 
 | Asset | Quantic's category | Reasoning |
-|---|---|---|
+| --- | --- | --- |
 | Toggle | **Element** | Removing the green gives you its "off" state, but removing anything else makes it unrecognizable as a toggle. |
 | Search bar (rectangle + magnifying glass) | **Element** | "The magnifying glass makes this rectangle recognizable as a search bar. They go together." Without it, it's just a rectangle. |
 | Like counter ("10,758 Likes") | **Element** | Neither "10,758" nor "Likes" alone is recognizable as a likes counter. |
@@ -667,7 +667,7 @@ These rulings, from the practice feedback, define how Quantic draws the lines:
 ### Administrative components of a design system
 
 | Administrative component | Quantic's definition |
-|---|---|
+| --- | --- |
 | **Style guide** | "Repository of fundamental visual standards for color, shape, size, and typography." Also called brand guides, design guides, or graphics standards manuals. |
 | **UI kit** | "File for storing all elements." A design file for referencing all the system's elements in all their states. |
 | **Pattern library** | "Repository of standards for assembling components and larger assets." |
@@ -747,7 +747,7 @@ Body Text, etc.              Helvetica Light (50%)           Sentence case
 > **Beyond the course:** How this vocabulary maps to code and to other sources:
 >
 > | Quantic | Brad Frost's *Atomic Design* | In a front-end codebase |
-> |---|---|---|
+> | --- | --- | --- |
 > | Elements | Atoms | Base components: `Button`, `Toggle`, `Icon` |
 > | Components | Molecules | Composite components: `SearchForm`, `LoginForm` |
 > | Modules | Organisms | Sections: `SiteHeader`, `PostCard`, `ParkList` |

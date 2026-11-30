@@ -5,7 +5,7 @@ This course introduces Python's two remaining built-in collection types. **Dicti
 The course has nine lessons:
 
 | Lesson | Topic | Running example |
-|---|---|---|
+| --- | --- | --- |
 | 1.1 | Dictionary basics: creating, adding, reading, changing, and deleting entries | City Zoo feeding chart; gas station prices |
 | 1.2 | Iterating over dictionaries: `in`, `values()`, `items()`, tuple unpacking, order, sorting | Monty's Motor Mart; United Bank of Python |
 | 1.3 | Dictionary operations: `len()`, `get()`, `pop()` | Monty's Motor Mart; bank accounts |
@@ -76,7 +76,7 @@ Good keys from the practice: `42`, `"spam"`, `("a", "b")`. Bad keys: `[1, 2, 3]`
 Which of these groups of pairs would work as a dictionary?
 
 | Keys | Values | Works? |
-|---|---|---|
+| --- | --- | --- |
 | `"KodeSkool"`, `"PythonPrep"`, `"StudyHall"` | `4.78`, `3.95`, `4.42` | Yes. All keys are strings. |
 | `42`, `(15, "spam")`, `"Have Food?"` | `"Elsa"`, `["int", "str"]`, `True` | Yes. Keys mix types but are all valid, and values can be anything. |
 | `["Lions", 16]`, `["Snakes", 7]`, `["Hens", 23]` | `"Meat"`, `"Mice"`, `"Corn"` | No. The keys are lists. |
@@ -272,7 +272,7 @@ Common mistakes from the feedback:
 "As of Python 3.7, dictionaries preserve the order their entries were created in." Earlier versions may or may not preserve order, so don't assume any order if your code might run on a version before 3.7. Four experiments on `prices`:
 
 | Operation | Result |
-|---|---|
+| --- | --- |
 | `prices["Pickup"] = 10000` (new key) | Pickup goes **last**. The order is not alphabetical. |
 | `del prices["Coupe"]` | The remaining entries **keep their order**. |
 | `prices["Coupe"] = 8500` (re-adding a deleted key) | Coupe goes **last**: "Once you delete an entry from a dictionary, Python forgets it was ever there." |
@@ -599,7 +599,7 @@ print(triple_trifle)    # still only one "kiwi"
 The colon gives a dictionary away. If unsure, check with `type()` in the shell. From the "Python pantry" practice:
 
 | Literal | Result |
-|---|---|
+| --- | --- |
 | `{1: "one", 2: "two"}` | dictionary |
 | `{1, "one", 2, "two"}` | a set, not a dictionary |
 | `{1, "one": 2, "two"}` | `SyntaxError` |
@@ -631,7 +631,7 @@ You'll sometimes hear these called "container types." Quantic's characteristics:
 - **Sliceable:** can select multiple elements based on numeric ranges
 
 | | mutable | ordered | indexable | sliceable |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | list | yes | yes | yes | yes |
 | tuple | no | yes | yes | yes |
 | dictionary | yes | yes | yes | no |
@@ -684,7 +684,7 @@ Key hints from the slides and PDF:
 
 ### Pro tip: use the documentation
 
-"The Python universe is so vast that even experts can't keep it all in their heads. They rely on documentation." Bookmark the docs (https://docs.python.org/release/3.9.1/) and browse them. Lesson 1.8 covers how to use them.
+"The Python universe is so vast that even experts can't keep it all in their heads. They rely on documentation." Bookmark the docs (<https://docs.python.org/release/3.9.1/>) and browse them. Lesson 1.8 covers how to use them.
 
 ### What the practice questions checked
 
@@ -743,7 +743,7 @@ triple_trifle.discard("banana")   # nothing happens
 Quantic's comment on `discard()`: "CompSci types call this 'failing silently.' Whether that's a good thing depends on your application."
 
 | Task | Tool |
-|---|---|
+| --- | --- |
 | Find the number of elements in a set | `len()` |
 | Iterate over a set or check membership of one element | `in` |
 | Remove an element without raising an error if it's absent | `discard()` |
@@ -756,7 +756,7 @@ Dictionary keys are limited to certain types. "Sets have a similar requirement: 
 "The built-in `hash(value)` function returns an integer for hashable objects and raises a `TypeError` for unhashable objects."
 
 | Type | Hashable? | Quantic's note |
-|---|---|---|
+| --- | --- | --- |
 | Booleans | Yes | |
 | Numbers (int, float, complex) | Yes | "All integers and floats are hashable." Complex numbers too, though not taught. |
 | Strings | Yes | "Even empty strings are hashable." |
@@ -1005,7 +1005,7 @@ Quantic: "The concept of a 'difference' between sets is slightly different than 
 ### Summary table
 
 | Question | Method | Operator |
-|---|---|---|
+| --- | --- | --- |
 | Are the elements of one set all in another? | `issubset()` | `<=` |
 | What elements are in either of two sets? | `union()` | `\|` |
 | What elements are common to two sets? | `intersection()` | `&` |
@@ -1234,7 +1234,7 @@ Note the double quotes around the f-string, because single quotes are used insid
 ### Mixing types
 
 | Structure | Initialization |
-|---|---|
+| --- | --- |
 | A list of dictionaries | `[{}, {}]` (or `[dict(), dict()]`) |
 | A dictionary with sets as values | `{"a": set(), "b": set()}`, then add with `d["a"].add(42)` |
 | A list of sets | `[set(), set()]` |
@@ -1268,7 +1268,7 @@ The contents of `hobby` **changed**. "While tuples are immutable, the elements i
 ### Choosing the right structure
 
 | Task | Best choice | Why the alternatives fail |
-|---|---|---|
+| --- | --- | --- |
 | Thesaurus: look up synonyms by word; synonyms in order; add/delete synonyms | **dictionary of lists** | Sets are unordered. A list of lists can't be indexed by word. A list of dictionaries is "inside-out." |
 | Gradebook: index tests by date, grades by student name | **dictionary of dictionaries** | Lists and tuples index only by integer, and tuples can't grow. |
 | Blood samples: three measurements each; nothing can change; samples in order | **tuple of tuples** | Any list or dictionary layer is mutable. |
@@ -1357,7 +1357,7 @@ PDF notes:
 
 **Lesson goals:** "Explore Python's online documentation." "Use Python's documentation to find out what operations are valid for various collection data types."
 
-You now know six iterable types: strings, lists, ranges, tuples, dictionaries, and sets. The documentation tells you what each can do. "True Pythonistas use *online* documentation." The course uses 3.9.1 (https://docs.python.org/release/3.9.1/). Use the version selector at the top of the docs to match your own version.
+You now know six iterable types: strings, lists, ranges, tuples, dictionaries, and sets. The documentation tells you what each can do. "True Pythonistas use *online* documentation." The course uses 3.9.1 (<https://docs.python.org/release/3.9.1/>). Use the version selector at the top of the docs to match your own version.
 
 ### Navigating the docs
 
@@ -1369,7 +1369,7 @@ You now know six iterable types: strings, lists, ranges, tuples, dictionaries, a
 ### Common Sequence Operations (from the docs table)
 
 | Operation | Result |
-|---|---|
+| --- | --- |
 | `x in s` | `True` if an item of `s` is equal to `x`, else `False` |
 | `x not in s` | `False` if an item of `s` is equal to `x`, else `True` |
 | `s + t` | the concatenation of `s` and `t` |
@@ -1418,7 +1418,7 @@ Findings from the docs:
 - **`pop()`** works on **list, dictionary, and set**, but differently on each:
 
 | Call | Behavior |
-|---|---|
+| --- | --- |
 | *list*`.pop()` | uses an optional numeric index; with no index, removes the last item |
 | *set*`.pop()` | removes an arbitrary element (sets are unordered and unindexed) |
 | *dictionary*`.pop()` | uses a mandatory key and an optional default value |
@@ -1428,7 +1428,7 @@ Findings from the docs:
 Quantic's chart, "Operations Common to Multiple Iterable Types" (superscripts refer to the notes below):
 
 | Operation | tuple | string | range | list | dictionary | set |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | `==`, `!=` | ✔ | ✔ | ✔ | ✔ | ✔¹ | ✔¹ |
 | `in` / `not in` | ✔ | ✔ | ✔ | ✔ | ✔² | ✔ |
 | `len()` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |

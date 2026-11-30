@@ -3,7 +3,7 @@
 This course from Quantic School of Business and Technology covers the JavaScript layer of front-end web development. It also covers the design thinking that decides how a web page should behave when people use it. The course is organized as seven lessons:
 
 | Lesson | Topic | Running example |
-|---|---|---|
+| --- | --- | --- |
 | 1.1 | JavaScript Fundamentals, Part 1: linking JS, output methods, variables, arrays, loops, conditionals | An alarm-clock program |
 | 1.2 | JavaScript Fundamentals, Part 2: functions, scope, hoisting, synchronicity, `setTimeout` | A final-exam grade calculator; fixing the alarm clock |
 | 1.3 | JavaScript Objects: object literals, constructors, prototypes | A course-schedule organizer (plus a Galaga-style game for illustration) |
@@ -93,7 +93,7 @@ For a simple value, all three produce the same output. The difference is whether
 > **Beyond the course:** The keywords differ in three ways:
 >
 > | | `var` | `let` | `const` |
-> |---|---|---|---|
+> | --- | --- | --- | --- |
 > | Scope | function | block | block |
 > | Reassignable | yes | yes | no |
 > | Use before declaration | gives `undefined` | `ReferenceError` (temporal dead zone) | `ReferenceError` (temporal dead zone) |
@@ -406,7 +406,7 @@ setTimeout(functionRef, delay, param1)
 ```
 
 | Parameter | Meaning (from the practice) |
-|---|---|
+| --- | --- |
 | `functionRef` | "a reference to a function". This is **not** a function call: "Do not include the `()` when referencing a function. Only include the name." |
 | `delay` | In **milliseconds** (1000 ms = 1 second). |
 | (timing) | The function runs **after** the delay: "The `setTimeout` function runs through the delay, or timer, and then it executes the referenced function." |
@@ -518,7 +518,7 @@ Related data is often grouped in **an array** ("a sequence of several variables,
 The Galaga illustration:
 
 | Object | Properties | Methods |
-|---|---|---|
+| --- | --- | --- |
 | Enemy | `type: "wasp"`, `speed: 10` | `move()`, `hurtEnemy()` |
 | Laser | `color: "red"`, `speed: 50` | `move()`, `hurtEnemy()` |
 | Player | `lives: 3`, `speed: 20` | `move()`, `loseLife()`, `shoot()` |
@@ -660,7 +660,7 @@ Conventions and mistakes:
 
 ### Prototypes and prototypal inheritance
 
-In the console, typing `course1` shows a section labeled "Object Prototype", "[[Prototype]]", or "__proto__", depending on the browser.
+In the console, typing `course1` shows a section labeled "Object Prototype", "[[Prototype]]", or "**proto**", depending on the browser.
 
 **Prototypes**: "Built-in JavaScript objects that provide a set of generic properties and methods that every object of a particular type inherits." "There's no need to explicitly define them. These properties and methods will always be available."
 
@@ -814,7 +814,7 @@ Quantic's summary:
 Members to know, with MDN's descriptions as used in the practice:
 
 | Member | What it does |
-|---|---|
+| --- | --- |
 | `Node.textContent` | The textual content of an element and all its descendants |
 | `Document.createElement()` | Creates a new element with the given tag name (any tag, not just a `div`) |
 | `Element.append()` | Inserts a set of `Node` objects or strings after the last child of the element |
@@ -889,7 +889,7 @@ Wrong forms: `function strikeItem($index)`, `$items(index)`, and `.setAttribute(
 ### Review: reading DOM code
 
 | Code | What it does |
-|---|---|
+| --- | --- |
 | `$cart` | names a reference variable |
 | `$cart.textContent = "hi"` | updates the value of a property |
 | `$cart.append(item)` | calls a method |
@@ -1171,7 +1171,7 @@ From Quantic's handout: "These are ten general principles for user interface des
 The lesson walks through redesigning a to-do app ("My To-Do List": tasks, a "task..." input field and an **Add** button). It adds features while naming the heuristic behind each:
 
 | Design decision (from the lesson's mockups) | Heuristic |
-|---|---|
+| --- | --- |
 | "I'll let users highlight, just like they would with a real-world list." A **Highlight** tool marks a task in yellow | #2 Match between system and the real world |
 | "I'll allow users to Cancel or Undo any actions they make." Either a "Delete Highlighted Task?" dialog with **Cancel**/**Yes**, or an **Undo** button | #3 User control and freedom |
 | Choosing a delete control. The candidate icons were a trash can, a thumbs-down, a slashed zero and an "x"; the finished app uses the red **trash can** beside each task | Choosing the familiar convention reflects #4 Consistency and standards |

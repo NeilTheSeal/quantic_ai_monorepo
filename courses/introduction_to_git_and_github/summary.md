@@ -9,7 +9,7 @@ This course covers the Git version control system and GitHub, the hosting servic
 The course has four lessons that move from a single local folder out to team collaboration:
 
 | Lesson | Focus |
-|---|---|
+| --- | --- |
 | 1.1 Git Basics | Why version control exists; the data model (blobs, trees, commits, hashes); staging and committing; `git log`, `git status`, checkout |
 | 1.2 Branching and Merging | Branches, merges, merge conflicts, rebasing, stashing |
 | 1.3 Remote Git and GitHub | Remote repositories, `git remote add`, push / fetch / pull / clone, creating a repo on GitHub |
@@ -131,7 +131,7 @@ The practice this diagram teaches is that staging lets you pick what goes into e
 #### Important commands for staging and committing (Quantic's table)
 
 | Command | What it does (Quantic) |
-|---|---|
+| --- | --- |
 | `git init` | initializes an empty repository. |
 | `git add .` | adds all changes to staging. |
 | `git commit -m "message"` | adds a simple inline commit message without having to open an external text editor. |
@@ -426,7 +426,7 @@ git stash pop              # reapply the stashed changes and drop them from the 
 ### Merge vs rebase vs stash at a glance
 
 | | What it does | New merge commit? | Rewrites history? | Typical use |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | **Merge** | Combines two branches into a single merge commit | Yes (unless fast-forward) | No | Bringing finished work into `main` |
 | **Rebase** | Moves one branch's work onto another with no merge commit | No | Yes (new hashes) | Keeping a private branch current; linear history |
 | **Stash** | Sets aside uncommitted changes locally | No (not a branch operation) | No | Clearing the working directory temporarily |
@@ -497,7 +497,7 @@ git push
 Quantic lists four:
 
 | Command | Quantic's definition |
-|---|---|
+| --- | --- |
 | `git pull` | "brings the remote's latest commits directly into the local working directory." |
 | `git push` | "moves new commits from the local repository into the remote." |
 | `git clone <url>` | "downloads a copy of a remote repository to your local machine." |

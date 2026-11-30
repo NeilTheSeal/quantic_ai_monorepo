@@ -10,7 +10,7 @@ This course covers the ethical and professional practices behind responsible sof
 The course has six lessons, and most of them follow a consultant named **Jasmin** through a series of workplace cases:
 
 | Lesson | Topic | Scenario |
-|---|---|---|
+| --- | --- | --- |
 | 1.1 | Ethics in Software Development | Three ethical frameworks and the software engineering code of ethics |
 | 1.2 | IDEA Principles | Inclusion, diversity, equity, accessibility |
 | 1.3 | Professional Responsibilities | Jasmin mediates between manager Finn and engineers Anya and Krystal |
@@ -52,7 +52,7 @@ The lesson illustrates deontology with a painting of an 18th-century man in a po
 The frameworks are used throughout the course, so these applications are a large part of what the lesson teaches:
 
 | Situation (lesson) | Framework | Quantic's reasoning |
-|---|---|---|
+| --- | --- | --- |
 | Anya hoards knowledge (1.3) | Utilitarianism | "Outcomes for the company are worse when individuals don't collaborate." |
 | Krystal takes credit for Anya's ideas (1.3) | Deontology | "Would you want someone taking credit for *your* ideas?" |
 | A hacker moves a corrupt politician's money to charities (1.4) | Both | Going "by the rule of law like a deontologist might," it is unethical. Utilitarians "may consider it ethical since it would help many people in need." |
@@ -207,7 +207,7 @@ Manager version: if Krystal credits everyone but Anya in a presentation, Finn sh
 "According to the software engineering code of ethics, professionals *must* provide honest, constructive feedback on others' work." Feedback is constructive when it is **actionable**, **explains why**, and treats the recipient as a person.
 
 | Feedback | Verdict | Why |
-|---|---|---|
+| --- | --- | --- |
 | Telling Krystal she's bad at Python and should let someone else do that part of her job | Not constructive | Insulting, and gives "no tangible ideas for improving." Anya should help her improve. |
 | Explaining why she's changing code in a review and how the changes improve the product | Constructive | "Direct and actionable feedback." |
 | Saying the team resents Krystal for late work | Not constructive | Hostile; framing it as "her against the rest of the team" makes things worse. |
@@ -219,7 +219,7 @@ Manager version: if Krystal credits everyone but Anya in a presentation, Finn sh
 "As an employee, you have to be honest about your skill set." Quantic cites a study finding that 78% of job seekers lie or misrepresent themselves during hiring, especially about skills. Misrepresentation can lead to consequences such as termination.
 
 | Skill level | The right response |
-|---|---|
+| --- | --- |
 | Knows a little Python, not proficient | "I'll take a course to improve what I already know." |
 | Great with Java | "Let me show you how that works." (share expertise) |
 | Knows nothing about C++ | "I don't have any experience with that." (admit limits; don't "risk causing serious harm") |
@@ -238,7 +238,7 @@ Anya then says Finn is unfair and his expectations are confusing.
 Classifications from the practice questions:
 
 | Statement or situation | Type |
-|---|---|
+| --- | --- |
 | "I'm paid fairly for the work that I do, and when I work overtime, I'm compensated." | Distributive (fairness of rewards, such as salary) |
 | "My manager doesn't play favorites and treats everyone the same." | Interactional (fairness of the manager-employee relationship) |
 | "My manager makes decisions in an unbiased and equitable way." | Procedural (a workplace "organized by fair processes and procedures rather than whims") |
@@ -270,7 +270,7 @@ The tutor asks you to explain distributive vs. procedural justice in exactly the
 "Being transparent is also important. A manager who's up front and honest with their employees will win their trust more."
 
 | Finn's statement | Clear? | Why |
-|---|---|---|
+| --- | --- | --- |
 | "We have approval to hire a contractor at no more than $40/hour… done within six months." | Clear | Realistic estimates for time, cost and resources |
 | "Help phone screen candidates… I'm looking for someone who's done good work." | Not clear | "Good work" is undefined, and two people may define it differently |
 | "Our team can't accept gifts valued at more than $100, no exceptions." | Clear | Well-defined gift policy |
@@ -355,7 +355,7 @@ Common mistake: thinking that eliminating tests is the problem. It "is not a pro
 **Fraud:** "Lying or deceiving in order to take something valuable from another person." Oasis would be lying about test results in exchange for customers' money.
 
 | Is it fraud? | Example | Quantic's reasoning |
-|---|---|---|
+| --- | --- | --- |
 | Yes | Tricking someone to steal their identity | Deceitful, and causes serious financial problems for victims |
 | Yes | A fake website to steal cryptocurrency (look-alike domains such as "wwwblockchain.com" or "conibase.com") | A real-life case |
 | Yes | Tech support scams | Prey on vulnerable people and demand payment for "services" |
@@ -384,7 +384,7 @@ Oasis wants engineers to "borrow" someone else's source code.
 Ways to avoid IP issues:
 
 | Idea | Verdict | Reasoning |
-|---|---|---|
+| --- | --- | --- |
 | Create original images and graphics for the app | Good | No one else can claim infringement |
 | Get licenses from copyright holders for music in ads | Good | "Without license and consent, you should never consider using protected content." |
 | Use royalty-free stock photos | Good | Generally usable without issue, but "it's a best practice to give credit to the creator" |
@@ -402,7 +402,7 @@ Ways to avoid IP issues:
 ### Other legal areas a business must know
 
 | Business change | Laws to learn about | Note |
-|---|---|---|
+| --- | --- | --- |
 | Expanding into new countries | Sales tax and import laws | Cross-border commerce means different rules per country |
 | Hiring contractors | Labor laws for different categories of employees | Gig platforms (drivers, dog walkers, personal shoppers) face scrutiny if they misclassify workers |
 | Collecting customer data worldwide | Data privacy laws | For example the GDPR, which "codifies and unifies data privacy laws across all EU member countries" |
@@ -447,7 +447,7 @@ Liam suspects Oasis claims to recycle its lab plastics but doesn't.
 "Polluting, emitting greenhouse gases, and wasting resources are all types of environmental harm."
 
 | Case | Classification |
-|---|---|
+| --- | --- |
 | An electronics maker lies about where it dumps hazardous waste and actually dumps it in a protected area | Environmental harm |
 | A car company falsifies emissions test results (Volkswagen used software to skirt US and European emissions requirements, 2006–2015) | Environmental harm |
 | Voting software that confuses voters and changes votes | Something else: "definitely fraud" |
@@ -473,7 +473,7 @@ Liam resigns, but only "after trying several less drastic approaches." The list 
 Classify a problem by its **most direct** impact:
 
 | Question | Category | Why not the others |
-|---|---|---|
+| --- | --- | --- |
 | Cutting electricity used in mining our cryptocurrency | Environmental harm | It "might affect the public down the line," but the immediate impact is energy use; there's no deceit, so it isn't fraud |
 | Properly crediting a hired conference photographer | IP theft (avoiding it) | Harm to one photographer isn't harm to the public at large |
 | Making clear people *probably* won't lose 30 pounds in 30 days with a weight-loss app | Fraud (avoiding it) | "Taking customers' money after making false promises" is illegal; public harm isn't necessarily illegal |
@@ -638,7 +638,7 @@ Quantic's example: two people were booked for similar petty theft. A risk-assess
 Zoe's ideas for reducing bias in Parker:
 
 | Idea | Verdict | Reasoning |
-|---|---|---|
+| --- | --- | --- |
 | Use complete and representative training data | Good | Incomplete data skews what Parker looks for |
 | Document and share how data is selected and kept accurate | Good | Transparency makes it easier to find and remove sources of bias |
 | Do real-world testing and monitor Parker once it's live | Good | So adjustments can be made quickly, before many bad predictions |

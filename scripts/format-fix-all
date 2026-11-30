@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Apply formatting (Prettier and ruff format) in every project of the monorepo. Failures only;
+# see lib. Skips the generated submission/ snapshots.
+set -euo pipefail
+# shellcheck source=lib/check-all.sh
+. "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/lib/check-all.sh"
+run_check_all format-fix

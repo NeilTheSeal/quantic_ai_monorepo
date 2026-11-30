@@ -37,3 +37,6 @@ browser_extensions/sync_server/sync_files/
 *.gif
 *.svg
 *.pdf
+# Kept as they came: generated course study guides and the Postman instruction files
+courses/*/summary.md
+.github/instructions/postman-*.instructions.md

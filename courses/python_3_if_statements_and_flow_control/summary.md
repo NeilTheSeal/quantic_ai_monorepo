@@ -12,7 +12,7 @@ The course has two goals:
 There are eight lessons, and each one (except 1.2) ends with a coding challenge:
 
 | Lesson | Topic | Main ideas |
-|---|---|---|
+| --- | --- | --- |
 | 1.1 | Boolean Expressions and If Statements | Boolean expressions and values, comparison operators, `if` / `else` |
 | 1.2 | Comparing Iterables | How Python orders strings, lists, and tuples |
 | 1.3 | More Ways to Branch | `elif`, `and`, `or`, `not`, `in`, `not in`, ordering conditions |
@@ -48,7 +48,7 @@ The first line takes user input, **converts it to an integer**, and assigns the 
 Tracing the code with different inputs:
 
 | Input | Output |
-|---|---|
+| --- | --- |
 | 107 | `More tests advised.` then `Next: blood pressure.` |
 | 90 | `Next: blood pressure.` only |
 | 100 | `More tests advised.` then `Next: blood pressure.`, because of the `=` in `>=` |
@@ -73,7 +73,7 @@ False
 `>=` is a **comparison operator**. A comparison operator "compares the values on either side of it and decides the nature of their relationship."
 
 | Operator | Meaning |
-|---|---|
+| --- | --- |
 | `<` | less than |
 | `>` | greater than |
 | `<=` | less than or equal to |
@@ -101,7 +101,7 @@ True
 ```
 
 | `level = 110` | `level > 100` |
-|---|---|
+| --- | --- |
 | is a variable assignment | is a Boolean expression |
 | `=` is the *assignment operator*, not a comparison operator | contains a comparison operator |
 | has no output | results in a Boolean value |
@@ -120,7 +120,7 @@ If you run `x == 7` before `x` has been assigned, Python throws an error. `x` "c
 With `name = "Kermit"` and `number = 1`:
 
 | Expression | Result | Why (Quantic's feedback) |
-|---|---|---|
+| --- | --- | --- |
 | `name == "Kermit"` | `True` | Boolean expressions work with strings as well as numbers. |
 | `name == "KERMIT"` | `False` | Comparison operators are **case-sensitive**. |
 | `name.upper() == "KERMIT"` | `True` | Methods can solve the case-sensitivity problem. |
@@ -288,7 +288,7 @@ To compare `"Kermie"` with `"Kermit"`, Python checks `K` against `K`. They are e
 The "caveat" from Lesson 1.1 is that Python's alphabetical order is not a dictionary's. Characters are ranked in this order:
 
 | Rank | Group | Characters |
-|---|---|---|
+| --- | --- | --- |
 | 1 | Space | (space) |
 | 2 | Punctuation | `!"#$%&'()*,-./` |
 | 3 | Numbers | `0-9` |
@@ -296,7 +296,7 @@ The "caveat" from Lesson 1.1 is that Python's alphabetical order is not a dictio
 | 5 | Uppercase letters | `A-Z` |
 | 6 | More punctuation | ``[\]^_` `` |
 | 7 | Lowercase letters | `a-z` |
-| 8 | Remaining punctuation | `{|}~` |
+| 8 | Remaining punctuation | `{ | }~` |
 
 The key consequence is that **every uppercase letter sorts before every lowercase letter**. So `"Dog" > "cat"` is `False`, because `D` comes before `c`.
 
@@ -407,7 +407,7 @@ With `age = 22`, Python evaluates only the first two expressions. `age >= 25` is
 "Because of this, sometimes it's best not to include an `else` block." Here is a balloon-popping game:
 
 | Scoring rules | Correct structure |
-|---|---|
+| --- | --- |
 | Red +5, blue +10, any other color: no action | `if` / `elif`, with no `else` |
 | Blue +50, any other color +10 | `if` / `else` |
 | Yellow +5, green +10, orange +15, other: no action | `if` / `elif` / `elif` |
@@ -492,7 +492,7 @@ else:
 - **`not`**: "You can put `not` in front of any Boolean expression to negate it." It "flips the truth value of the expression."
 
 | `age`, `driv_lic` | `age >= 25` | `driv_lic == "YES"` | `and` result |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 25, `"YES"` | True | True | True |
 | 24, `"NO"` | False | False | False |
 | 41, `"NO"` | True | False | False |
@@ -500,7 +500,7 @@ else:
 Python is case-sensitive, so `driv_lic = "yes"` would make `driv_lic == "YES"` `False`.
 
 | Code | Result |
-|---|---|
+| --- | --- |
 | `loyalty_card == "YES" or age >= 65` with `"YES"`, 62 | True (True or False) |
 | `passengers > 5 or bags > 4` with 6, 7 | True (True or True) |
 | `navi == "YES" or child_seat == "YES"` with `"NO"`, `"NO"` | False. "Only when both expressions are `False`" is an `or` false. |
@@ -685,7 +685,7 @@ print("Three cheers for democracy!")
 - Line 9 is part of neither. "It's a whole new part of the program."
 
 | Line printed | Times |
-|---|---|
+| --- | --- |
 | `You should vote!` | 3 (once per age ≥ 18) |
 | `Can't vote yet.` | 1 |
 | `Voting is awesome!` | 4 (once per element) |
@@ -922,7 +922,7 @@ The liquid drops below 30 °C after **65** minutes. (Quantic's extra-credit task
 "Python will gladly loop forever if exit conditions aren't met." An **infinite loop** is a loop that never ends. The summary defines it as "code that Python never stops executing," created when "you accidentally write exit conditions that aren't reachable."
 
 | Edit to the cooling code | Infinite? | Why |
-|---|---|---|
+| --- | --- | --- |
 | Delete `mins += 1` | No | `temp` still falls, so the loop still exits. Only the minute count is wrong. |
 | Change to `temp += 0.98` | **Yes** | The temperature rises and never drops below 30. |
 | Move `temp *= 0.98` to the end of the body | No | Printed temperatures are off by a minute, but the loop exits. |
@@ -1041,7 +1041,7 @@ A **flag variable** is "a variable that tracks conditions in a program." "We can
 Flag examples matched to situations:
 
 | Situation | Flag |
-|---|---|
+| --- | --- |
 | A game ends because a character is smooshed | `alive = False` |
 | An online ticketing session times out | `time_remains = False` |
 | A 3D-printer door stays locked while the machine runs | `processing = True` |
@@ -1100,7 +1100,7 @@ When you see `while True:`, expect a `break` in the body. Without one you'd have
 ### Comparing the two strategies
 
 | Statement | Strategy |
-|---|---|
+| --- | --- |
 | The Boolean expression that starts the loop has no functional effect | `while True:` / `break` |
 | The loop can exit partway through the body | `while True:` / `break` (wherever the `break` is) |
 | A Boolean value tracks changing conditions in the program | flag variable |
@@ -1201,7 +1201,7 @@ if r < 0.0:
 **Where can this block go?**
 
 | Placement | Works? | Why |
-|---|---|---|
+| --- | --- | --- |
 | Before the `input` line | No | `r` doesn't have a value yet. |
 | Right after the `input` line | Yes | If `r >= 0`, Python skips it and goes on to the next `if`. |
 | After the `r == 0.0` block, before the area `print` | Yes | Zero has already exited via `break`. |
@@ -1428,7 +1428,7 @@ for i in range (1, 11):
 **Structures needed:**
 
 | Task | Structure |
-|---|---|
+| --- | --- |
 | Feedback on each guess (too high, too low, correct) | `if` structures |
 | Keep guessing until an exit condition is reached | `while` loop, because the exit depends on changing conditions, not a fixed count |
 | Exit immediately on a correct guess | `break` |
@@ -1455,10 +1455,10 @@ from random import randint
 number = randint(1, 100)
 ```
 
-3. Initialize: `guess_count = 0` (the player starts with no guesses) and `guess_max = 7`. One guess would be stingy, and 100 would make the game impossible to lose.
-4. Print a welcome line, then start the loop. Because `break` handles the exit, the expression is just `True`, so no `guess` variable has to be initialized first.
-5. Loop body: `guess = int(input("Guess? "))` and `guess_count += 1`.
-6. A guess has **three** possible outcomes, too low, too high, or just right, so you need three blocks.
+1. Initialize: `guess_count = 0` (the player starts with no guesses) and `guess_max = 7`. One guess would be stingy, and 100 would make the game impossible to lose.
+2. Print a welcome line, then start the loop. Because `break` handles the exit, the expression is just `True`, so no `guess` variable has to be initialized first.
+3. Loop body: `guess = int(input("Guess? "))` and `guess_count += 1`.
+4. A guess has **three** possible outcomes, too low, too high, or just right, so you need three blocks.
 
 ```python
 if guess < number:
@@ -1479,7 +1479,7 @@ Mistakes from the feedback:
 - The third block can be `else:` or `elif guess == number:`. The second is redundant but valid. `else guess == number:` is invalid, because `else` never takes a condition.
 - In the correct-guess block, give feedback first, then `break`. `continue` would wrongly ask for another guess.
 
-7. The guess-limit block:
+1. The guess-limit block:
 
 ```python
 if guess_count == guess_max:
@@ -1492,7 +1492,7 @@ if guess_count == guess_max:
 - `break` goes at the end of the block, so the user learns why they lost, and it must be indented with the `print()`s. At the `if` level it would run every time.
 - The block itself has one level of indentation: inside the `while`, but outside the other `if`/`elif`/`else`.
 
-8. `print("Thanks for playing!")` goes at the far left margin, outside the loop. It runs once, whether the player won or lost.
+1. `print("Thanks for playing!")` goes at the far left margin, outside the loop. It runs once, whether the player won or lost.
 
 **Debugging checklist:**
 
@@ -1541,7 +1541,7 @@ print("\nThanks for playing!")
 ### Would these changes still work?
 
 | Change | Result | Why |
-|---|---|---|
+| --- | --- | --- |
 | Swap the order of `guess = ...` and `guess_count += 1` | Works | Both run on every pass, and nothing between them depends on the order. |
 | Move `guess_count += 1` below the feedback `if` structure | Error | The `else` block prints `guess_count`, so it must be incremented first. |
 | Put the guess-limit check *before* the feedback | Error (logical) | A correct 7th guess would hit `break` before being recognized as correct. |

@@ -7,7 +7,7 @@ This Quantic course covers how a startup searches for a business model before it
 The course has five lessons:
 
 | Lesson | Topic | Core question |
-|---|---|---|
+| --- | --- | --- |
 | 1.1 | Startup Essentials | What is a startup, and how does it differ from an established business? |
 | 1.2 | Assessing Market Opportunities | Is the market large enough, and what kind of market is it? |
 | 1.3 | Business Model Canvas | How do you write down and organize your business model hypotheses? |
@@ -61,7 +61,7 @@ How Quantic reads the definition:
 **Examples Quantic classifies:**
 
 | Example | Classification | Why |
-|---|---|---|
+| --- | --- | --- |
 | A large conglomerate updates the color of its best-selling product | Something else | It already has a product and a market; the change is cosmetic |
 | A student wants to start a social network for children | Startup | Still searching for a successful business model |
 | A journalist quits and goes freelance | Something else | She is starting a company but "isn't searching for a scalable business model" |
@@ -76,7 +76,7 @@ How Quantic reads the definition:
 The method has **four stages**. The first two test the business model, and the last two execute and scale it.
 
 | # | Stage | Mode | What happens (Quantic's wording) |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 1 | **Customer discovery** | Search | "Translate founders' vision into business model hypotheses and test them." The summary PDF says "the founders' vision is translated into testable business model hypotheses." |
 | 2 | **Customer validation** | Search | "Test resulting business model for repeatability and scalability" |
 | 3 | **Customer creation** | Execution | "Establish market, position product, and build demand" |
@@ -263,7 +263,7 @@ Price per ice cream cone                            $5
 Quantic's examples:
 
 | Company | Market type |
-|---|---|
+| --- | --- |
 | Hulu, a joint venture of Disney, Fox, NBC and others, built to compete head-on with Netflix | Existing market |
 | Zalando, a German online retailer that first sold only shoes, inspired by Zappos | International clone |
 | SpaceX, launched to make space travel accessible to the masses | New market |
@@ -283,7 +283,7 @@ Quantic's examples:
 **Compete head-on, or re-segment / create a new market?**
 
 | Market | Quantic's answer |
-|---|---|
+| --- | --- |
 | Internet search, dominated by Google | Re-segment or "go rogue" |
 | Large passenger aircraft (Boeing vs. Airbus) | Re-segment or "go rogue" |
 | European health clubs (top 30 players hold only 23.5% share) | Compete head-on |
@@ -344,7 +344,7 @@ Quantic's BMC template has **Company Name**, **Date**, and **Version** fields fo
 **The groupings:**
 
 | Grouping | Components |
-|---|---|
+| --- | --- |
 | **Infrastructure** (left) | Key Partners, Key Activities, Key Resources |
 | **Customers** (right) | Customer Relationships, Channels, Customer Segments |
 | **Finances** (bottom) | Cost Structure, Revenue Streams |
@@ -361,7 +361,7 @@ The value proposition is "the starting point." It "describes his vision for how 
 Matching the parts of ESPooch's value proposition:
 
 | Value proposition part | ESPooch example |
-|---|---|
+| --- | --- |
 | **Product vision** | "ESPooch will eliminate the need for expensive trainers and obedience schools." |
 | **Features and benefits** | "ESPooch will consist of a lightweight collar with a rechargeable, waterproof device." |
 | **Minimum viable product** | "Customers will need to see that the translation device works, regardless of what it looks like." |
@@ -394,7 +394,7 @@ The first brief "is more compelling and tells a story": problem, then value, the
 Classifying Yusuf's ideas:
 
 | Idea | Component | Quantic's reasoning |
-|---|---|---|
+| --- | --- | --- |
 | Loyalty program that pays customers for referrals | Customer relationships | A way to retain customers after purchase |
 | Selling through veterinarian offices to seem scientifically legitimate | Channels | "Where customers will be able to purchase" |
 | Listing dog-owning Instagram influencers who might post about ESPooch | Customer relationships | "Attracting and retaining customers… earned media" |
@@ -412,7 +412,7 @@ A common mistake is putting promotion under Channels. Quantic's rule: "**Channel
 Yusuf's choices, with the given examples in brackets:
 
 | Block | Correct entries | Rejected entries and why |
-|---|---|---|
+| --- | --- | --- |
 | Key Activities [Marketing] | **Customer education**, especially important because he is creating a new market; **Device maintenance**, an ongoing supporting activity | *Selling*: every company sells, so focus on activities key to *this* venture. *Dog walking*: outside his scope |
 | Key Partners [Instagram influencers] | **Device manufacturer** ("keeping his manufacturer happy"); **Veterinarians** (he'll sell through vet offices) | *Government officials*: regulatory approval may be needed, but not a continual relationship. *Cat owners*: "maybe one day" |
 | Key Resources [Yusuf's engineering genius] | **Seed money for manufacturing a prototype**; **Patent for translation device** ("can minimize competition for the next 20 years") | *HR department*: too soon. *Large open office in prime location*: "avoid spending money until the Customer Creation and Company Building stages" |
@@ -431,7 +431,7 @@ Not part of this step: how much seed money he needs (that goes under Key Resourc
 ### Review: which question belongs to which block
 
 | Question | BMC block |
-|---|---|
+| --- | --- |
 | What processes are required to deliver value to customers? | Key activities |
 | How will the product get to customers, and what will that cost? | Channels |
 | How much does it cost to operate the business? | Cost structure |
@@ -469,7 +469,7 @@ Quantic's closing point: "no business model survives its first encounter with cu
 **The four changes** (summary PDF: the lean canvas replaces these, "respectively"):
 
 | BMC block | Lean canvas replacement |
-|---|---|
+| --- | --- |
 | Key Partners | **Problem** |
 | Key Activities | **Solution** |
 | Key Resources | **Key Metrics** |
@@ -531,7 +531,7 @@ Yusuf "is now sure that customers will pay big money." That isn't evidence. "Jus
 Pass/fail tests "should be **short, simple, and objective**."
 
 | Hypothesis | Good test | Rejected test and why |
-|---|---|---|
+| --- | --- | --- |
 | Wealthy SF dog owners are bothered that they don't know what barks mean | 6 of 10 customers say they "often" or "always" wonder what their dogs mean | "Many customers complain…": "How much is 'many'?" Not objective |
 | They care a lot about understanding their dogs better | At least 40% say they care "a lot" | A compound either/or threshold: "This could be a lot simpler" |
 | The target market has no acceptable current solution | Of customers who have looked for a solution, 80% said they haven't found a good one | An algorithm scoring a detailed questionnaire on 25 competitors: "supposed to be short" |
@@ -544,7 +544,7 @@ Pass/fail tests "should be **short, simple, and objective**."
 "Pass/fail tests are just one piece… you'll need extensive customer feedback—both **qualitative and quantitative**." Communicate with customers **both in person and online**. The summary PDF repeats this: "Do both qualitative and quantitative research, and do it both online and in person!"
 
 | Advantage | Where it comes from |
-|---|---|
+| --- | --- |
 | Easier to get, and to notice, unexpected "outlier" information | In person. "Strict pass/fail tests are necessary but not sufficient on their own—meandering conversations with customers are also incredibly useful." |
 | Easier to ask immediate follow-up questions | In person |
 | Builds personal relationships you can use later to sell | In person |
@@ -597,7 +597,7 @@ The script uses three persuasion levers from Quantic's poll: a referral ("Person
 Start conversations by sharing a three-column chart:
 
 | Customer Problems | Current Solutions | Proposed Solutions |
-|---|---|---|
+| --- | --- | --- |
 | Worried dog needs something, but can't ask. | Guessing, vet visits. | ESPooch "upset alert." |
 | Want deeper bond with their dog. | Training, more walks. | ESPooch "chat pack." |
 
@@ -618,7 +618,7 @@ Questions to ask about each column:
 Conversations are qualitative, but you also need "a quantitative method for tracking what you learn, so that you can make an informed decision on whether to pivot or proceed." A **customer discovery scorecard** is a document "where you score customers' responses on a variety of criteria."
 
 | Customer | Excitement | Urgent Need | Buy w/in 120 days? |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | A | 3 | 3 | 2 |
 | B | 2 | 1 | 1 |
 | C | 1 | 3 | 2 |
@@ -637,7 +637,7 @@ Quantic rejects **social media responsiveness**, because "You're looking for fee
 "Online research can complement in-person conversations." For web-based startups, much online research happens through the MVP. These tools work in any industry:
 
 | Yusuf's action | Tool type |
-|---|---|
+| --- | --- |
 | Posts in the Doggie Lovers Facebook group: "Does anybody else wish they could read their dog's mind?" | **Discussion groups** (LinkedIn and Reddit are other options) |
 | Reads all the Amazon reviews of the top 5 books on understanding dogs | **Customer feedback on competition** |
 | Sends a Google Forms questionnaire to dog owners he knows | **Online surveys** (you can also pay for responses on SurveyMonkey, or check whether YouGov has already surveyed the topic) |
@@ -691,7 +691,7 @@ Quantic's definitions, from the summary PDF:
 Quantic's table pairs each with its guiding question:
 
 | Stage | Question it answers |
-|---|---|
+| --- | --- |
 | **POC** | Can we build it? |
 | **Prototype** | How do we build it? |
 | **MVP** | Will people buy it? |

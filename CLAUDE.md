@@ -54,7 +54,9 @@ effort to the task.
 - `/check [path]` — run every gate and report a pass/fail table
 - `scripts/type-check-all`, `scripts/lint-check-all`, `scripts/format-check-all` — run that check
   in every project in the tree, in parallel, printing failures only. The root entry runs over
-  the whole tree, so expect it to fail for the reason below and for tracked files kept as-is
+  the whole tree, so expect its mypy run to fail for the reason below
+- `scripts/format-fix-all` — apply Prettier and `ruff format` in every project (skips the
+  `submission/` snapshot)
 - In a Node project, from its directory: `npm run lint-check && npm run type-check && npm test`
 
 Always give ruff, mypy, and pytest a path. From the root, `mypy .` and `pytest` walk into the
@@ -81,7 +83,7 @@ no real fix, and then say why in the comment.
   - `tampermonkey/course_summarize/` is a tracked TypeScript + Python project, not a nested repo,
     with its own CLAUDE.md, `.venv`, and `node_modules/`.
 - `scripts/` — repo maintenance: `pull-all`, `fetch-all`, `install-all` (toolchain check and
-  dependency install in every project), `sync-shared-files`, the three `*-check-all` scripts,
+  dependency install in every project), `sync-shared-files`, the three `*-check-all` scripts, `format-fix-all`,
   `summarize-courses`.
 - `.claude/` — rules, skills, agents, hooks, settings. `.github/copilot-instructions.md` points
   Copilot here; both tools read this file.

@@ -1,0 +1,22 @@
+// markdownlint-cli2 config, read by the VS Code markdownlint extension (markdownlint.configFile).
+{
+  // Rule settings (defaults for now)
+  "config": {
+    "MD013": false
+  },
+  // Markdown that is generated or kept exactly as it came; fixAll-on-save must not rewrite it
+  "ignores": [
+    // Study guides written by course_summarize
+    "courses/*/summary.md",
+    // Postman instruction files, kept as published
+    ".github/instructions/postman-*.instructions.md",
+    // Generated snapshot of the project 2 frontend and backend repos
+    "projects/*/submission/**",
+    // Captured course content and chat data (private nested data repo)
+    "browser_extensions/sync_server/sync_files/**",
+    "**/dist/**",
+    "**/.venv/**",
+    "**/conversation.md",
+    "**/citations.md"
+  ]
+}

@@ -13,7 +13,7 @@ One story runs through the whole course. Three roommates (the "roomies") are bui
 The course has eight lessons:
 
 | Lesson | Topic | Main skills |
-|---|---|---|
+| --- | --- | --- |
 | 1.1 | Intro to Databases | Vocabulary, ACID, relational vs. non-relational |
 | 1.2 | Designing a Relational Database, Part 1 | Design steps 1–3: mission, data requirements, ER Diagram |
 | 1.3 | Designing a Relational Database, Part 2 | Design steps 4–6: relational schema, keys, normalization, checking |
@@ -235,7 +235,7 @@ In Quantic's ER Diagram style, entities are boxes (name, then attributes) and re
 "In an ER Diagram, ordered pairs denote the minimum and maximum of each object involved in a relationship." The pair is written on the line next to an entity. It says how many times *that entity's* instances take part in the relationship. Here is the final Fridge ER Diagram:
 
 | Relationship | Pair next to entity A | Pair next to entity B | Reading |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | inventory — *updates* — person | inventory (1,1) | person (0,n) | Each inventory item was last updated by exactly one person. A person may have updated zero or many items. |
 | inventory — *was last used in* — recipe | inventory (0,1) | recipe (0,n) | Each inventory item was last used in at most one recipe. A recipe may be linked to zero or many inventory items. |
 | inventory — *describes* — food | inventory (1,1) | food (0,n) | Each inventory item is described by exactly one food. A food may describe zero or many inventory items. |
@@ -298,7 +298,7 @@ A **data dictionary** is "a compilation of a database's business rules, entities
 Later lessons rely on this handout. You need it to answer questions such as whether to write `'4'` or `4`.
 
 | Table | Column | Type (size) | Null? | Key | Description | Examples |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | food | food_code | varchar(20) | Not Null | PK | Short name uniquely describing a food across all known foods | FIG, COCO, GRPF |
 | food | food_name | varchar(80) | Not Null | | Longer description fully describing the food | Blueberries, Grapefruit, Coconut |
 | food | calorie_count | integer | Null | | Calories in a single serving | 57, 354, 74 |
@@ -399,7 +399,7 @@ Quantic notes that `ingredient` is drawn as an entity only to help you picture i
 **Foreign keys:** "Attributes that reference the primary key of another table." They carry the relationship information from the ER Diagram into the schema. Where to put each one:
 
 | ER relationship | Correct choice | Why the alternative fails |
-|---|---|---|
+| --- | --- | --- |
 | person (0,n) *updates* inventory (1,1) | `last_updated_by_code` FK in `inventory` | Putting it in `person` would let you track updates to only one inventory item per person. |
 | inventory (0,1) *was last used in* recipe (0,n) | `last_recipe_code` FK in `inventory` | A name like `food_code` wouldn't describe the key it links to. "The name of the foreign key should make sense and describe the primary key it's linking to in some way." |
 | food (0,n) *describes* inventory (1,1) | `food_code` FK in `inventory` | `food` is like a dictionary of foods. Each inventory item should point to the dictionary entry that describes it, not the other way around. |
@@ -462,10 +462,10 @@ Later lessons use a crow's-foot diagram of the implemented tables. Primary keys 
 > **Beyond the course:** Crow's-foot symbols at a line end, read at the entity they touch:
 >
 > | Symbol | Meaning |
-> |---|---|
+> | --- | --- |
 > | `‖` | exactly one |
-> | `o|` | zero or one |
-> | `|<` | one or many |
+> | `o | ` | zero or one |
+> | ` | <` | one or many |
 > | `o<` | zero or many |
 >
 > The circle is the minimum (zero), the bar is "one," and the crow's foot is "many." Crow's foot is a *look-across* notation: the symbol next to `inventory` tells you how many inventory rows relate to one `food`.
@@ -562,7 +562,7 @@ Example: `food(food_code, food_name, calorie_count, category, unit_price, unit_p
 Summary matching:
 
 | Form | Requirement |
-|---|---|
+| --- | --- |
 | Unnormalized | Data that may be redundant |
 | 1NF | Unique attribute names, one piece of data per entry, one data format per column |
 | 2NF | Avoid partial dependencies (attributes relying on only part of a composite key) |
@@ -970,7 +970,7 @@ SET (recipe_name, total_time, serving_size)
 **Error-spotting drill.** For each snippet, does it run?
 
 | Snippet | Result | Reason |
-|---|---|---|
+| --- | --- | --- |
 | `… VALUES ('SJOSEPH','Samira','Lim') ON CONFLICT (person_code) DO UPDATE SET (person_code, first_name, last_name) = (person_code, first_name, last_name);` | **Error** | "Don't forget to use the keyword `EXCLUDED`!" |
 | `… VALUES ('LRANA','Lakshmi','Rana') ON CONFLICT (person_code) DO UPDATE SET (…) = (EXCLUDED.person_code, EXCLUDED.first_name, EXCLUDED.last_name);` | **Runs** | Adds a new roommate. Columns you omit default to NULL. |
 | `INSERT INTO recipe (recipe_code, total_time, serving_size) VALUES ('CORN_GALETTE', 1.25, 6) …` | **Error** | The `NOT NULL` constraint on `recipe_name`. |
@@ -1046,7 +1046,7 @@ The rules:
 Which of these rename `last_recipe_code`?
 
 | Code | Works in PostgreSQL? |
-|---|---|
+| --- | --- |
 | `SELECT last_recipe_code AS "Last Recipe Used In"` | Yes |
 | `SELECT last_recipe_code Last_Recipe_Used_In` | Yes. There is no space, so no quotes are needed. |
 | `SELECT last_recipe_code [Last Recipe Used In]` | No. This works only in Microsoft SQL Server. |
@@ -1113,7 +1113,7 @@ Lessons from the feedback:
 Quantic points to the "SQL Logical Operators" section of w3schools' operators page.
 
 | Condition | Returns |
-|---|---|
+| --- | --- |
 | `WHERE exp1 OR exp2` | records where *either* is true |
 | `WHERE exp1 AND exp2` | records where *both* are true |
 | `WHERE NOT exp1` | records where `exp1` is not true |
@@ -1156,7 +1156,7 @@ Common mistakes:
 **Aggregate functions** "take many values and return just one." Aggregation helps people understand data at a glance.
 
 | Task | Function |
-|---|---|
+| --- | --- |
 | Food with the fewest calories | `MIN` |
 | Number of ingredients in the Thai Chicken Wrap | `COUNT` |
 | Date of the most recent purchase (the *largest* date) | `MAX` |
@@ -1342,7 +1342,7 @@ PORK      | Pork belly, cooked | 518         PORK      | 1             | opened
 Joining `food` to `inventory`:
 
 | Rows in result | Join type |
-|---|---|
+| --- | --- |
 | CRAN, PORK | inner |
 | CHER (inventory columns blank), CRAN, PORK | left |
 | CRAN, PORK, ONIO (food columns blank) | right |

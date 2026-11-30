@@ -8,17 +8,17 @@ This course looks at the main technology decisions an organization faces when it
 
 The course runs as one module of ten lessons. The lessons follow fictional companies: SEIDON, a water-sports business with AI initiatives, and WaterWizard, a chatbot brand ("What query wouldst thou submit?").
 
-| Lesson | Topic | Core content |
-|---|---|---|
-| 1.1–1.2 | Technology considerations | The five levels of AI implementation, from using an off-the-shelf model to building one from scratch |
-| 1.3 | Strategy, data, and RAG | How RAG works: embeddings, semantic search, chunking, hit rate |
-| 1.4 | Fine-tuning | Transfer learning, full fine-tuning compared with PEFT, the five PEFT types, RLHF |
-| 1.5 | People, teams, skills | Leadership roles and the staff needed for each level |
-| 1.6 | Risks and usage policies | Six categories of critical risk and how to mitigate them |
-| 1.7 | Evaluation and benchmarks | Benchmarks, evaluation datasets, auto and human evaluation |
-| 1.8 | Cost and ROI | Inference costs, API access compared with self-hosting, how fine-tuning changes token costs |
-| 1.9 | Ethics, governance, regulation | National and international bodies that shape AI policy, including the EU AI Act |
-| 1.10 | Future trends | Frontier models, autonomous agents, vertical AI |
+| Lesson  | Topic                          | Core content                                                                                         |
+| ------- | ------------------------------ | ---------------------------------------------------------------------------------------------------- |
+| 1.1–1.2 | Technology considerations      | The five levels of AI implementation, from using an off-the-shelf model to building one from scratch |
+| 1.3     | Strategy, data, and RAG        | How RAG works: embeddings, semantic search, chunking, hit rate                                       |
+| 1.4     | Fine-tuning                    | Transfer learning, full fine-tuning compared with PEFT, the five PEFT types, RLHF                    |
+| 1.5     | People, teams, skills          | Leadership roles and the staff needed for each level                                                 |
+| 1.6     | Risks and usage policies       | Six categories of critical risk and how to mitigate them                                             |
+| 1.7     | Evaluation and benchmarks      | Benchmarks, evaluation datasets, auto and human evaluation                                           |
+| 1.8     | Cost and ROI                   | Inference costs, API access compared with self-hosting, how fine-tuning changes token costs          |
+| 1.9     | Ethics, governance, regulation | National and international bodies that shape AI policy, including the EU AI Act                      |
+| 1.10    | Future trends                  | Frontier models, autonomous agents, vertical AI                                                      |
 
 **Sources.** This guide draws on Quantic's course summary PDF, its benchmarks handout ("When the Student Becomes the Teacher"), and the captured lessons. Many captured slides kept only their learning objectives and images, so the summary PDF is the main source of Quantic's definitions. No practice-question text was captured either. The "What the practice questions checked" list at the end of each lesson is therefore built from the tutor's review prompts for that lesson.
 
@@ -49,11 +49,11 @@ The course summary words the same five options this way:
 
 Each step costs more and demands more technical sophistication and resources than the one before. The diagram's message is that most projects should **start with the simplest approach and move along the spectrum only when more customization is needed**. Each lesson in 1.1–1.2 highlights one chevron in turn. Lesson 1.1 covers the first two.
 
-**Level 1: Use an off-the-shelf model.** Employees use a general-purpose AI model directly, for example a chat assistant, to boost their own productivity. The organization's job is to *support* that use through access, guidance, and policy. It builds nothing.
+**Level 1: Use an off-the-shelf model.** Employees use a general-purpose AI model directly, for example a chat assistant, to boost their own productivity. The organization's job is to _support_ that use through access, guidance, and policy. It builds nothing.
 
 **Level 2: Use a vendor AI app or agent.** Employees use AI-based products or services that a vendor has built for a particular purpose. Here the organization is buying a finished product.
 
-The difference between the two levels is a likely exam point. At level 1 you use a *general model* and do the task-specific work yourself through your prompts. At level 2 you use a *product* in which the vendor has already done that work: the integration, workflow, and domain tuning.
+The difference between the two levels is a likely exam point. At level 1 you use a _general model_ and do the task-specific work yourself through your prompts. At level 2 you use a _product_ in which the vendor has already done that work: the integration, workflow, and domain tuning.
 
 ### Key terms introduced
 
@@ -66,8 +66,8 @@ The difference between the two levels is a likely exam point. At level 1 you use
 > **Beyond the course:** A rough way to choose a level is to ask what is missing.
 >
 > - If the model is capable and only workflow integration is missing, buy a vendor product (level 2).
-> - If the model lacks your *data*, build an app with retrieval (level 3, RAG).
-> - If the model lacks your *behavior*, such as a format, tone, or narrow skill, consider fine-tuning (level 4).
+> - If the model lacks your _data_, build an app with retrieval (level 3, RAG).
+> - If the model lacks your _behavior_, such as a format, tone, or narrow skill, consider fine-tuning (level 4).
 > - Build from scratch (level 5) only if no available model can serve as a base, for example because of a unique modality, extreme domain specialization, or sovereignty requirements.
 >
 > Each step up adds fixed costs (people, infrastructure, evaluation) as well as per-use costs.
@@ -109,11 +109,11 @@ The LLM generates its response from the original prompt combined with the retrie
 
 Quantic presents a three-layer stack for an LLM application:
 
-| Layer | Example tools |
-|---|---|
-| Web interface | Flask, Django, Streamlit |
-| Orchestration | LangChain |
-| Vector database | Pinecone, PostgreSQL |
+| Layer           | Example tools            |
+| --------------- | ------------------------ |
+| Web interface   | Flask, Django, Streamlit |
+| Orchestration   | LangChain                |
+| Vector database | Pinecone, PostgreSQL     |
 
 > **Beyond the course:** Each layer has a distinct job.
 >
@@ -195,13 +195,13 @@ This is the classic idea that semantic relationships become geometric ones (king
 > - man → woman changes only **z** (20 → −10). The z axis behaves like a "gender" direction.
 > - man → king raises **y** (10 → 20). The y axis behaves like a "royalty" direction.
 >
-> Real embeddings have hundreds or thousands of dimensions, and no single dimension has a clean meaning. The principle still holds: *directions* in the space encode relationships, and *closeness* encodes similarity.
+> Real embeddings have hundreds or thousands of dimensions, and no single dimension has a clean meaning. The principle still holds: _directions_ in the space encode relationships, and _closeness_ encodes similarity.
 
 ### Semantic search
 
 **Semantic search**: "the process of searching for relevant data—e.g., in a vector database—in a way that goes beyond mere keyword matching to consider the actual meanings of the words involved."
 
-In the RAG pipeline, the prompt is embedded with the *same* embedding model used for the stored documents. The vector database then returns the stored chunks whose vectors are most similar to the prompt's vector.
+In the RAG pipeline, the prompt is embedded with the _same_ embedding model used for the stored documents. The vector database then returns the stored chunks whose vectors are most similar to the prompt's vector.
 
 **A weakness of semantic search.** Quantic shows real similarity-check output:
 
@@ -217,7 +217,7 @@ Statement: I really like to be kept on the edge of my seat.
 Similarity: 0.3027774691581726
 ```
 
-The statement that *contradicts* the query scores highest, because it shares words and topic ("action movies"). The statement closest to the query's *intent* (enjoying suspense) scores lowest. Embedding similarity measures topical and lexical closeness, and it can miss negation and paraphrased intent. This is one of the "challenges of semantic search" that fine-tuning the embedding model (below) is meant to address.
+The statement that _contradicts_ the query scores highest, because it shares words and topic ("action movies"). The statement closest to the query's _intent_ (enjoying suspense) scores lowest. Embedding similarity measures topical and lexical closeness, and it can miss negation and paraphrased intent. This is one of the "challenges of semantic search" that fine-tuning the embedding model (below) is meant to address.
 
 > **Beyond the course: cosine similarity.** Similarity scores like these are usually cosine similarity, the cosine of the angle between two vectors. A value of 1 means the vectors point the same way, 0 means they are unrelated (orthogonal), and −1 means they point in opposite directions.
 >
@@ -282,7 +282,7 @@ The captured text doesn't say what the steps mean. Read alongside the chunking m
 > print([len(c) for c in fixed_size_chunks(doc)])   # [1000, 1000, 900]
 > ```
 >
-> Content-aware chunking splits on structure instead: headings, paragraphs, sentences, or code functions. Libraries such as LangChain's recursive splitter try separators in order (`"\n\n"`, `"\n"`, `" "`). In practice, sizes are often measured in *tokens* rather than characters, because token counts are what the context window and the bill depend on.
+> Content-aware chunking splits on structure instead: headings, paragraphs, sentences, or code functions. Libraries such as LangChain's recursive splitter try separators in order (`"\n\n"`, `"\n"`, `" "`). In practice, sizes are often measured in _tokens_ rather than characters, because token counts are what the context window and the bill depend on.
 
 ### Fine-tuning the embedding model
 
@@ -295,12 +295,12 @@ The process works like this:
 
 1. Assemble ideal prompt-passage pairs.
 2. Fine-tune the embedding model on them.
-3. Once the first pass at fine-tuning is complete, submit *fresh* prompts, ones not used in training, and measure the hit rate.
+3. Once the first pass at fine-tuning is complete, submit _fresh_ prompts, ones not used in training, and measure the hit rate.
 4. Iterate.
 
 > **Beyond the course: worked example.** You hold out 50 new prompts, each with a known correct passage. After fine-tuning, the correct passage appears in the retrieved results for 41 of them. The hit rate is 41/50 = **82%**.
 >
-> In information retrieval this is usually reported as **hit rate@k**: did the right passage appear in the top *k* results? It is often paired with **MRR** (mean reciprocal rank), which rewards ranking the right passage higher.
+> In information retrieval this is usually reported as **hit rate@k**: did the right passage appear in the top _k_ results? It is often paired with **MRR** (mean reciprocal rank), which rewards ranking the right passage higher.
 >
 > ```python
 > def hit_rate_at_k(results: list[list[str]], expected: list[str], k: int = 5) -> float:
@@ -347,7 +347,7 @@ The process works like this:
 
 **Parameter-efficient fine-tuning (PEFT)**: "fine-tuning that preserves the broad spectrum of knowledge and language constructs an LLM already has for performing many tasks." PEFT trains only a small number of parameters, so it is cheaper than full fine-tuning and avoids overwriting the model's general abilities.
 
-> **Beyond the course: when fine-tuning is viable, and the usual steps.** Fine-tuning is a good fit when you need consistent *behavior* that prompting can't reliably produce, or that prompting produces only with very long prompts. Examples are a fixed output format, a house style, a narrow classification or extraction skill, or domain jargon. It is a poor way to inject frequently changing *facts*; RAG handles that better.
+> **Beyond the course: when fine-tuning is viable, and the usual steps.** Fine-tuning is a good fit when you need consistent _behavior_ that prompting can't reliably produce, or that prompting produces only with very long prompts. Examples are a fixed output format, a house style, a narrow classification or extraction skill, or domain jargon. It is a poor way to inject frequently changing _facts_; RAG handles that better.
 >
 > A typical workflow:
 >
@@ -363,13 +363,13 @@ The process works like this:
 
 ### The five main types of PEFT
 
-| Type | Quantic's description |
-|---|---|
-| **Low Rank Adaptation (LoRA)** | "Involves training a compact set of modifiers on task-specific data. These modifiers are then attached to key portions of the base model's pre-trained parameters, which remain unchanged or 'frozen.'" |
-| **Quantized Low Rank Adaptation (QLoRA)** | "Similar to LoRA, except the base model is quantized before LoRA fine-tuning is performed." |
-| **Adapters** | "Involves relatively small, supplementary layers inserted between each of the model's pre-trained layers that can be fine-tuned." |
-| **Prefix tuning** | "Involves training a compact set of supplementary parameters, called a **prefix**, on task-specific data." |
-| **Soft prompt tuning** | "A way to subtly steer a model's behavior by introducing a compact, trainable sequence of vectors at a strategic point in its processing pipeline." |
+| Type                                      | Quantic's description                                                                                                                                                                                   |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Low Rank Adaptation (LoRA)**            | "Involves training a compact set of modifiers on task-specific data. These modifiers are then attached to key portions of the base model's pre-trained parameters, which remain unchanged or 'frozen.'" |
+| **Quantized Low Rank Adaptation (QLoRA)** | "Similar to LoRA, except the base model is quantized before LoRA fine-tuning is performed."                                                                                                             |
+| **Adapters**                              | "Involves relatively small, supplementary layers inserted between each of the model's pre-trained layers that can be fine-tuned."                                                                       |
+| **Prefix tuning**                         | "Involves training a compact set of supplementary parameters, called a **prefix**, on task-specific data."                                                                                              |
+| **Soft prompt tuning**                    | "A way to subtly steer a model's behavior by introducing a compact, trainable sequence of vectors at a strategic point in its processing pipeline."                                                     |
 
 **Quantization**: "the process of reducing the precision of a model's existing parameters by reducing the number of bits each uses."
 
@@ -390,11 +390,11 @@ The "HERE" arrow points to the junction between the **embeddings** and the **pos
 
 > **Beyond the course: how each method works, and when to pick it.**
 >
-> - **LoRA.** A weight matrix *W* (d × d) is left frozen. LoRA learns an update *ΔW = B·A*, where *B* is d × r, *A* is r × d, and the rank *r* is small (for example 8 or 16). For d = 4096 and r = 8, that is 2·4096·8 ≈ 65K trainable parameters in place of ≈ 16.8M, about 0.4%. The adapters are small files, so you can keep one base model and swap in task-specific LoRAs. After training they can be merged into *W*, adding no inference latency. LoRA is the default choice today.
+> - **LoRA.** A weight matrix _W_ (d × d) is left frozen. LoRA learns an update _ΔW = B·A_, where _B_ is d × r, _A_ is r × d, and the rank _r_ is small (for example 8 or 16). For d = 4096 and r = 8, that is 2·4096·8 ≈ 65K trainable parameters in place of ≈ 16.8M, about 0.4%. The adapters are small files, so you can keep one base model and swap in task-specific LoRAs. After training they can be merged into _W_, adding no inference latency. LoRA is the default choice today.
 > - **QLoRA.** The frozen base is stored in 4-bit precision, and LoRA adapters are trained on top in higher precision. This let a 65B-parameter model be fine-tuned on a single 48 GB GPU. Choose it when GPU memory is the constraint.
 > - **Adapters.** Small bottleneck layers (down-project, nonlinearity, up-project) are inserted into each transformer block. They add a little inference latency because they are extra layers. This was historically important, and the approach is still used for multi-task setups.
-> - **Prefix tuning.** Trainable vectors are prepended to the keys and values at *every* attention layer. It suits generation tasks and needs very few parameters.
-> - **Soft prompt (prompt) tuning.** Trainable vectors are prepended only at the *input embedding* layer. It has the fewest parameters of all and works best with very large models.
+> - **Prefix tuning.** Trainable vectors are prepended to the keys and values at _every_ attention layer. It suits generation tasks and needs very few parameters.
+> - **Soft prompt (prompt) tuning.** Trainable vectors are prepended only at the _input embedding_ layer. It has the fewest parameters of all and works best with very large models.
 >
 > In code, a LoRA setup using Hugging Face PEFT looks like this:
 >
@@ -422,7 +422,7 @@ The "HERE" arrow points to the junction between the **embeddings** and the **pos
 > 2. Training a reward model on human rankings of several responses to the same prompt.
 > 3. Optimizing the LLM against that reward model with reinforcement learning (PPO), with a penalty that keeps it close to the original model.
 >
-> Newer methods such as **DPO** (Direct Preference Optimization) skip the separate reward model and learn directly from preference pairs. That is why Quantic says alignment is "*often*" done with a preference model, not always.
+> Newer methods such as **DPO** (Direct Preference Optimization) skip the separate reward model and learn directly from preference pairs. That is why Quantic says alignment is "_often_" done with a preference model, not always.
 
 ### What the practice questions checked
 
@@ -446,16 +446,16 @@ Quantic's "Remember" callout: "As organizations move to adopt AI, their C-suite,
 
 ### Technical staff by level
 
-| Building an LLM-based app or agent | Fine-tuning an LLM |
-|---|---|
-| Data engineers | Data engineers |
-| Site reliability engineers | Site reliability engineers |
-| Cybersecurity professionals | Cybersecurity professionals |
-| AI engineers or full-stack software engineers with skills matching the specific front-end and back-end technologies to be used | AI engineers or full-stack software engineers |
-| | Back-end software engineering specialists (listed in the summary PDF only) |
-| | **AI or ML engineers, including MLOps engineers and specialties in generative AI, NLP, and LLM fine-tuning** |
-| | **Research engineer** |
-| | **Research scientist** |
+| Building an LLM-based app or agent                                                                                             | Fine-tuning an LLM                                                                                           |
+| ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| Data engineers                                                                                                                 | Data engineers                                                                                               |
+| Site reliability engineers                                                                                                     | Site reliability engineers                                                                                   |
+| Cybersecurity professionals                                                                                                    | Cybersecurity professionals                                                                                  |
+| AI engineers or full-stack software engineers with skills matching the specific front-end and back-end technologies to be used | AI engineers or full-stack software engineers                                                                |
+|                                                                                                                                | Back-end software engineering specialists (listed in the summary PDF only)                                   |
+|                                                                                                                                | **AI or ML engineers, including MLOps engineers and specialties in generative AI, NLP, and LLM fine-tuning** |
+|                                                                                                                                | **Research engineer**                                                                                        |
+|                                                                                                                                | **Research scientist**                                                                                       |
 
 The bold rows are the roles the fine-tuning slide highlights as specific to fine-tuning. Building an app needs mostly software and infrastructure skills. Fine-tuning adds ML and research specialists. The slides say "AI engineers or full-stack software engineers," while the summary PDF says only "full-stack software engineers."
 
@@ -510,7 +510,7 @@ Prompts and uploaded documents can expose personal or confidential data to model
 - **Model bias**: "when an AI model systematically discriminates against certain individuals or groups due to its algorithms or the data it was trained on."
 - **Output bias**: "bias in an AI model's output, which may be caused by model bias, or by how a model is used or deployed."
 
-The distinction matters. An unbiased model can still produce biased *outputs* if it is deployed badly, for example on an unrepresentative population or with biased prompts or retrieved data.
+The distinction matters. An unbiased model can still produce biased _outputs_ if it is deployed badly, for example on an unrepresentative population or with biased prompts or retrieved data.
 
 ### 4. Cybersecurity
 
@@ -533,7 +533,7 @@ Quantic illustrates this with three WaterWizard wireframes. Each one has an unch
 - **New chat**: the query box, plus the consent checkbox.
 - **Chat results**: the user's question and the bot's answer, plus the consent checkbox.
 
-The point is the range of places where consent can be obtained, and that it must be *explicit*. The box is unchecked by default and the user has to act.
+The point is the range of places where consent can be obtained, and that it must be _explicit_. The box is unchecked by default and the user has to act.
 
 ### 6. Copyright
 
@@ -542,10 +542,10 @@ The point is the range of places where consent can be obtained, and that it must
 
 There are two copyright issues for generative AI:
 
-- whether *training on* and *outputting* copyrighted material infringes the rights of existing creators;
-- whether AI-generated output can itself be copyrighted. The law grants rights to *human* creators.
+- whether _training on_ and _outputting_ copyrighted material infringes the rights of existing creators;
+- whether AI-generated output can itself be copyrighted. The law grants rights to _human_ creators.
 
-> **Beyond the course:** In US law, fair use is a statutory *legal* defense (17 U.S.C. § 107), decided case by case on four factors:
+> **Beyond the course:** In US law, fair use is a statutory _legal_ defense (17 U.S.C. § 107), decided case by case on four factors:
 >
 > 1. the purpose and character of the use, including whether it is transformative;
 > 2. the nature of the work;
@@ -579,11 +579,11 @@ There are two copyright issues for generative AI:
 
 **Multimodal benchmark examples shown in the lesson**
 
-| Example | Question | What it tests |
-|---|---|---|
-| Groceries photo including a "GOLDEN CURRY" box | "What is the word that comes after golden?" (answer: curry) | Reading text in images (TextVQA style) |
-| Men leaping for a frisbee | "Why are the men jumping?" | Visual question answering that needs scene understanding (VQA style) |
-| Bar chart of laptop, smartphone, and tablet ownership, 2011 vs 2014 | "Which digital device has most explosive increase in ownership from 2011 to 2014?" | Chart reasoning (ChartQA style) |
+| Example                                                             | Question                                                                           | What it tests                                                        |
+| ------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| Groceries photo including a "GOLDEN CURRY" box                      | "What is the word that comes after golden?" (answer: curry)                        | Reading text in images (TextVQA style)                               |
+| Men leaping for a frisbee                                           | "Why are the men jumping?"                                                         | Visual question answering that needs scene understanding (VQA style) |
+| Bar chart of laptop, smartphone, and tablet ownership, 2011 vs 2014 | "Which digital device has most explosive increase in ownership from 2011 to 2014?" | Chart reasoning (ChartQA style)                                      |
 
 The chart question's answer is tablets. Laptops went from 39% to 70% (+31 points, ~1.8×), smartphones from 29% to 63% (+34 points, ~2.2×), and tablets from 5% to 40% (+35 points, 8×). The question checks whether a model can read values and compare growth.
 
@@ -593,7 +593,7 @@ The chart question's answer is tablets. Laptops went from 39% to 70% (+31 points
 - **Auto evaluation**: "benchmarking a model using another AI model's ratings of its responses."
 - **Human evaluation**: "benchmarking a model using human ratings of its responses."
 
-Public benchmarks help you shortlist models. An evaluation dataset built from *your* use case tells you whether the app actually works.
+Public benchmarks help you shortlist models. An evaluation dataset built from _your_ use case tells you whether the app actually works.
 
 ### Benchmark saturation and newer benchmarks (Quantic handout)
 
@@ -614,7 +614,7 @@ Rankings on each of these were available on Hugging Face's **Open LLM Leaderboar
 
 > **Beyond the course: model-selection criteria and benchmark caveats.** The lesson's tutor prompt asks for three criteria for selecting a model. A sound answer draws from:
 >
-> - task performance, measured on relevant benchmarks *and* your own evaluation set;
+> - task performance, measured on relevant benchmarks _and_ your own evaluation set;
 > - cost per token or hosting cost;
 > - latency and throughput;
 > - context-window size;
@@ -652,10 +652,10 @@ The lesson opens with a chart, legible only in part, comparing adoption costs ac
 
 ### Two ways to access a model
 
-| Option | Description |
-|---|---|
-| **Remote model, API access** | Call a provider's hosted model and pay per token, in and out |
-| **Open-source model, cloud-hosted** | Run an open-source model on cloud servers you rent |
+| Option                              | Description                                                  |
+| ----------------------------------- | ------------------------------------------------------------ |
+| **Remote model, API access**        | Call a provider's hosted model and pay per token, in and out |
+| **Open-source model, cloud-hosted** | Run an open-source model on cloud servers you rent           |
 
 > **Beyond the course:** The cost structures differ.
 >
@@ -666,12 +666,12 @@ The lesson opens with a chart, legible only in part, comparing adoption costs ac
 
 ### Fine-tuned vs. base model inference cost
 
-| | Chats per day | Daily input tokens | Daily output tokens | Annual inference cost |
-|---|---|---|---|---|
-| Fine-tuned | 100 | 26,000 | 104,000 | $248.43 |
-| Base | 100 | 1,600,000 | 104,000 | $348.94 |
+|            | Chats per day | Daily input tokens | Daily output tokens | Annual inference cost |
+| ---------- | ------------- | ------------------ | ------------------- | --------------------- |
+| Fine-tuned | 100           | 26,000             | 104,000             | $248.43               |
+| Base       | 100           | 1,600,000          | 104,000             | $348.94               |
 
-Fine-tuning can *lower* inference cost. The base model needs long prompts full of instructions and examples to do the task. The fine-tuned model has absorbed that behavior, so its prompts are short. Output volume is the same in both cases.
+Fine-tuning can _lower_ inference cost. The base model needs long prompts full of instructions and examples to do the task. The fine-tuned model has absorbed that behavior, so its prompts are short. Output volume is the same in both cases.
 
 > **Beyond the course: worked example.** Per chat, the base model consumes 1,600,000 / 100 = **16,000 input tokens**. The fine-tuned model consumes **260**. Each chat produces 1,040 output tokens either way. The general formula is:
 >
@@ -686,7 +686,7 @@ Fine-tuning can *lower* inference cost. The base model needs long prompts full o
 > print(round(annual_inference_cost(100, 16_000, 1_040, 0.50, 1.50), 2))  # 348.94
 > ```
 >
-> The slide's per-token prices weren't captured. The prices above are simply ones that reproduce the base row. Fine-tuned models are usually billed at a *higher* per-token rate than their base model, so the savings come entirely from sending far fewer tokens. To judge ROI, also count the one-time fine-tuning cost and the cost of retraining whenever the task changes.
+> The slide's per-token prices weren't captured. The prices above are simply ones that reproduce the base row. Fine-tuned models are usually billed at a _higher_ per-token rate than their base model, so the savings come entirely from sending far fewer tokens. To judge ROI, also count the one-time fine-tuning cost and the cost of retraining whenever the task changes.
 
 ### What the practice questions checked
 
@@ -705,12 +705,11 @@ The captured slides for this lesson kept only the learning objective. From the t
 
 > **Beyond the course: the regulatory landscape in brief.**
 >
-> - **EU AI Act.** The first comprehensive AI law. It takes a *risk-based* approach:
+> - **EU AI Act.** The first comprehensive AI law. It takes a _risk-based_ approach:
 >   - "unacceptable-risk" uses (such as social scoring) are banned;
 >   - "high-risk" systems (such as hiring, credit, and critical infrastructure) face requirements for risk management, data governance, documentation, human oversight, and conformity assessment;
 >   - "limited-risk" systems such as chatbots carry transparency duties, meaning users must know they are talking to an AI;
 >   - minimal-risk uses are largely unregulated.
->
 >   Separate obligations apply to general-purpose AI model providers. The Act entered into force in August 2024, with obligations phasing in over the following years. Check current timelines, because the EU has proposed adjustments.
 > - **United States.** No comprehensive federal AI statute. Governance comes from existing law applied to AI (FTC consumer-protection enforcement, anti-discrimination law, copyright), executive orders that change between administrations, voluntary frameworks such as the NIST AI Risk Management Framework, and a growing body of state laws.
 > - **International bodies.** The OECD AI Principles, the G7 Hiroshima Process, UN initiatives, and the AI safety summit series coordinate across borders. Cooperation matters because models, data, and companies cross jurisdictions. Without it, firms face conflicting rules and risks fall into the gaps.
@@ -745,7 +744,7 @@ Vertical AI therefore spans two scopes:
 
 It matters because a smaller specialized model can match or beat a general frontier model on its niche, at lower cost and with more control. This ties directly back to fine-tuning (Lesson 1.4) and cost (Lesson 1.8).
 
-> **Beyond the course:** "Reasoning models" are LLMs trained, largely with reinforcement learning, to spend extra tokens thinking step by step before answering. They improve markedly on math, coding, and planning. Combined with tool use, they make longer-running autonomous agents practical. Agents also raise the stakes of the Lesson 1.6 risks: prompt injection and over-broad permissions matter more when the model can *act*. Benchmarks such as the Berkeley Function Calling Leaderboard and ARC-AGI exist to track these capabilities.
+> **Beyond the course:** "Reasoning models" are LLMs trained, largely with reinforcement learning, to spend extra tokens thinking step by step before answering. They improve markedly on math, coding, and planning. Combined with tool use, they make longer-running autonomous agents practical. Agents also raise the stakes of the Lesson 1.6 risks: prompt injection and over-broad permissions matter more when the model can _act_. Benchmarks such as the Berkeley Function Calling Leaderboard and ARC-AGI exist to track these capabilities.
 
 ### What the practice questions checked
 
@@ -801,9 +800,9 @@ It matters because a smaller specialized model can match or beat a general front
 ## Where Quantic differs from other sources
 
 - **Fair use is a legal doctrine, not just an ethical principle.** Quantic calls it "an ethical principle." In US law it is a statutory defense to infringement (17 U.S.C. § 107), weighed on four factors by courts. For the exam, use Quantic's wording. In practice, treat it as a legal question for counsel.
-- **Vertical AI is not limited to open-source models.** Quantic defines it as *open-source* models fine-tuned for a domain. Industry usage includes proprietary models, vendor products built on closed models, and domain models trained from scratch.
+- **Vertical AI is not limited to open-source models.** Quantic defines it as _open-source_ models fine-tuned for a domain. Industry usage includes proprietary models, vendor products built on closed models, and domain models trained from scratch.
 - **Embedding models for RAG usually embed passages, not tokens.** Quantic's definition says they "embed tokens." Retrieval embedding models typically output one vector per sentence or chunk, often by pooling token vectors. The token-level picture describes the LLM's input layer.
-- **Chunk size is often measured in tokens.** Quantic defines fixed-size chunking by *character* count. Many tools default to or recommend *token* counts, which line up with context-window limits and billing.
+- **Chunk size is often measured in tokens.** Quantic defines fixed-size chunking by _character_ count. Many tools default to or recommend _token_ counts, which line up with context-window limits and billing.
 - **Hit rate is usually reported "at k."** Quantic's definition is a plain success percentage. Retrieval literature reports hit rate@k (the correct item within the top k results) and pairs it with rank-sensitive metrics such as MRR.
 - **"Five main types" of PEFT is one taxonomy among several.** Quantic's list is LoRA, QLoRA, Adapters, Prefix tuning, and Soft prompt tuning. Other sources group QLoRA as a LoRA variant, and include methods such as IA3, P-tuning, or DoRA. The literature often says "prompt tuning" for Quantic's "soft prompt tuning." It differs from prefix tuning by acting only at the input layer, while prefix tuning acts at every layer.
 - **RLHF doesn't always need a separate reward model.** Quantic describes RLHF as building a preference or reward model to train the LLM, which is the classic method. Methods such as DPO now align models directly on preference pairs without one. Quantic's "often" in the alignment definition leaves room for this.
@@ -848,4 +847,4 @@ It matters because a smaller specialized model can match or beat a general front
 
 ---
 
-*Generated 2026-11-30 by `summarize.py` with claude-opus-5-5 from 10 ungraded lessons and Quantic's course PDFs. Quoted definitions are Quantic's; blockquotes marked Beyond the course are not.*
+_Generated 2026-11-30 by `summarize.py` with claude-opus-5-5 from 10 ungraded lessons and Quantic's course PDFs. Quoted definitions are Quantic's; blockquotes marked Beyond the course are not._

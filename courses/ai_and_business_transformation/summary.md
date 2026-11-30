@@ -74,13 +74,13 @@ In the image, the "new model" has the same network shape as the old one, but som
 
 > **Beyond the course: RAG vs. fine-tuning in practice**
 >
-> | Question | RAG | Fine-tuning |
-> |---|---|---|
-> | What changes? | The input (context added to the prompt) | The model's weights |
-> | Best for | Facts, documents, fast-changing knowledge, citing sources | Style, format, tone, specialized task behavior, domain jargon |
-> | Updating knowledge | Re-index the documents (cheap, immediate) | Retrain (slower, costs more) |
-> | Traceability | Can show which document supported an answer | Knowledge is spread through the weights and hard to trace |
-> | Failure mode | Bad retrieval leads to a bad answer | Can "forget" general skills; can still hallucinate |
+> | Question           | RAG                                                       | Fine-tuning                                                   |
+> | ------------------ | --------------------------------------------------------- | ------------------------------------------------------------- |
+> | What changes?      | The input (context added to the prompt)                   | The model's weights                                           |
+> | Best for           | Facts, documents, fast-changing knowledge, citing sources | Style, format, tone, specialized task behavior, domain jargon |
+> | Updating knowledge | Re-index the documents (cheap, immediate)                 | Retrain (slower, costs more)                                  |
+> | Traceability       | Can show which document supported an answer               | Knowledge is spread through the weights and hard to trace     |
+> | Failure mode       | Bad retrieval leads to a bad answer                       | Can "forget" general skills; can still hallucinate            |
 >
 > A rule of thumb: use RAG to change **what the model knows**, and fine-tuning to change **how it behaves**. Many production systems use both. A minimal RAG loop in Python-flavored pseudocode:
 >
@@ -119,7 +119,7 @@ No practice questions were captured for this lesson. The tutor review prompt was
 - Differentiate between the levels of AI capability and their implications for business and society (slides 10–13, 16, 19–20).
 - Predict potential future AI advancements based on scaling laws, current trends, and emerging technologies (slides 14–15, 17–18).
 
-The lesson opens by reviewing a Lesson 1.1 question: *How do AI agents accomplish tasks?* In Quantic's terms, agents make autonomous decisions and carry out tasks without needing step-by-step human instructions.
+The lesson opens by reviewing a Lesson 1.1 question: _How do AI agents accomplish tasks?_ In Quantic's terms, agents make autonomous decisions and carry out tasks without needing step-by-step human instructions.
 
 ### Five ways AI is reshaping the workplace and economy
 
@@ -196,7 +196,7 @@ No practice questions were captured for this lesson. The tutor review prompts we
 - Assess the costs and benefits associated with each AI adoption strategy.
 - Determine the feasibility and logical sequencing of AI adoption strategies based on organizational readiness and resource availability.
 
-Opening review question: *How can AI accelerate scientific discovery?* This links back to economic impact #4 and capability level 4 ("Innovators") from Lesson 1.2.
+Opening review question: _How can AI accelerate scientific discovery?_ This links back to economic impact #4 and capability level 4 ("Innovators") from Lesson 1.2.
 
 ### Use case
 
@@ -215,12 +215,12 @@ The lesson's running example is a smart-appliance company (the "SmartKitchen+" f
 
 > **Beyond the course: how the four paths typically compare.** The lesson's detailed comparison slides were not captured. This table is a general synthesis:
 >
-> | Path | Cost and effort | Speed to value | Differentiation | Main risks |
-> |---|---|---|---|---|
-> | 1. Employees use foundation models and chatbots | Low (licenses, training, usage policy) | Fast | Low (competitors can do the same) | Data leakage, inaccurate outputs, uneven adoption |
-> | 2. Buy vendor AI apps or agents | Moderate (subscription, integration) | Fast to moderate | Low to moderate | Vendor lock-in, fit, data governance |
-> | 3. Build custom apps or agents in-house | High (talent, data, infrastructure, upkeep) | Slow | High | Execution risk, ongoing maintenance |
-> | 4. Innovate the business model | Highest (strategic change) | Slowest | Potentially transformative | Strategic bet; may cannibalize current business |
+> | Path                                            | Cost and effort                             | Speed to value   | Differentiation                   | Main risks                                        |
+> | ----------------------------------------------- | ------------------------------------------- | ---------------- | --------------------------------- | ------------------------------------------------- |
+> | 1. Employees use foundation models and chatbots | Low (licenses, training, usage policy)      | Fast             | Low (competitors can do the same) | Data leakage, inaccurate outputs, uneven adoption |
+> | 2. Buy vendor AI apps or agents                 | Moderate (subscription, integration)        | Fast to moderate | Low to moderate                   | Vendor lock-in, fit, data governance              |
+> | 3. Build custom apps or agents in-house         | High (talent, data, infrastructure, upkeep) | Slow             | High                              | Execution risk, ongoing maintenance               |
+> | 4. Innovate the business model                  | Highest (strategic change)                  | Slowest          | Potentially transformative        | Strategic bet; may cannibalize current business   |
 >
 > A common sequence goes in list order. Path 1 builds AI literacy and surfaces use cases. Path 2 captures quick wins in functions that don't set the company apart. Path 3 is kept for areas where the company competes and has distinctive data. Path 4 becomes realistic once the organization has the skills and evidence from the earlier stages. This is the "organizational readiness and resource availability" logic named in the lesson goals. Paths can also run in parallel across different functions.
 
@@ -233,14 +233,14 @@ To decide where AI investment belongs, the lesson sorts business activities on t
 
 The SmartKitchen+ example fills in the matrix like this:
 
-| | **Core** | **Context** |
-|---|---|---|
+|                      | **Core**             | **Context**                |
+| -------------------- | -------------------- | -------------------------- |
 | **Mission-critical** | Appliance innovation | Supply chain and logistics |
-| **Enabling** | Marketing | Tech support and tutorials |
+| **Enabling**         | Marketing            | Tech support and tutorials |
 
 Quantic's rule (from the course summary): **"Heavy investment is warranted when AI would support a core, mission-critical aspect of the business."** In the summary graphic, the mission-critical/core cell is the highlighted one.
 
-> **Beyond the course:** This matrix comes from Geoffrey Moore's core/context framework (developed in *Dealing with Darwin*). In Moore's terms, **core** work sets the company apart and wins customer preference ("how we win"). **Context** is everything else ("table stakes"). Some context work is still **mission-critical**: Moore's example is Amazon's delivery, which customers take for granted and where mistakes are punished hard. Moore's advice is to put the best resources on mission-critical core, and to free up resources from mission-critical context (often by standardizing, outsourcing, or automating it) to fund that core. Applied to AI:
+> **Beyond the course:** This matrix comes from Geoffrey Moore's core/context framework (developed in _Dealing with Darwin_). In Moore's terms, **core** work sets the company apart and wins customer preference ("how we win"). **Context** is everything else ("table stakes"). Some context work is still **mission-critical**: Moore's example is Amazon's delivery, which customers take for granted and where mistakes are punished hard. Moore's advice is to put the best resources on mission-critical core, and to free up resources from mission-critical context (often by standardizing, outsourcing, or automating it) to fund that core. Applied to AI:
 >
 > - Mission-critical core suggests building custom AI (path 3) or rethinking the business model (path 4).
 > - Context functions suggest buying vendor tools (path 2).
@@ -264,11 +264,11 @@ No practice questions were captured for this lesson. The tutor review prompts we
 - Outline the step-by-step AI adoption process, from identifying use cases to implementation (slides 8–16).
 - Evaluate different AI adoption approaches to determine the most effective strategy for a given organizational context (slide 17).
 
-Opening review question: *What are the four main AI adoption strategies businesses can use?* (See Lesson 1.3.)
+Opening review question: _What are the four main AI adoption strategies businesses can use?_ (See Lesson 1.3.)
 
 ### Leadership: why executives matter
 
-The lesson's closing review question is *why executive leadership is crucial for successful AI adoption*. Quantic's answer is built into its definition of the **Chief AI Officer (CAIO)**: "a C-suite leader responsible for aligning AI strategy with business goals, identifying high-impact opportunities, and coordinating efforts across the organization to ensure cohesive and effective AI integration." Without senior ownership, AI efforts drift away from business goals, high-value opportunities are missed, and departments run disconnected pilots.
+The lesson's closing review question is _why executive leadership is crucial for successful AI adoption_. Quantic's answer is built into its definition of the **Chief AI Officer (CAIO)**: "a C-suite leader responsible for aligning AI strategy with business goals, identifying high-impact opportunities, and coordinating efforts across the organization to ensure cohesive and effective AI integration." Without senior ownership, AI efforts drift away from business goals, high-value opportunities are missed, and departments run disconnected pilots.
 
 ### Training at two levels
 
@@ -337,7 +337,7 @@ No practice questions were captured for this lesson. The tutor review prompts we
 - Examine case studies to identify key factors influencing successful AI implementation.
 - Differentiate between AI adoption approaches in B2B, B2C, and non-profit organizations.
 
-Opening review question: *How should leaders encourage AI experimentation?* (See Lesson 1.4.)
+Opening review question: _How should leaders encourage AI experimentation?_ (See Lesson 1.4.)
 
 ### Sectors: B2B, B2C, nonprofit
 
@@ -441,7 +441,7 @@ Sources of discrimination:
 
 - **Data:** incorrect, incomplete, or unrepresentative training data, and biased collection or processing. A 2021 Stanford/University of Chicago study found that thin mortgage credit-history data for minority and low-income groups led to less precise predictions for them, which helped explain gaps in approval rates.
 - **Historical bias:** underwriting data reflects past discrimination. Because of systemic racism, Black and Latinx Americans are more likely to have damaged credit or lower scores and to have been sold high-cost loans. Models trained on this data perpetuate those gaps.
-- **Design and proxies:** models with hundreds or thousands of features may use **proxies** for race or other protected traits without ever using protected-class data directly. A 2022 study cited as an NYU study (Fuster et al., *Journal of Finance*) found that mortgage pricing algorithms used factors correlated with race, such as nearby college education levels, which inflated interest rates for minorities.
+- **Design and proxies:** models with hundreds or thousands of features may use **proxies** for race or other protected traits without ever using protected-class data directly. A 2022 study cited as an NYU study (Fuster et al., _Journal of Finance_) found that mortgage pricing algorithms used factors correlated with race, such as nearby college education levels, which inflated interest rates for minorities.
 
 AI vs. traditional systems: traditional systems discriminate too, and AI/ML is not inherently more or less discriminatory. But AI/ML:
 
@@ -450,7 +450,7 @@ AI vs. traditional systems: traditional systems discriminate too, and AI/ML is n
 - can make **automated decisions**, so bias goes unchecked
 - **lacks transparency**, so bias is harder to find
 
-The CFPB and other agencies warned in an April 2023 joint statement about automated systems that "automate discrimination." CR also stresses that AI/ML *could* be **less** discriminatory than current approaches, but only if clear, robust standards are in place.
+The CFPB and other agencies warned in an April 2023 joint statement about automated systems that "automate discrimination." CR also stresses that AI/ML _could_ be **less** discriminatory than current approaches, but only if clear, robust standards are in place.
 
 Across the customer lifecycle:
 
@@ -496,7 +496,7 @@ Risks:
 
 - **Unable to resolve urgent issues**, through limited functionality and barriers to reaching humans, or deliberate stonewalling. In CR's February 2024 survey, chatbot users were **three times** more likely than people who dealt with a live representative to say they didn't get the help they wanted (**58% vs. 21%**), and **47%** had trouble reaching a live representative.
 - **Inaccurate information**: LLMs produce outputs "based on probability, not predictive analytics or logical reasoning" and are known for **hallucinations**, "factually inaccurate statements that may be presented in a very plausible sounding manner."
-- **Manipulation**: virtual *sales* assistants optimized for profit can push unsuitable products. Targeted marketing exploits behavioral biases or produces digital redlining.
+- **Manipulation**: virtual _sales_ assistants optimized for profit can push unsuitable products. Targeted marketing exploits behavioral biases or produces digital redlining.
 
 Emerging good practices for chatbots and assistants:
 
@@ -546,7 +546,7 @@ CR's main point is to act **throughout the model development pipeline**, not aft
 
 The CFPB (Regulation B commentary), HUD (its Fair Housing Act discriminatory-effects rule), and others treat the LDA search as a core element of the doctrine.
 
-**Model multiplicity** is the research finding that "there are multiple possible models that are equally effective at a given task." It follows that when a system shows disparate impact, "in almost all cases, a less discriminatory algorithm exists" (Black et al.). So there no longer needs to be a significant trade-off between performance and fairness. The question is no longer *whether* an LDA exists but *how* to find and implement it. The EEOC has said that failing to adopt a less discriminatory alternative that was considered during development "may give rise to liability."
+**Model multiplicity** is the research finding that "there are multiple possible models that are equally effective at a given task." It follows that when a system shows disparate impact, "in almost all cases, a less discriminatory algorithm exists" (Black et al.). So there no longer needs to be a significant trade-off between performance and fairness. The question is no longer _whether_ an LDA exists but _how_ to find and implement it. The EEOC has said that failing to adopt a less discriminatory alternative that was considered during development "may give rise to liability."
 
 Why this suits ML:
 
@@ -582,7 +582,7 @@ Insurers use AI/ML for marketing, underwriting and pricing, claims, and fraud. D
 
 - **Fraud flags** tied to race or proxies, as in the State Farm suit.
 - **Telematics** pricing (driving data) that may create unintended disparate impact.
-- **Pricing based on willingness to pay rather than risk.** A joint investigation by CR and *The Markup* found that a proposed Allstate algorithm seemed to set prices by how much a customer would pay, or overpay, without leaving.
+- **Pricing based on willingness to pay rather than risk.** A joint investigation by CR and _The Markup_ found that a proposed Allstate algorithm seemed to set prices by how much a customer would pay, or overpay, without leaving.
 
 CR has long advocated pricing based on risk, without variables that have little causal link to claims, such as credit scores. Regulation is a "patchwork." Many state insurance laws don't recognize disparate impact. CR wants clarity on **optimized pricing**, citing EIOPA's position that willingness-to-pay optimization should be avoided where it unfairly harms consumers, especially vulnerable consumers, protected classes, and lines of business essential to financial inclusion.
 
@@ -633,7 +633,7 @@ No practice questions were captured for this lesson. The tutor review prompts we
 - Assess the broader implications of advanced AI on organizational structures, workforce dynamics, and societal change (slide 11).
 - Evaluate the challenges and opportunities presented by AI-driven transformations, considering ethical, economic, and strategic factors (slide 12).
 
-Opening review question: *How do B2B and B2C companies differ in whom they serve?* B2B companies sell to other businesses. B2C companies sell directly to individual consumers.
+Opening review question: _How do B2B and B2C companies differ in whom they serve?_ B2B companies sell to other businesses. B2C companies sell directly to individual consumers.
 
 ### Proprietary vs. open-source models
 
@@ -729,7 +729,7 @@ Key terms from the lessons are defined in Quantic's wording. Terms from the Cons
 - **The five levels of capability** match OpenAI's internal five-level roadmap (reported by Bloomberg, July 2024). The course summary does not attribute it, and it is not an industry standard.
 - **The core/context matrix** is Geoffrey Moore's framework, adapted to AI investment.
 - **Handout simplifications.**
-  - CR describes SHAP as omitting features and measuring changes in "model performance." Shapley values actually average each feature's marginal contribution to the *prediction* over feature coalitions.
+  - CR describes SHAP as omitting features and measuring changes in "model performance." Shapley values actually average each feature's marginal contribution to the _prediction_ over feature coalitions.
   - CR says LLMs predict the "next word". They predict the next token.
   - CR's statement that LLM outputs are "based on probability, not … logical reasoning" is one side of an ongoing debate.
 - **Regulatory references are dated.** Several sources the handout cites have since been withdrawn or delayed, including CFPB Circulars 2022-03 and 2023-03 (withdrawn May 2025) and the Colorado AI Act's effective date. Treat the handout as a snapshot of mid-2024.
@@ -761,7 +761,7 @@ Key terms from the lessons are defined in Quantic's wording. Terms from the Cons
 
 - [SHAP documentation](https://shap.readthedocs.io/): official docs and tutorials for computing local and global Shapley explanations.
 - ["Why Should I Trust You?" (Ribeiro et al., the LIME paper)](https://archive.org/details/arxiv-1602.04938): the original paper describing LIME's local surrogate approach.
-- [Christoph Molnar's site (author of *Interpretable Machine Learning*)](https://christophm.github.io): home of the free, widely used book on interpretable models, SHAP, LIME, and their limits.
+- [Christoph Molnar's site (author of _Interpretable Machine Learning_)](https://christophm.github.io): home of the free, widely used book on interpretable models, SHAP, LIME, and their limits.
 
 ### Fairness, law, and regulation
 
@@ -774,4 +774,4 @@ Key terms from the lessons are defined in Quantic's wording. Terms from the Cons
 
 ---
 
-*Generated 2026-11-30 by `summarize.py` with claude-opus-5-5 from 6 ungraded lessons and Quantic's course PDFs. Quoted definitions are Quantic's; blockquotes marked Beyond the course are not.*
+_Generated 2026-11-30 by `summarize.py` with claude-opus-5-5 from 6 ungraded lessons and Quantic's course PDFs. Quoted definitions are Quantic's; blockquotes marked Beyond the course are not._

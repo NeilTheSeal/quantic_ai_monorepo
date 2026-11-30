@@ -10,7 +10,7 @@ This Quantic course continues from Python I (variables, data types, indexing). I
 The course has six lessons and a closing set of coding challenges:
 
 | Lesson | Topic | Core ideas |
-|---|---|---|
+| --- | --- | --- |
 | 1.1 | User Input | `input()`, prompts, type conversion, `round()`, `help()` |
 | 1.2 | Intro to For Loops | flow control, `for`/`in`, iterables, indentation, logical errors |
 | 1.3 | Looping through Numbers with `range()` | `range(start, stop, step)`, iterations, building lists in loops |
@@ -73,7 +73,7 @@ Feedback on wrong answers: `prompt` would only work as the argument if you had a
 "To get the best, most consistent responses from users, clear and unambiguous input prompts are essential." Quantic's examples:
 
 | Better | Worse | Why |
-|---|---|---|
+| --- | --- | --- |
 | `"What's your first name? "` | `"What's your name? "` | Answers can range from "John P. Waddlesworth III" to "My friends call me Giggles." |
 | `"What's your weight in kg? "` | `"How much do you weigh? "` | Without units, people may answer in pounds, kilos, or stones. |
 | `"In which city do you live? "` | `"Where do you live? "` | Could be read as asking for a state, a street address, or a type of home. |
@@ -174,7 +174,7 @@ print(f"With tax: ${tax}")
 ### Try to break your program
 
 | Test | Result | Quantic's explanation |
-|---|---|---|
+| --- | --- | --- |
 | Type `ten` for a ticket count | **Error** | Python can't convert `"ten"` to an integer. A complete program would ask again after invalid input. |
 | Negative ticket counts | Works | *We* see it as an error, but Python carries on. Validation comes later. |
 | Type `11` as your name | Works | Python just uses the string `"11"`. |
@@ -474,7 +474,7 @@ Output: `1 3 5 7`.
 **`range()`** "generates an ordered set of numbers." Its three arguments:
 
 | Argument | Meaning | In `range(1, 9, 2)` |
-|---|---|---|
+| --- | --- | --- |
 | **start** | the first value in the output | `1` |
 | **stop** | goes up to but does *not* include this number, as with slicing | `9` is not printed |
 | **step** | the difference between each output value | counts by 2s |
@@ -655,7 +655,7 @@ for char in forecast:
     print(10 * f"{char.upper()} ")
 ```
 
-This prints each character 10 times, **each followed by a space**, because the f-string `"R "` is built first and then repeated 10 times. Output starts with `R R R R R R R R R R `.
+This prints each character 10 times, **each followed by a space**, because the f-string `"R "` is built first and then repeated 10 times. Output starts with `R R R R R R R R R R`.
 
 ### Looping over a tuple
 
@@ -894,7 +894,7 @@ Mistakes the feedback warns about:
 The course summary puts the rule this way: "Indexes should be used to reference a single entry and slicing should be used to select multiple elements from an iterable. In general, avoid using them in the body of a `for` loop."
 
 | Situation | Verdict | Why |
-|---|---|---|
+| --- | --- | --- |
 | `day_1 = kel_temps[0]`, or assigning to `kel_temps[0]` | Fine | It's a single value. |
 | Changing every value in `kel_temps` by index in a loop | UnPythonic | "Using an index inside the body of a `for` loop, whether to retrieve from a list or assign to it, is to be avoided if possible." |
 | `elem = int(input("Element? "))` then `print(ls[elem])` | Pythonic | One entry, outside any loop. |
@@ -968,7 +968,7 @@ The tax is `0.07 × price`, so price plus tax equals `1.07 × price`. Three wron
 **Syntax:** the variable, then a math operator (`+`, `-`, `*`, `/`, etc.) and `=` with **no space between them**, then an expression. "An expression is anything that evaluates to a value." That can be `42` or something like `diameter * 3.14`. Augmented assignment works with *all* the math operators covered so far.
 
 | Task | Correct | Wrong answers and why |
-|---|---|---|
+| --- | --- | --- |
 | Add 42 to `n` | `n += 42` | `n =+ 42` (operator must come before `=`), `n ++ 42` (not Python), `n + = 42` (no space allowed) |
 | Integer-divide `a` by 2 | `a //= 2` | `a /= 2` is true division, not integer division |
 | Square `x` | `x **= 2` | `x *= 2` doubles; `x **= 0.5` is the square root |
@@ -1043,7 +1043,7 @@ print(sen)   # I love Python
 ### `join()` examples
 
 | Code | Output | Note |
-|---|---|---|
+| --- | --- | --- |
 | `''.join(["Spam", "is", "tasty!"])` | `Spamistasty!` | Empty separator, so no spaces. |
 | `''.join(("Are", "tuples", "iterable"))` | `Aretuplesiterable` | Tuples work, because they're iterable. |
 | `" ".join([42, "is", "the", "answer"])` | `TypeError` | "All the elements of `iterable` must be strings." |
@@ -1065,7 +1065,7 @@ for note in "ABCDEFG":
 - **How many new strings does it create?** Quantic's answer is **8**. "Creating eight new strings to get one at the end is where the inefficiency comes from."
 - **The `join()` alternative** "only creates one new string."
 
-**What to watch for:** loops that build a long string one fragment at a time. "The key indicator to look for is a `+=` or `string = string + `."
+**What to watch for:** loops that build a long string one fragment at a time. "The key indicator to look for is a `+=` or `string = string +`."
 
 ```python
 # Fine: builds a list, not one long string
@@ -1131,7 +1131,7 @@ Notice the quote handling: the f-string uses double quotes outside, so the separ
 
 ---
 
-## Final Coding Challenges: Take a Hike...with Python!
+## Final Coding Challenges: Take a Hike...with Python
 
 The course closes with three small programs (lesson folder `07_take_a_hike`).
 

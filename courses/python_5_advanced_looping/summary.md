@@ -124,7 +124,7 @@ Quantic gives three reasons:
 ### `enumerate()` works with any iterable
 
 | Iterable | Code | What you get |
-|---|---|---|
+| --- | --- | --- |
 | Tuple | `enumerate(("Tuples", "are", "immutable"))` | `(0, 'Tuples')`, `(1, 'are')`, `(2, 'immutable')`, always in that order, because tuples are ordered |
 | Set | `enumerate({"Spam", "Eggs", "Bacon"})` | Three `(count, item)` tuples in **arbitrary order**, because sets are unordered. The output is still tuples, not sets |
 | String | `enumerate("Python's easy!")` | `(0, 'P')`, `(1, 'y')`, `(2, 't')`, ... Strings yield one character at a time |
@@ -375,7 +375,7 @@ Mistakes from the feedback:
 ### Choosing the right tool (river quiz)
 
 | Task | Correct | Rejected, and why |
-|---|---|---|
+| --- | --- | --- |
 | Print river names and lengths from two tuples | `for river, length in zip(rivers, lengths):` | `enumerate(rivers, lengths)`: `enumerate()` gives a counter and can't pair two iterables. `dict(rivers, lengths)`: `dict(iter1, iter2)` doesn't build a dictionary from two iterables, and a dictionary loop would also need `items()` |
 | Make a dictionary of river → length | `river_lengths = dict(zip(rivers, lengths))` | `zip(dict(rivers, lengths))` has the right pieces in the wrong order. `dict(rivers, lengths)` "would be a pretty straightforward way to do it," but Python doesn't support it |
 | Print a numbered list from the dictionary | `for num, (river, length) in enumerate(river_lengths.items(), start=1):` | `(river, length), num` gets the unpacking order wrong. `zip(river_lengths.items(), start=1)` raises a `TypeError`, because `zip()` doesn't generate a counter |
@@ -721,7 +721,7 @@ This works, so the restriction on adding or removing elements **doesn't apply** 
 Quantic's "crash ahead?" quiz:
 
 | Code | Verdict | Why |
-|---|---|---|
+| --- | --- | --- |
 | `for t in lap_times:` with `lap_times.remove(t)` inside | Crash | Removes from the list being iterated |
 | `for t in lap_times.copy():` with `lap_times.remove(t)` inside | Clear | Iterates over a copy |
 | `for car in cars: cars[car] = cars[car].lower()` (dict) | Clear | "There's no rule against changing elements in a collection as you iterate over it. You just can't add or remove them." |
@@ -915,7 +915,7 @@ Lowercasing both the input and the card name makes the match case-insensitive. T
 Quantic had learners run these test cases:
 
 | Credit score | Type | Expected result | Why |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 705 | student | Safe Bank Student card | First eligible match in dictionary order. Trusty Bank Student also qualifies, but on Python 3.7+ the algorithm should recommend Safe first |
 | 450 | cash back | no offer | Cash back cards need 720, 530, and 605 |
 | 450 | travel | Safe Bank Travel card | Needs 420. Secure Bank Travel needs 600 |

@@ -5,7 +5,7 @@ This course follows Leading Software Development I. It covers how modern softwar
 The course has four lessons:
 
 | Lesson | Topic | Core question |
-|---|---|---|
+| --- | --- | --- |
 | 1.1 | Agile Development | How do Agile, Scrum, and Kanban differ from waterfall, and why do they reduce risk? |
 | 1.2 | Agile Deployment | How do DevOps culture and the CI/CT/CD processes extend Agile into testing and deployment? |
 | 1.3 | Tooling | What tools make up a team's toolchain, and what does each do? |
@@ -58,7 +58,7 @@ A common wrong answer: "Companies often use tech they don't understand." Quantic
 **Three ways a waterfall project fails (SprySoft postmortems)**
 
 | Project | What happened | Main cause |
-|---|---|---|
+| --- | --- | --- |
 | Grumpy Gnomes (game) | Midway through coding, developers found a better programming approach and spent six months redesigning | Changed approach to the code |
 | Budget Buddy (spending tracker) | Users couldn't figure out the interface. By the time it was fixed, competitor NimbleTech had captured the market | Failure to understand user requirements |
 | Decisionator | Designed for version 1.3 of Cumulus Corp's cloud data platform. When Cumulus moved to 2.0, months of code had to be rewritten | Changes to underlying technology |
@@ -100,7 +100,7 @@ Two answers Quantic marks wrong:
 **Agile as risk management.** Quantic links Agile practices to three areas of risk:
 
 | Risk area | How Agile addresses it |
-|---|---|
+| --- | --- |
 | **Technology readiness** | Short deployment intervals show early how newer technologies will work in the system, so more attention can go to the riskier parts of a project |
 | **Requirements** | Getting customer input early helps the team understand what the software needs to do |
 | **Schedule** | Incremental deployments get working software to market sooner and reduce the deadline pressure of a single "big bang" deployment |
@@ -108,7 +108,7 @@ Two answers Quantic marks wrong:
 **Recognizing Agile in practice (SprySoft's Inspire plan)**
 
 | Statement | Verdict |
-|---|---|
+| --- | --- |
 | "We've finalized enough of the design to begin building the web search module. We'll start on that while we continue to work on the design." | Agile. Lessons learned in web search can feed back into the design with less rework |
 | "In order to effectively prioritize the requirements, we need to define each one completely. We'll do that before starting any other work." | Opposite of Agile. Focus on the most critical requirements for a first release, then use its feedback to shape the rest |
 | "We'll wait to create a prototype until the user interface is completely functional and we've all tested it individually..." | Opposite of Agile |
@@ -179,7 +179,7 @@ Status:        open     FULL     FULL   open    FULL
 The two aren't mutually exclusive. Teams can adopt whichever features of each work best for them. One mix is called **Scrumban**.
 
 | Strength | Approach | Quantic's reasoning |
-|---|---|---|
+| --- | --- | --- |
 | Clearly defined intervals with deliverables at the end of each make workflows more predictable | **Scrum** | "Sprints provide rhythm." They set a steady pace and clear points for review. Kanban doesn't provide this, but teams can add their own |
 | Lets team members see where their effort will do the most to clear bottlenecks | **Kanban** | The board shows where work is piling up, so the team can shift effort at any time. In Scrum, reprioritization usually happens only at the start of each sprint |
 | Product owners help choose requirements, so the team's effort stays aligned with business priorities | **Scrum** | The product owner and product manager work closely together. "In Kanban, the entire team participates in prioritization." |
@@ -233,7 +233,7 @@ A **DevOps culture** "builds trust and collaboration between developers, testers
 **Ways to reinforce DevOps culture, with Quantic's real-world examples**
 
 | Practice | Example |
-|---|---|
+| --- | --- |
 | Facilitating feedback and learning | Etsy's DevOps transformation deliberately focuses on learning from failures instead of assigning blame |
 | Forming cross-functional teams | JotForm built cross-functional teams to scale. Teams focus on an *outcome* (such as number of widgets in use), not a *function* (such as maintaining a user database) |
 | Providing training | Target created a training environment called "the Dojo" to help teams adopt a DevOps mindset |
@@ -247,7 +247,7 @@ What *undermines* DevOps culture:
 **DevOps or "the way we used to think"? (SprySoft breakroom)**
 
 | Overheard | Verdict |
-|---|---|
+| --- | --- |
 | "Petra over on the database team let us know that our last push put them in a time crunch. This sprint we're going to leave more time for database reconfiguration." | DevOps. Focused on the overall success of the sprint |
 | "The devs justify hiring more people... by pushing more requirements through the pipeline and shortcutting testing..." | Old thinking. Adversarial. DevOps makes the team as a whole accountable |
 | "Yeah, I heard about the main server crashing last night. Glad that's not my problem!" | Old thinking. On an integrated team, everyone shares responsibility |
@@ -302,7 +302,7 @@ development ──CI: small, frequent merges──► master code
 **What each process buys you**
 
 | Process | Benefit |
-|---|---|
+| --- | --- |
 | Continuous integration | Makes it easier to reconcile conflicting changes to the code |
 | Continuous testing | Improves confidence that the code is ready to go live |
 | Continuous deployment | Gets code published quickly so changes reach users faster. Faster delivery means faster feedback, and "the more they learn, the better they can make the product!" |
@@ -312,7 +312,7 @@ development ──CI: small, frequent merges──► master code
 **Misconceptions Maria corrects for the C-suite**
 
 | Claim | Verdict |
-|---|---|
+| --- | --- |
 | "We can adopt DevOps simply by buying the tools we need for CI, CT, and CD, right?" | Misconception. DevOps needs a culture of trust and processes focused on delivering reliable software quickly. "Culture and processes are fundamental." |
 | "Smaller changes are easier to reconcile and have less risk of breaking the system than bigger changes, right?" | Correct |
 | "Won't following a DevOps approach increase siloing between departments?" | Misconception. "DevOps aims to break down silos." |
@@ -387,7 +387,7 @@ The slide text for this lesson was not captured. The definitions below come from
 **Tooling**, or the **toolchain**, "is the set of tools a team uses to support and automate the activities of the SDLC." Quantic names four categories:
 
 | Tool category | Quantic's definition | Purpose in one line |
-|---|---|---|
+| --- | --- | --- |
 | **Source control tools** | "Track individual changes made to the code and allow teams to reconstruct any version of the code they choose." | History and recoverability of every change; the foundation for CI |
 | **Issue tracking tool** | "A database that lists every issue reported and lets the team manage them until they're resolved." | One record of every reported problem from intake to resolution |
 | **Collaboration tools** | "Help the team communicate and work together on problems." | Communication across dev, test, and ops |
@@ -404,7 +404,7 @@ Remember Lesson 1.2's rule: tools support process, and process supports people. 
 > **Beyond the course:** Quantic's DevOps diagram in Lesson 1.2 shows six tool logos. Here is how they map to the categories above, plus other widely used tools:
 >
 > | Category | Tools in Quantic's diagram | Other common examples |
-> |---|---|---|
+> | --- | --- | --- |
 > | Source control | Git | GitHub, GitLab, Bitbucket (hosting for Git repositories) |
 > | Issue tracking / Agile boards | Jira, Trello | Linear, GitHub Issues, Azure Boards |
 > | Collaboration | Slack | Microsoft Teams, Confluence, Notion |
@@ -446,7 +446,7 @@ The slide text for this lesson was not captured. The definitions below come from
 **Comparing the models**
 
 | | Task-based | Staff augmentation | Dedicated team |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | What the client specifies | A deliverable | The individuals it needs | The team it needs |
 | Who manages the work day to day | Outsourcing firm | Client | Client |
 | What the firm provides | The finished effort | Recruiting, hiring, HR support | People plus access to the firm's expertise |
@@ -464,7 +464,7 @@ By these definitions, nearshoring is a special case of offshoring: abroad, but n
 > **Beyond the course:** These are typical trade-offs. They are general industry patterns, not Quantic's claims.
 >
 > | Model | Best when | Main risk |
-> |---|---|---|
+> | --- | --- | --- |
 > | Task-based | Scope is well defined and stable (a waterfall-like project), or the work is self-contained | Scope changes become contract changes. Client has less visibility and knowledge stays with the vendor |
 > | Staff augmentation | You have strong internal management and process and just need more capacity or a specific skill | You carry the management burden. Augmented staff may leave and take context with them |
 > | Dedicated team | You want long-term capacity plus outside expertise (e.g., an ML specialty you lack) and will integrate the team into your Agile process | Higher cost and commitment. Integration effort is needed |

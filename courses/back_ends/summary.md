@@ -11,15 +11,15 @@ The course's stated outcomes:
 
 The seven lessons, in order:
 
-| Lesson | Topic | Main ideas |
-|---|---|---|
-| 1.1 | Introduction to Flask | Front end vs. back end, frameworks, virtual environments, the HTTP request/response cycle |
-| 1.2 | Dynamic Templating With Flask | Templates and static assets, Jinja2 blocks and variables, template inheritance, MVC |
-| 1.3 | Forms and Error Handling | The request object, input validation, CSRF, WTForms |
-| 1.4 | Connecting to a Database | Designing tables for a web app, object-relational mapping (ORM) |
-| 1.5 | REST API | The REST principles, CRUD, JSON, `get_json()`/`jsonify()`, testing with Postman |
-| 1.6 | Integrating ReactJS | `axios`, React hooks (`useState`, `useEffect`), promises and handlers |
-| 1.7 | Deployment | On-premises vs. cloud, IaaS/PaaS/SaaS/FaaS, VMs, web servers, containers, CDNs |
+| Lesson | Topic                         | Main ideas                                                                                |
+| ------ | ----------------------------- | ----------------------------------------------------------------------------------------- |
+| 1.1    | Introduction to Flask         | Front end vs. back end, frameworks, virtual environments, the HTTP request/response cycle |
+| 1.2    | Dynamic Templating With Flask | Templates and static assets, Jinja2 blocks and variables, template inheritance, MVC       |
+| 1.3    | Forms and Error Handling      | The request object, input validation, CSRF, WTForms                                       |
+| 1.4    | Connecting to a Database      | Designing tables for a web app, object-relational mapping (ORM)                           |
+| 1.5    | REST API                      | The REST principles, CRUD, JSON, `get_json()`/`jsonify()`, testing with Postman           |
+| 1.6    | Integrating ReactJS           | `axios`, React hooks (`useState`, `useEffect`), promises and handlers                     |
+| 1.7    | Deployment                    | On-premises vs. cloud, IaaS/PaaS/SaaS/FaaS, VMs, web servers, containers, CDNs            |
 
 A note on sources: the captured slides for Lessons 1.1–1.4 hold mostly images and headings. For those lessons, Quantic's material in this guide comes from the course summary PDF, the Lesson 2 coding challenge handout, slide images, lesson goals, and tutor review prompts. The review prompts show which topics were taught, such as why virtual environments matter, how template inheritance works, and how to define a table with SQLAlchemy. Where the slide text is missing, the "Beyond the course" blocks fill in the standard explanation.
 
@@ -60,7 +60,7 @@ Quantic's opening diagram splits a web application in two:
 
 ### Setting up a local Flask environment
 
-The lesson walks through installing Flask inside a virtual environment. A tutor review prompt asks you to explain *why* Flask projects use virtual environments. The setup commands appear in Lesson 1.6:
+The lesson walks through installing Flask inside a virtual environment. A tutor review prompt asks you to explain _why_ Flask projects use virtual environments. The setup commands appear in Lesson 1.6:
 
 ```bash
 # macOS
@@ -166,7 +166,7 @@ templates/
 > **Beyond the course:** In a template, link static files with `url_for` rather than hard-coded paths. Flask then generates the correct URL even if the app is mounted under a prefix:
 >
 > ```html
-> <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+> <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
 > ```
 
 ### Returning an HTML file
@@ -208,13 +208,13 @@ A **base template** (here `layout.html`) holds the shared page shell: head, navi
 
 Slide 12 quizzes the syntax with fill-in-the-blank cards. Here are the cards with the blanks filled:
 
-| Task | Code |
-|---|---|
-| Return an HTML file instead of plain text | `return render_template("file.html")` |
-| Create a customizable block inside the base template file | `{% block block_name %}` … `{% endblock %}` |
-| Link a child template to a base template | `{% extends "layout.html" %}` |
-| Add a variable named `var` in an HTML file | `<tag>This is {{var}}.</tag>` |
-| Pass a value to the `var` variable in the Python file | `return render_template("a.html", var="latte")` |
+| Task                                                      | Code                                            |
+| --------------------------------------------------------- | ----------------------------------------------- |
+| Return an HTML file instead of plain text                 | `return render_template("file.html")`           |
+| Create a customizable block inside the base template file | `{% block block_name %}` … `{% endblock %}`     |
+| Link a child template to a base template                  | `{% extends "layout.html" %}`                   |
+| Add a variable named `var` in an HTML file                | `<tag>This is {{var}}.</tag>`                   |
+| Pass a value to the `var` variable in the Python file     | `return render_template("a.html", var="latte")` |
 
 The delimiters mean different things:
 
@@ -229,13 +229,11 @@ The delimiters mean different things:
 > <html>
 >   <head>
 >     <title>Wholly Roasters</title>
->     <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+>     <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
 >   </head>
 >   <body>
 >     <nav>Home | About | Shop | Register | Admin</nav>
->     <div class="container">
->       {% block container %}{% endblock %}
->     </div>
+>     <div class="container">{% block container %}{% endblock %}</div>
 >   </body>
 > </html>
 > ```
@@ -249,16 +247,13 @@ The challenge: create a `/shop` page that uses the `layout.html` template and sh
 Quantic's sample answer, `templates/shop.html`:
 
 ```html
-{% extends "layout.html" %}
-{% block container %}
-    <h2>
-        These items are in your shopping cart:
-    </h2>
-    <ul>
-        {% for item in cart %}
-            <li>{{item}}</li>
-        {% endfor %}
-    </ul>
+{% extends "layout.html" %} {% block container %}
+<h2>These items are in your shopping cart:</h2>
+<ul>
+  {% for item in cart %}
+  <li>{{item}}</li>
+  {% endfor %}
+</ul>
 {% endblock %}
 ```
 
@@ -386,7 +381,9 @@ Wholly Roasters adds user accounts (example users `@cafeallday` and `@brujabrews
 > ```
 >
 > ```html
-> {% if error %}<p class="error">{{ error }}</p>{% endif %}
+> {% if error %}
+> <p class="error">{{ error }}</p>
+> {% endif %}
 > ```
 >
 > Always validate on the **server**. Client-side checks (HTML `required`, JavaScript) improve the user experience, but an attacker can bypass them by sending requests directly, as Postman does in Lesson 1.5. Redirecting after a successful POST (Post/Redirect/Get) stops a browser refresh from resubmitting the form.
@@ -396,7 +393,7 @@ Wholly Roasters adds user accounts (example users `@cafeallday` and `@brujabrews
 - **Cross-Site Request Forgery (CSRF)**: "A common attack in which a fake form mimics a `POST` request and tricks the server into giving the attacker access to private data."
 - **CSRF token**: "A long string of random characters generated by a server and attached to a form. If a `POST` request contains the token, the server can validate the request."
 
-A tutor review prompt asks: *What is the purpose of a CSRF token in a form?* Answer: it proves the POST came from a form the server itself generated. A forged form on another site can't know the token, so its request fails validation.
+A tutor review prompt asks: _What is the purpose of a CSRF token in a form?_ Answer: it proves the POST came from a form the server itself generated. A forged form on another site can't know the token, so its request fails validation.
 
 > **Beyond the course:** The mechanics:
 >
@@ -436,10 +433,8 @@ A tutor review prompt asks: *What is the purpose of a CSRF token in a form?* Ans
 >
 > ```html
 > <form method="post">
->   {{ form.hidden_tag() }}   {# renders the CSRF token #}
->   {{ form.uname.label }} {{ form.uname() }}
->   {% for e in form.uname.errors %}<span>{{ e }}</span>{% endfor %}
->   ...
+>   {{ form.hidden_tag() }} {# renders the CSRF token #} {{ form.uname.label }} {{ form.uname() }}
+>   {% for e in form.uname.errors %}<span>{{ e }}</span>{% endfor %} ...
 > </form>
 > ```
 >
@@ -549,7 +544,7 @@ Lesson goals:
 
 ### Why decouple the front end and back end
 
-Sales are booming, and Wholly Roasters needs to grow both the app and the dev team. At this point the app has no clear split: `app.py` handles incoming requests, queries the database, *and* delivers the front-end templates. "As apps and teams grow, it's common to decouple the back end from the front end." Here that means delivering the back end as an **API** for the front end to consume.
+Sales are booming, and Wholly Roasters needs to grow both the app and the dev team. At this point the app has no clear split: `app.py` handles incoming requests, queries the database, _and_ delivers the front-end templates. "As apps and teams grow, it's common to decouple the back end from the front end." Here that means delivering the back end as an **API** for the front end to consume.
 
 The course summary says decoupling lets dev teams:
 
@@ -581,11 +576,11 @@ In the Wholly Roasters app, the uniform interface is **JSON objects**. It is not
 
 #### Stateless: benefits and challenges
 
-| Statement | Benefit or challenge | Quantic's reasoning |
-|---|---|---|
-| The server doesn't have to allocate storage for tracking client sessions. | Benefit | "The client is in charge of maintaining its own session data, including user input, preferences, and movement on the website." This saves memory and eliminates session-expiration issues. |
-| Each client request must contain information related to its session. | Challenge | "This extra information can inflate the size of a request and require more time for the server to process." |
-| Because requests leave server data unchanged, the back end can be scaled across multiple server instances. | Benefit | Decoupling plus statelessness improves scalability. |
+| Statement                                                                                                  | Benefit or challenge | Quantic's reasoning                                                                                                                                                                        |
+| ---------------------------------------------------------------------------------------------------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| The server doesn't have to allocate storage for tracking client sessions.                                  | Benefit              | "The client is in charge of maintaining its own session data, including user input, preferences, and movement on the website." This saves memory and eliminates session-expiration issues. |
+| Each client request must contain information related to its session.                                       | Challenge            | "This extra information can inflate the size of a request and require more time for the server to process."                                                                                |
+| Because requests leave server data unchanged, the back end can be scaled across multiple server instances. | Benefit              | Decoupling plus statelessness improves scalability.                                                                                                                                        |
 
 #### Caching
 
@@ -593,8 +588,8 @@ Browsers typically cache HTML files, JavaScript files, and images. Because the f
 
 Two wrong answers to avoid:
 
-- Caching does *not* slow the client down. The stored data is tiny, and having files close by more than makes up for it.
-- Caching does *not* increase server load. It does the opposite.
+- Caching does _not_ slow the client down. The stored data is tiny, and having files close by more than makes up for it.
+- Caching does _not_ increase server load. It does the opposite.
 
 How are files cached? "The web browser stores them locally," not "the web server stores them in the database."
 
@@ -605,7 +600,7 @@ How are files cached? "The web browser stores them locally," not "the web server
 > **Beyond the course:** REST comes from Roy Fielding's 2000 doctoral dissertation (Chapter 5). There, the principles are architectural **constraints**:
 >
 > - **Uniform interface** has four parts: resources identified by URIs, manipulation of resources through representations, self-descriptive messages, and hypermedia as the engine of application state (HATEOAS). The JSON format is just the representation. The URL scheme (`/users/35`) and consistent use of HTTP methods and status codes matter just as much.
-> - **Stateless** in Fielding's sense means the server keeps no *session/conversation* state between requests. Every request carries everything needed to understand it, such as an auth token. The server still stores *resource* state: the database changes when you `POST` a new user. "Each request leaves the server unchanged" really means each request leaves the server with no memory of *the client's session*.
+> - **Stateless** in Fielding's sense means the server keeps no _session/conversation_ state between requests. Every request carries everything needed to understand it, such as an auth token. The server still stores _resource_ state: the database changes when you `POST` a new user. "Each request leaves the server unchanged" really means each request leaves the server with no memory of _the client's session_.
 > - **Cacheable** means responses must label themselves as cacheable or not (in HTTP: `Cache-Control`, `ETag`). Caches can sit in the browser, a proxy, or a CDN, not only on the user's disk.
 > - The sixth constraint, which Quantic calls "Executable code," is Fielding's **code on demand**: the server can send code (such as JavaScript) for the client to run. It's the only optional constraint.
 
@@ -615,12 +610,12 @@ How are files cached? "The web browser stores them locally," not "the web server
 
 Quantic's mapping (with the quiz blanks filled):
 
-| CRUD | HTTP |
-|---|---|
-| Create | `PUT`, `POST` |
-| Read | `GET` |
+| CRUD   | HTTP                   |
+| ------ | ---------------------- |
+| Create | `PUT`, `POST`          |
+| Read   | `GET`                  |
 | Update | `PUT`, `POST`, `PATCH` |
-| Delete | `DELETE` |
+| Delete | `DELETE`               |
 
 Common mistakes from the feedback:
 
@@ -628,7 +623,7 @@ Common mistakes from the feedback:
 - Delete maps only to `DELETE`. "Did the comma fake you out? `DELETE` is the only HTTP method that maps to 'Delete.'"
 - "Not all HTTP methods fit perfectly in this model."
 
-> **Beyond the course:** The conventional REST mapping is: `POST /users` creates, `GET /users` or `/users/35` reads, `PUT /users/35` replaces, `PATCH /users/35` partially updates, and `DELETE /users/35` deletes. `PUT` counts as Create when the *client* chooses the resource's URL. Two related properties:
+> **Beyond the course:** The conventional REST mapping is: `POST /users` creates, `GET /users` or `/users/35` reads, `PUT /users/35` replaces, `PATCH /users/35` partially updates, and `DELETE /users/35` deletes. `PUT` counts as Create when the _client_ chooses the resource's URL. Two related properties:
 >
 > - **Safe** methods (`GET`, `HEAD`) don't change server state.
 > - **Idempotent** methods (`GET`, `PUT`, `DELETE`) have the same effect whether you send them once or many times. `POST` is neither safe nor idempotent, which is why browsers warn before resubmitting a form.
@@ -641,21 +636,21 @@ Decoupling means "we should no longer return HTML templates from the server." In
 
 ```json
 {
-    "id": 35,
-    "username": "CoffeeMyHeart",
-    "password": "latte123"
+  "id": 35,
+  "username": "CoffeeMyHeart",
+  "password": "latte123"
 }
 ```
 
-The slide's original example has a typo, `"password:` with a missing closing quote. The version above is fixed. The app still follows HTTP, but request and response *contents* are now solely JSON:
+The slide's original example has a typo, `"password:` with a missing closing quote. The version above is fixed. The app still follows HTTP, but request and response _contents_ are now solely JSON:
 
 - A `GET` request for a page gets back a JSON object containing all the information needed to populate that page.
 - A `POST` request carries a JSON object for the server to put in the database.
 
 ### `get_json()` and `jsonify()`
 
-- "`get_json()` is a Flask method that extracts the JSON from a request object." Use it to handle *incoming* data: it "will turn the client request into code you can use."
-- "`jsonify()` is a Flask function that can turn Python code into a JSON response object." Use it for *outgoing* data.
+- "`get_json()` is a Flask method that extracts the JSON from a request object." Use it to handle _incoming_ data: it "will turn the client request into code you can use."
+- "`jsonify()` is a Flask function that can turn Python code into a JSON response object." Use it for _outgoing_ data.
 
 Common mistake: using `jsonify()` on an incoming request. The incoming HTTP body isn't Python. It's JSON that needs parsing.
 
@@ -707,8 +702,8 @@ Testing `POST /register`:
 
    ```json
    {
-       "uname": "JavaStar",
-       "pword": "roasted"
+     "uname": "JavaStar",
+     "pword": "roasted"
    }
    ```
 
@@ -769,7 +764,7 @@ Mistakes the feedback flags:
 - `full_name` belongs to `db_shipper`, not `db_user`. Check which table the loop iterates over.
 - Use attribute access, `db_shipper.address`, not `db_shipper[address]`.
 - Include `user_id`, not `ship_id`: `user_id` is what lets the front end link usernames to full names and addresses.
-- Use `jsonify`, not `get_json`, because Python is being turned *into* JSON.
+- Use `jsonify`, not `get_json`, because Python is being turned _into_ JSON.
 
 The result is "a dictionary of lists of dictionaries." To test it in Postman, rerun the app, set the method to `GET`, set the URL to `http://127.0.0.1:5000/admin`, and leave the body blank.
 
@@ -779,7 +774,7 @@ The result is "a dictionary of lists of dictionaries." To test it in Postman, re
 
 - **Client-server:** "The back end is isolated from the front end," rather than the back end rendering the front end.
 - **Uniform interface:** JSON objects.
-- **Separation:** the front end should *not* be able to affect the code in `app.py`.
+- **Separation:** the front end should _not_ be able to affect the code in `app.py`.
 - **Caching:** the web browser stores files locally.
 - **Layered system:** you'd put other servers or devices (load balancers, proxies) in front of the web server.
 
@@ -818,7 +813,7 @@ The front end, built by Hazel, has to make those requests and use the response d
 
 ### Running the decoupled app
 
-The downloaded project has two folders, *Flask-backend* and *reactjs-client*. The cleaned-up back end now handles **CORS**, which "is important in a decoupled client-server architecture." The course says it covers CORS in a later course.
+The downloaded project has two folders, _Flask-backend_ and _reactjs-client_. The cleaned-up back end now handles **CORS**, which "is important in a decoupled client-server architecture." The course says it covers CORS in a later course.
 
 ```bash
 # In Flask-backend, after creating and activating the venv:
@@ -841,7 +836,7 @@ npm run start
 React is component-based, so the request logic lives in its own file, `src/services/api-service.js`. Requests use the **`axios`** library, "a library for making HTTP requests." The standard `GET` syntax is:
 
 ```javascript
-axios.get("<URL>")
+axios.get("<URL>");
 ```
 
 In the app, the root URL is stored in a variable called `API_URL`, and `/admin` is appended to it.
@@ -849,7 +844,7 @@ In the app, the root URL is stored in a variable called `API_URL`, and `/admin` 
 Distractors in the practice:
 
 - `get.axios()`: backwards. `get()` is an `axios` method.
-- `getAdmin()`: the app's *own* wrapper function, not the standard syntax.
+- `getAdmin()`: the app's _own_ wrapper function, not the standard syntax.
 - `axios.post(...)`: that's the `POST` request.
 
 To use `getAdmin()` in `Admin.js`, two lines are needed:
@@ -869,8 +864,7 @@ To use `getAdmin()` in `Admin.js`, two lines are needed:
 >
 > const getAdmin = () => axios.get(API_URL + "/admin");
 >
-> const register = (uname, pword) =>
->   axios.post(API_URL + "/register", { uname, pword });
+> const register = (uname, pword) => axios.post(API_URL + "/register", { uname, pword });
 >
 > const ApiService = { getAdmin, register };
 > export default ApiService;
@@ -924,11 +918,11 @@ The complete effect in `Admin.js`:
 
 ```javascript
 useEffect(() => {
-    ApiService.getAdmin()
-        .then((response) => {
-            setData(response.data);
-        })
-        .catch((error) => console.error(error));
+  ApiService.getAdmin()
+    .then((response) => {
+      setData(response.data);
+    })
+    .catch((error) => console.error(error));
 }, []);
 ```
 
@@ -937,7 +931,7 @@ The slide writes `UserService.getAdmin()`, but the imported module is `ApiServic
 - **`.then()`** handles the fulfilled case. It names the API result `response` and calls `setData(response.data)` to assign the response data to the `data` state. This is why `useState()` must come before `useEffect()`: the data needs somewhere to go.
 - **`.catch()`** handles the rejected case by logging the error to the console.
 - **`.finally()`** is for code that should run either way.
-- `.then()` *can* handle both cases. It optionally takes two callbacks, the first for fulfillment and the second for rejection, as an alternative to `.then()` + `.catch()`.
+- `.then()` _can_ handle both cases. It optionally takes two callbacks, the first for fulfillment and the second for rejection, as an alternative to `.then()` + `.catch()`.
 
 `Admin.js` defines an `Admin()` function for export. `App.js` calls it when users navigate to `/admin`. It makes the API call, stores the data, and returns the HTML for the browser to display.
 
@@ -962,6 +956,7 @@ The slide writes `UserService.getAdmin()`, but the imported module is `ApiServic
 >   ```
 >
 >   The effect callback itself can't be `async`, because React expects it to return nothing or a cleanup function, not a promise.
+>
 > - **Rendering the data:** use `data.users.map(u => <li key={u.id}>{u.username}</li>)`. Join shippers to users through `user_id`, which is why `/admin` included it.
 
 ### Sending `POST` requests
@@ -980,7 +975,7 @@ In `Register.js`:
 >
 > ```javascript
 > const handleSubmit = (e) => {
->   e.preventDefault();                 // stop the browser's default form POST
+>   e.preventDefault(); // stop the browser's default form POST
 >   ApiService.register(uname, pword).then(
 >     (response) => {
 >       setMessage(response.data.Message);
@@ -989,7 +984,7 @@ In `Register.js`:
 >     (error) => {
 >       setMessage("Registration failed.");
 >       setMessageColor("error");
->     }
+>     },
 >   );
 > };
 > ```
@@ -999,18 +994,18 @@ In `Register.js`:
 - "In React, code for rendering and API calls is always written in the same file": **false**. React splits code into multiple files called components.
 - "`axios` can create and send HTTP requests": **true**.
 - "Hooks can only be used in React components": **false** per Quantic ("Hooks let us manipulate state without writing classes"). See "Where Quantic differs" below.
-- "`useEffect` requests data from the API; `useState` creates a state to store API data": **true**. But requesting data doesn't *require* `useEffect`, as `Register.js` shows.
+- "`useEffect` requests data from the API; `useState` creates a state to store API data": **true**. But requesting data doesn't _require_ `useEffect`, as `Register.js` shows.
 
 Matching definitions from the lesson:
 
-| Term | Definition |
-|---|---|
-| `axios` | a library for making HTTP requests |
+| Term        | Definition                                                       |
+| ----------- | ---------------------------------------------------------------- |
+| `axios`     | a library for making HTTP requests                               |
 | React hooks | functions that add state and side effects to component functions |
-| `useState` | creates a piece of state and a function to update it |
-| `useEffect` | runs code after render, like fetching data or updating the DOM |
-| promise | an object that stands in for a pending value |
-| handlers | methods that execute code depending on certain conditions |
+| `useState`  | creates a piece of state and a function to update it             |
+| `useEffect` | runs code after render, like fetching data or updating the DOM   |
+| promise     | an object that stands in for a pending value                     |
+| handlers    | methods that execute code depending on certain conditions        |
 
 ### What the practice questions checked
 
@@ -1043,27 +1038,27 @@ Industry has moved from on-premises servers to cloud hosting for three reasons:
 - **On-premises servers are less scalable.** "You can't just buy a portion of a server if that's all you need."
 - **Maintaining servers and facilities is expensive.** This includes redundancy for failing components, cooling, and planning for emergency outages.
 
-Cloud deployment does **not** give you more control. You're "still running your services on someone else's infrastructure." Avoiding reliance on vendor systems and security is a reason to *stay* on-premises.
+Cloud deployment does **not** give you more control. You're "still running your services on someone else's infrastructure." Avoiding reliance on vendor systems and security is a reason to _stay_ on-premises.
 
 ### The four cloud service models
 
 In each model, the cloud service provider (CSP) takes on a different share of the work:
 
-| Model | CSP provides | Customer provides | Fit for Wholly Roasters |
-|---|---|---|---|
-| **IaaS** | Maintains the hardware and handles some security | Provisions VMs and configures them with an OS, supporting software, and their apps | Most like what Jakob already does on-premises; most hands-on |
-| **PaaS** | Maintains the hardware, OS, and supporting software | The code specific to their app | Feasible: just configure the app code on the CSP's platform |
-| **SaaS** | Runs the entire app | Just data and configuration | Poor fit: the app has custom behaviors, so off-the-shelf won't do |
-| **FaaS** | Maintains the hardware, OS, and supporting software | App code split into discrete functions that run on demand | Technically possible, but would mean rewriting all the code |
+| Model    | CSP provides                                        | Customer provides                                                                  | Fit for Wholly Roasters                                           |
+| -------- | --------------------------------------------------- | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| **IaaS** | Maintains the hardware and handles some security    | Provisions VMs and configures them with an OS, supporting software, and their apps | Most like what Jakob already does on-premises; most hands-on      |
+| **PaaS** | Maintains the hardware, OS, and supporting software | The code specific to their app                                                     | Feasible: just configure the app code on the CSP's platform       |
+| **SaaS** | Runs the entire app                                 | Just data and configuration                                                        | Poor fit: the app has custom behaviors, so off-the-shelf won't do |
+| **FaaS** | Maintains the hardware, OS, and supporting software | App code split into discrete functions that run on demand                          | Technically possible, but would mean rewriting all the code       |
 
 ### IaaS: one VM or several?
 
-| Priority | Choice | Why |
-|---|---|---|
-| Keep costs low | Single VM | Usually cheaper than the same capacity split across several VMs |
+| Priority                                                 | Choice       | Why                                                                                    |
+| -------------------------------------------------------- | ------------ | -------------------------------------------------------------------------------------- |
+| Keep costs low                                           | Single VM    | Usually cheaper than the same capacity split across several VMs                        |
 | Demand doubling in two months, quadrupling within a year | Multiple VMs | Front end, back end, and database on separate servers can each be optimized and scaled |
-| Reliability; no single point of failure | Multiple VMs | One VM *is* a single point of failure |
-| Keep everything simple | Single VM | Fewer moving parts |
+| Reliability; no single point of failure                  | Multiple VMs | One VM _is_ a single point of failure                                                  |
+| Keep everything simple                                   | Single VM    | Fewer moving parts                                                                     |
 
 A single VM's benefits are **low cost** and **simplicity**. Scalability isn't one of them, and "offers a single point of failure" is true but isn't a benefit.
 
@@ -1077,11 +1072,11 @@ A single VM's benefits are **low cost** and **simplicity**. Scalability isn't on
 
 **For the front end**, which is now completely static, the web server choice is decoupled from the framework that built it. It just needs to support **HTTPS**. Open-source options:
 
-| Server | Key feature |
-|---|---|
-| **Apache** | The most popular web server; offers many add-on modules |
-| **Nginx** | Performs well with heavy traffic; used by many large sites |
-| **Tomcat** | Usually used for Java apps in large-scale enterprises |
+| Server     | Key feature                                                |
+| ---------- | ---------------------------------------------------------- |
+| **Apache** | The most popular web server; offers many add-on modules    |
+| **Nginx**  | Performs well with heavy traffic; used by many large sites |
+| **Tomcat** | Usually used for Java apps in large-scale enterprises      |
 
 > **Beyond the course:** **WSGI** (Web Server Gateway Interface, PEP 3333) is the standard interface between Python web apps and servers. Flask's `flask run` server (Werkzeug) is for development only. In production, you run something like `gunicorn -w 4 app:app`: four worker processes, each importing `app` from `app.py`. Usually Nginx sits in front as a reverse proxy. It terminates HTTPS, serves static files, and forwards API requests to Gunicorn. That's REST's **layered system** in practice.
 
@@ -1089,7 +1084,7 @@ A single VM's benefits are **low cost** and **simplicity**. Scalability isn't on
 
 Configuring IaaS turns out to be more than Jakob can handle, so PaaS looks better despite costing more. Besides providing and maintaining the web server, "PaaS offerings usually include automated scaling and built-in security (HTTPS included)."
 
-The catch: "Once you're locked into a vendor, it can be hard to change down the line, so it's important to carefully research all the options before selecting one." Hard switching is the reason to research carefully. It's *not* that PaaS options often lack built-in security or autoscaling.
+The catch: "Once you're locked into a vendor, it can be hard to change down the line, so it's important to carefully research all the options before selecting one." Hard switching is the reason to research carefully. It's _not_ that PaaS options often lack built-in security or autoscaling.
 
 Research questions from the lesson:
 
@@ -1110,13 +1105,13 @@ The biggest container challenge is **syncing them**, not slow startup or portabi
 
 Should each part of the app go in containers?
 
-| Component | Verdict | Reason |
-|---|---|---|
-| Static front end | Use containers | No risk of containers falling out of sync. A CDN is another option. |
+| Component               | Verdict        | Reason                                                                                                                                                                   |
+| ----------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Static front end        | Use containers | No risk of containers falling out of sync. A CDN is another option.                                                                                                      |
 | Stateless REST back end | Use containers | "Having a stateless back end makes it easier to scale to multiple instances." Still consider whether splitting the back end into several containers complicates syncing. |
-| Relational database | Think twice | Relational databases are "notoriously tricky to scale horizontally." Database scaling is usually handled by the database engine, managing clusters of machines. |
+| Relational database     | Think twice    | Relational databases are "notoriously tricky to scale horizontally." Database scaling is usually handled by the database engine, managing clusters of machines.          |
 
-> **Beyond the course:** A container shares the host's OS **kernel** but packages its own user-space files, libraries, and app. That's why it starts in seconds while a VM boots a full OS. A container *image* does include a base OS user-space layer (for example `python:3.11-slim`), which is a nuance behind Quantic's "program code, not the OS" answer. A minimal Dockerfile for the Flask API:
+> **Beyond the course:** A container shares the host's OS **kernel** but packages its own user-space files, libraries, and app. That's why it starts in seconds while a VM boots a full OS. A container _image_ does include a base OS user-space layer (for example `python:3.11-slim`), which is a nuance behind Quantic's "program code, not the OS" answer. A minimal Dockerfile for the Flask API:
 >
 > ```dockerfile
 > FROM python:3.11-slim
@@ -1143,7 +1138,7 @@ Benefits:
 
 - **Reduced latency**, because data is close to the user.
 - **Improved fault tolerance**, because there are multiple copies.
-- *Not* better back-end performance: "CDNs only traffic in static content."
+- _Not_ better back-end performance: "CDNs only traffic in static content."
 
 CDNs are best suited to **serving static content**, not hosting dynamic content.
 
@@ -1151,11 +1146,11 @@ CDNs are best suited to **serving static content**, not hosting dynamic content.
 
 "A hybrid approach is usually best." Wholly Roasters' final plan:
 
-| Component | Requirement | Hosting |
-|---|---|---|
-| Back end | A REST API with a stateless server; needs to be scalable and portable | **Containers** |
-| Front end | Static; should load as quickly as possible for every user, regardless of location | **CDN** |
-| Database | Jakob wants as much control as possible over the data engine and database infrastructure | **VM** |
+| Component | Requirement                                                                              | Hosting        |
+| --------- | ---------------------------------------------------------------------------------------- | -------------- |
+| Back end  | A REST API with a stateless server; needs to be scalable and portable                    | **Containers** |
+| Front end | Static; should load as quickly as possible for every user, regardless of location        | **CDN**        |
+| Database  | Jakob wants as much control as possible over the data engine and database infrastructure | **VM**         |
 
 > **Beyond the course:** The decoupled React front end is a natural CDN fit because `npm run build` turns it into plain HTML, JS, and CSS files. Typical setups put those files in object storage (S3, Azure Blob, Google Cloud Storage) behind a CDN (CloudFront, Azure Front Door, Cloud CDN, Cloudflare), or use a static-hosting platform. Give built assets content-hashed filenames (for example `main.3f9a.js`) so they can be cached indefinitely. Once the front end and API are on different domains, the CORS configuration from Lesson 1.6 must name the production front-end origin.
 
@@ -1224,16 +1219,16 @@ CDNs are best suited to **serving static content**, not hosting dynamic content.
 ## Where Quantic differs from other sources
 
 - **How many REST principles.** The course summary and lesson goals say "six," the lesson text says "five," and one slide lists six with "6. Executable code (optional)." Fielding's dissertation defines six constraints, the sixth being the optional **code on demand**. For the exam, know Quantic's five main principles and that a sixth, optional "executable code" principle exists.
-- **"Stateless" means no session state, not no data.** Quantic says the server "shouldn't store data" and that "each request leaves the server unchanged." In standard REST, statelessness means the server keeps no *client session context* between requests. The server still stores and changes *resource* state; the course's own `POST /register` adds rows to the database.
+- **"Stateless" means no session state, not no data.** Quantic says the server "shouldn't store data" and that "each request leaves the server unchanged." In standard REST, statelessness means the server keeps no _client session context_ between requests. The server still stores and changes _resource_ state; the course's own `POST /register` adds rows to the database.
 - **Uniform interface means more than "JSON."** Quantic identifies the uniform interface with returning JSON objects. Fielding's uniform interface covers resource identification by URI, manipulation through representations, self-descriptive messages, and hypermedia (HATEOAS). JSON is only the representation format.
 - **Caching is wider than the browser.** Quantic defines caching as the browser storing files on the user's hard drive. REST's "cacheable" constraint means responses must declare whether they can be cached. Caches can be browsers, proxies, gateways, or CDNs, as Lesson 1.7 itself shows.
-- **CSRF mechanics.** Quantic says the fake form "tricks the server into giving the attacker access to private data." In the standard account (OWASP), the attacker gets a logged-in victim's browser to send a state-changing request with the victim's cookies. The attacker usually *can't* read the response. The harm is the action performed (changing an email address, placing an order), not direct data theft.
+- **CSRF mechanics.** Quantic says the fake form "tricks the server into giving the attacker access to private data." In the standard account (OWASP), the attacker gets a logged-in victim's browser to send a state-changing request with the victim's cookies. The attacker usually _can't_ read the response. The harm is the action performed (changing an email address, placing an order), not direct data theft.
 - **CRUD mapping.** Quantic maps Create to `PUT, POST` and Update to `PUT, POST, PATCH`. The more common convention is `POST` = Create, `PUT`/`PATCH` = Update. `PUT` creates only when the client chooses the resource URL.
-- **"Hooks can only be used in React components" is marked false.** React's Rules of Hooks say hooks may only be called from React function components or custom hooks. The fact Quantic is after is that hooks don't require *class* components.
+- **"Hooks can only be used in React components" is marked false.** React's Rules of Hooks say hooks may only be called from React function components or custom hooks. The fact Quantic is after is that hooks don't require _class_ components.
 - **What returns a promise.** Slide 10 says that when we call `useEffect`, "it returns an object called a promise." In fact, `ApiService.getAdmin()` (that is, `axios.get`) returns the promise. `useEffect` returns nothing, and its callback may return only a cleanup function.
 - **"MVC View" vs. Flask "view function."** Quantic's View is the part that builds the UI (templates). Flask's docs call route functions "view functions," and those play the Controller role in Quantic's MVC.
-- **The register response: JSON string or JSON object?** Quantic's Lesson 1.6 answer says a successful registration returns "a JSON string." The response shown in Lesson 1.5 is the JSON object `{"Message": "A new user was created!"}`, and the front end reads `response.data.Message`. The *message* is a string inside a JSON object.
-- **Request object wording.** Quantic calls it a format for storing "code" from a client request. It stores the request's *data*: method, headers, form fields, query args, and body.
+- **The register response: JSON string or JSON object?** Quantic's Lesson 1.6 answer says a successful registration returns "a JSON string." The response shown in Lesson 1.5 is the JSON object `{"Message": "A new user was created!"}`, and the front end reads `response.data.Message`. The _message_ is a string inside a JSON object.
+- **Request object wording.** Quantic calls it a format for storing "code" from a client request. It stores the request's _data_: method, headers, form fields, query args, and body.
 - **Postman as "online tool."** The course uses Postman's desktop app against a local server. Postman also has a web version, but requests to `localhost` need the desktop app or agent.
 - **Containers "hold the program code," not the OS.** Containers share the host kernel, but container images usually include a minimal OS user-space layer (base image) along with the code and dependencies.
 - **"AWS's MongoDB."** AWS's MongoDB-compatible managed service is Amazon DocumentDB; MongoDB Atlas also runs on AWS. Separately, SQLite is an embedded file database, not something you host on a managed database service. A move to the cloud usually means migrating to PostgreSQL or MySQL.
@@ -1286,4 +1281,4 @@ CDNs are best suited to **serving static content**, not hosting dynamic content.
 
 ---
 
-*Generated 2026-11-30 by `summarize.py` with claude-opus-5-5 from 7 ungraded lessons and Quantic's course PDFs. Quoted definitions are Quantic's; blockquotes marked Beyond the course are not.*
+_Generated 2026-11-30 by `summarize.py` with claude-opus-5-5 from 7 ungraded lessons and Quantic's course PDFs. Quoted definitions are Quantic's; blockquotes marked Beyond the course are not._

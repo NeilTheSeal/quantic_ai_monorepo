@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Shared driver for scripts/{type,lint,format}-check-all.
+# Shared driver for scripts/{type,lint,format}-check-all and scripts/format-fix-all.
 #
 # Finds every project in the monorepo that has the relevant tooling and runs its check in
 # parallel, one background job per project. Output is only shown for failures; a clean run
@@ -8,10 +8,12 @@
 # Projects are discovered, not listed:
 #   - Node:   a package.json whose "scripts" has the check (type-check / lint-check / format-check).
 #   - Python: a pyproject.toml next to a .venv/ (mypy / ruff check / ruff format --check).
+# format-fix runs `npm run format` / `ruff format` instead, and skips submission/ snapshots,
+# which are generated copies of their source repos.
 # node_modules, .venv, dist, build, .git, sync_files (nested data repo) and the
 # new-project templates are never descended into.
 #
-# Usage (from the wrappers): run_check_all <kind>   where kind is type|lint|format
+# Usage (from the wrappers): run_check_all <kind>   where kind is type|lint|format|format-fix
 set -euo pipefail
 
 run_check_all() {
@@ -37,8 +39,13 @@ run_check_all() {
       label="format"
       py_cmd=".venv/bin/python -m ruff format --check ."
       ;;
+    format-fix)
+      npm_script="format"
+      label="format fix"
+      py_cmd=".venv/bin/python -m ruff format ."
+      ;;
     *)
-      echo "run_check_all: unknown kind '${kind}' (expected type|lint|format)" >&2
+      echo "run_check_all: unknown kind '${kind}' (expected type|lint|format|format-fix)" >&2
       return 2
       ;;
   esac
@@ -56,6 +63,7 @@ run_check_all() {
   # --- Node projects: package.json with the script defined -----------------------------------
   while IFS= read -r -d '' pj; do
     dir="$(dirname "${pj}")"
+    if skip_for_kind "${kind}" "${root}" "${dir}"; then continue; fi
     if grep -q "\"${npm_script}\"[[:space:]]*:" "${pj}"; then
       if [ ! -d "${dir}/node_modules" ] && [ ! -d "${root}/node_modules" ]; then
         echo "skip ${dir#"${root}/"}: no node_modules (run npm install)" >&2
@@ -70,6 +78,7 @@ run_check_all() {
   # --- Python projects: pyproject.toml with a venv next to it -------------------------------
   while IFS= read -r -d '' pj; do
     dir="$(dirname "${pj}")"
+    if skip_for_kind "${kind}" "${root}" "${dir}"; then continue; fi
     if [ ! -x "${dir}/.venv/bin/python" ]; then
       echo "skip ${dir#"${root}/"}: pyproject.toml without .venv" >&2
       continue
@@ -112,8 +121,16 @@ run_check_all() {
   done
 
   if [ "${failed}" -eq 0 ]; then
+    if [ "${kind}" = "format-fix" ]; then
+      echo "Formatted ${count} projects (see git status for changes)"
+      return 0
+    fi
     echo "All ${label} checks passed (${count} projects)"
     return 0
+  fi
+  if [ "${kind}" = "format-fix" ]; then
+    printf '\n%d of %d projects could not be formatted\n' "${failed}" "${count}"
+    return 1
   fi
   printf '\n%d of %d projects failed %s checks\n' "${failed}" "${count}" "${label}"
   return 1
@@ -126,6 +143,17 @@ find_projects() {
     \( -name node_modules -o -name .venv -o -name .git -o -name dist -o -name build \
     -o -name sync_files -o -name templates -o -name .mypy_cache -o -name .ruff_cache \) -prune \
     -o -type f -name "${file}" -print0 | sort -z
+}
+
+# True (and says so on stderr) when <dir> must not be touched by <kind>. format-fix writes
+# files, so it leaves the generated submission/ snapshots alone.
+skip_for_kind() {
+  local kind="$1" root="$2" dir="$3"
+  if [ "${kind}" = "format-fix" ] && [[ "${dir}" == */submission/* ]]; then
+    echo "skip ${dir#"${root}/"}: generated snapshot (change the source repo)" >&2
+    return 0
+  fi
+  return 1
 }
 
 # "." for the root itself, otherwise the path relative to the root.

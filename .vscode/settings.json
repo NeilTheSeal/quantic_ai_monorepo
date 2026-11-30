@@ -53,7 +53,7 @@
   "[markdown]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode",
     "files.trimTrailingWhitespace": false,
-    "editor.codeActionsOnSave": { "source.fixAll.markdownlint": "explicit" }
+    "editor.codeActionsOnSave": { "source.fixAll.markdownlint": "always" }
   },
 
   // --- TOML: Even Better TOML ---
@@ -69,5 +69,17 @@
       "envManager": "ms-python.python:venv",
       "packageManager": "ms-python.python:pip"
     }
+  ],
+  "markdownlint.configFile": "./.markdownlint-cli2.jsonc",
+  "markdownlint.appliesTo": "workspaceFiles",
+  "markdownlint.lintWorkspaceGlobs": [
+    "**/*.{md,mkd,mdwn,mdown,markdown,markdn,mdtxt,mdtext,workbook}",
+    "!**/*.code-search",
+    "!**/bower_components",
+    "!**/node_modules",
+    "!**/.git",
+    "!**/vendor",
+    "!**/dist",
+    "!**/.venv"
   ]
 }

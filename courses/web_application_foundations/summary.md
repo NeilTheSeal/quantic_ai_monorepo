@@ -12,7 +12,7 @@ Quantic describes the course as a guide to how "the key components of a web-base
 The course has six short lessons. All of them follow one running scenario: you are the new head of marketing at **DogsWithJobs.com** (DWJ), a social media start-up for "high-achieving pups and their employers." To work with the developers, you take a tour of the company's tech stack:
 
 | Lesson | Guide | Topic |
-|---|---|---|
+| --- | --- | --- |
 | 1.1 Web App Basics | (narrator) | Clients, servers, databases, static versus dynamic, front end versus back end |
 | 1.2 Front Ends and Native Apps | Ji-yoon, senior front-end engineer | UI/UX, HTML/CSS/JS, responsive design, browser-based versus native apps |
 | 1.3 Back Ends and APIs | Patel, senior back-end engineer | APIs, business logic, HTTP, API endpoints |
@@ -68,7 +68,7 @@ On DogsWithJobs, each dog's profile data would be stored in a database.
 **How the pieces work together** (Slide 6):
 
 | Action | What happens next | Common mistake (from feedback) |
-|---|---|---|
+| --- | --- | --- |
 | Pedro navigates to DogsWithJobs.com | The server sends the page content to the client | Thinking the content goes to "Pedro's server." Pedro's device is a **client**. |
 | Hideo changes his pet's profile to "board-certified emotional support Chihuahua" | The server updates Hideo's information in the database | Thinking the updated profile is stored on the client. "Clients request data; they don't store data." |
 | The server sends Fifi's saved profile picture | The client displays Fifi's face | Thinking the client downloads the picture to its hard drive. "The client simply displays the image in the web browser." |
@@ -96,7 +96,7 @@ Quantic notes that social media apps drove the shift to "Web 2.0," a mid-2000s m
 **Sorting DWJ content (Slide 9):**
 
 | Content | Classification | Reason |
-|---|---|---|
+| --- | --- | --- |
 | Marketing page advertising DWJ to the public | Static | It pulls in visitors and needs no dynamic content |
 | Feed of the top ten dog jobs in your zip code | Dynamic | It needs unique information about the user |
 | Contact page with team emails and bios | Static | It doesn't change based on user input |
@@ -126,7 +126,7 @@ Quantic calls them "two sides of the same coin. You can't have an app without bo
 **Front-end or back-end job? (Slide 13):**
 
 | Feature | Team | Quantic's reasoning |
-|---|---|---|
+| --- | --- | --- |
 | A "Biography" section showing breed, favorite snack, most-chewed toy | Front end | It displays information. *Storing* profile data is back-end work, but building the form and display is front-end work. |
 | Pulling all large breeds from the database and matching them with security-guard jobs | Back end | Requesting and manipulating data |
 | Checking whether *EagerBeagle99*'s login has the correct password | Back end | "That's user authentication! A definite back-end task." |
@@ -148,7 +148,7 @@ Why it's a read request, according to the feedback: the user isn't deleting an a
 > **Beyond the course: requests in practice.** The four request kinds are usually called **CRUD** (Create, Read, Update, Delete) and map onto HTTP methods, which Lesson 1.3 touches on:
 >
 > | CRUD | Quantic's wording | Typical HTTP method |
-> |---|---|---|
+> | --- | --- | --- |
 > | Create | add new data | `POST` |
 > | Read | get data | `GET` |
 > | Update | edit data | `PUT` (replace) or `PATCH` (partial) |
@@ -212,7 +212,7 @@ Quantic calls all three "programming languages" but notes "fierce debate" over H
 **Which language for which task (Slide 7):**
 
 | Task | Language | Feedback on mistakes |
-|---|---|---|
+| --- | --- | --- |
 | Show each dog's face and a short text bio | HTML | Content must exist in HTML before CSS can style it |
 | Show a friendly message when a new user clicks Like | JavaScript | HTML can't provide interactivity. "*Any* other interactive or dynamic content will be, too!" |
 | Size the welcome banner to 75% of screen width | CSS | CSS styles width, height, and other properties of HTML elements |
@@ -310,7 +310,7 @@ The course's example: visiting `instagram.com` in a mobile browser shows a promi
 **Native app trade-offs (Slide 16):**
 
 | Claim | Feature of native apps? | Quantic's explanation |
-|---|---|---|
+| --- | --- | --- |
 | Some can run without an internet connection | Yes | They don't need a browser, so they don't necessarily need a connection |
 | Cheaper to build because one codebase serves all devices | **No** | Native apps must be custom-built for each OS, so they tend to cost *more* than browser-based apps |
 | Run faster than browser apps | Yes | Running on the local OS lets them use the device's hardware more easily |
@@ -445,7 +445,7 @@ A common mistake from the feedback: `http://dogswithjobs.com/dogs/pugs` "looks m
 **What goes in a request and what goes in a response (Slide 15):**
 
 | Element | Belongs to | Notes |
-|---|---|---|
+| --- | --- | --- |
 | A description of what the client wants to do | Request | Create, read, update, or delete. "GET request" and "POST request" are just different HTTP request actions. |
 | The API endpoint for the requested data | Request | "Like an address on a letter, the client must specify *where* the data it's requesting lives." |
 | A status code saying whether the server succeeded | Response | `404: Not Found` is a status code. Other codes show success or other errors. |
@@ -600,7 +600,7 @@ SQL is pronounced "sequel" or "S-Q-L." It is relatively simple and easy to learn
 ### Relational databases: upsides and downsides
 
 | Statement | Up or down | Quantic's explanation |
-|---|---|---|
+| --- | --- | --- |
 | They support complex relationships between many tables | Upside | Data can be embedded in any number of tables, so complex structures are relatively easy to build |
 | They're a relatively simple way to keep data accurate and error-free | Upside | If one row is referenced in 100 tables, you change only the original row |
 | Chaotic, unstructured data is hard to retrieve | Downside | They need a lot of structure. You must know the shape of your data *before* designing tables, which "can feel inflexible" |
@@ -649,7 +649,7 @@ Beyond those two points there's a lot of variety. Quantic names four structures:
 **Relational or non-relational? (Slide 15):**
 
 | Trait | Type |
-|---|---|
+| --- | --- |
 | Spreads data across multiple servers as demand grows | Non-relational |
 | Stores a wide variety of data types in unstructured ways | Non-relational |
 | Connects tables using unique ID numbers | Relational |
@@ -661,7 +661,7 @@ Beyond those two points there's a lot of variety. Quantic names four structures:
 > **Beyond the course: the four NoSQL families.** The course popup text wasn't captured, so here is the standard picture.
 >
 > | Family | Data model | Typical use | Examples |
-> |---|---|---|---|
+> | --- | --- | --- | --- |
 > | Document | JSON-like documents, each with its own shape | User profiles, content, catalogs | MongoDB, Couchbase, Firestore |
 > | Key-value | A huge dictionary: key to opaque value | Caching, sessions, counters | Redis, DynamoDB |
 > | Wide-column | Rows with flexible, sparse column families, partitioned across nodes | Very high write volume, time series | Cassandra, HBase, Bigtable |
@@ -755,7 +755,7 @@ The **output** is the same page either way: the title "DogsWithJobs," a purple d
 > **Beyond the course: real examples and why frameworks matter.**
 >
 > | Category | Examples | What you get |
-> |---|---|---|
+> | --- | --- | --- |
 > | UI / CSS frameworks and component libraries | Bootstrap, Tailwind CSS, Material UI | Consistent, responsive styling and ready-made components |
 > | JavaScript (front-end) frameworks | React (strictly a library), Angular, Vue, Svelte | Components, state management, efficient re-rendering when data changes |
 > | Large ("batteries-included") back-end frameworks | Django (Python), Ruby on Rails, Spring (Java), Laravel (PHP) | Routing, ORM/database layer, authentication, admin, templating, security defaults |
@@ -814,7 +814,7 @@ Quantic also suggests checking your own email and phone number on **HaveIBeenPwn
 Rule of thumb: **places where data enters the system or travels between components are most vulnerable**. More internal parts are harder to attack.
 
 | DWJ component | Part of the attack surface? | Why |
-|---|---|---|
+| --- | --- | --- |
 | User login field on the front page | Yes | User input goes to the back end and database. Unimpeded malicious code can wreck the system. |
 | Employee HR app login (paystubs, benefits, PTO) | Yes | A compromised employee account is a way into the rest of the system and lets an attacker impersonate the employee |
 | DWJ data in transit during an API interaction | Yes | Unprotected data can be "sniffed" by eavesdroppers |
@@ -915,7 +915,7 @@ In the review, a disgruntled ex-employee's bot swarm is best stopped by **limiti
 Defense requires well-trained, vigilant employees. **What belongs in DWJ's training (Slide 18):**
 
 | Protocol | Include? | Named attack |
-|---|---|---|
+| --- | --- | --- |
 | "Feel free to use a flash drive left in the break room" | No | **Baiting**: leaving malicious hardware in plain sight |
 | Confirm a suspicious coworker email through another channel | Yes | **Phishing**: impersonating coworkers by email to request sensitive information |
 | Hold the door for a vending-machine repairman with full hands | No; politely ask for his key first | **Tailgating**: following someone into a secure area |

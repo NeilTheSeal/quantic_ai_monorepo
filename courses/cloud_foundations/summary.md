@@ -12,7 +12,7 @@ Quantic's stated learning outcomes:
 **How the course is organized.** There are eight short lessons. They follow one running story: Aisha, an engineer, is deploying **LessTravelled**, a route-planning app for avoiding major highways. She also works on **Windscreens**, a VR app for scenic drives from home. In the last lesson, **Moira**, the company's new CFO, asks about costs. The app is hosted by a fictional cloud service provider, **Shelley Systems**. The lessons build on each other:
 
 | Lesson | Topic | Core question |
-|---|---|---|
+| --- | --- | --- |
 | 1.1 | Server Operating Systems | Linux or Windows? |
 | 1.2 | Scaling | How do we handle more demand? |
 | 1.3 | Virtualization | How do we share one machine safely? |
@@ -79,7 +79,7 @@ Quantic contrasts familiar consumer operating systems with server operating syst
 **What makes server demands special** (Quantic's "this or that" exercise):
 
 | Observation | Special? | Why |
-|---|---|---|
+| --- | --- | --- |
 | Servers support hundreds or thousands of users at once | Yes | User devices rarely support more than one user. Large user pools increase the demand on the OS to manage competing access to system resources. |
 | Servers use memory and storage | **No** | Managing memory and giving apps access to storage are core OS tasks on every device. |
 | Servers usually have vast memory and storage | Yes | A high-end server might have as many as 36 disk/solid-state drives and 12 terabytes of memory. Server OSs are specially configured for such machines. |
@@ -155,7 +155,7 @@ The last consideration is compatibility.
 **Summary table (Quantic):**
 
 | Linux | Windows Server |
-|---|---|
+| --- | --- |
 | Open-source | Commercial product |
 | Free | Must be purchased |
 | Maintained by volunteers | Compatible with Microsoft tech |
@@ -209,7 +209,7 @@ It has limits:
 The first step is to define each **workload**: "each category of tasks that the back end executes." Basic workloads are **database, business logic, and web server**.
 
 | Task | Server workload? |
-|---|---|
+| --- | --- |
 | Showing a beautiful picture on the user's screen | No. A client does this. |
 | Receiving and responding to requests for the app's services | Yes. This is the **web server**. |
 | Finding and retrieving data from a large database (e.g., all of an account's transactions in a date range) | Yes. This is the **database**. |
@@ -286,7 +286,7 @@ Aisha's two apps, LessTravelled and Windscreens, each use only a small fraction 
 There are two **hurdles**: **system compatibility** and **system security**. (System efficiency is not one of them, according to the review.)
 
 | Scenario (assume one OS on the machine) | Problem? |
-|---|---|
+| --- | --- |
 | LessTravelled must run on Linux; Windscreens was built for Windows | **Yes.** Aisha could rewrite one, "but who has time for that?" |
 | LessTravelled peaks in the morning, Windscreens in the evening | **No.** Peaks rarely overlap, which actually works out well. |
 | Both run on Linux but each needs app-specific OS settings | **Yes.** They need differently configured OSs. |
@@ -369,7 +369,7 @@ These build directly on Lessons 1.2 and 1.3. VMs are what let a CSP add and remo
 ### Types of server capacity
 
 | Capacity | Meaning |
-|---|---|
+| --- | --- |
 | Processing | Performing calculations |
 | Storage | Holding data for later retrieval |
 | Networking | Moving data between computers |
@@ -408,7 +408,7 @@ Quantic's important convention: "Few web-app back ends are truly monolithic." A 
 The three program types:
 
 | Program | What it does |
-|---|---|
+| --- | --- |
 | Web server | Receives and responds to requests from front ends |
 | Business logic | Processes data and governs how it flows through the app |
 | Database | Stores data persistently in an organized way for later retrieval |
@@ -422,7 +422,7 @@ A monolith might pack all business logic into one program. A microservices back 
 **A simple way to tell them apart: the number and size of programs.**
 
 | | Number of programs | Size of programs |
-|---|---|---|
+| --- | --- | --- |
 | Monolithic | Fewer | Larger |
 | Microservices | More | Smaller |
 
@@ -432,7 +432,7 @@ A monolith might pack all business logic into one program. A microservices back 
 **Classifying LessTravelled's design options:**
 
 | Option | Approach | Quantic's reasoning |
-|---|---|---|
+| --- | --- | --- |
 | Separate programs for logging users in, optimizing routes for scenery, and scanning traffic cameras | Microservices | Splitting business logic into discrete programs goes against a single business-logic program. |
 | Route lengths, scenery ratings, and hotel prices combined in one database | Monolithic | "Any time you see the word 'combine' with respect to functions or data, you should be thinking monolithic." |
 | One program queries route lengths, a second queries scenery ratings, a third combines their output to suggest routes | Microservices | Combining data "is considered a microservice as long as the combining program is separate." Microservices often include components whose job is to get data from other components. |
@@ -477,7 +477,7 @@ Big web apps can involve **thousands of microservice instances**. Nobody starts 
 **Summary (Quantic):**
 
 | Benefits of monoliths | Benefits of microservices |
-|---|---|
+| --- | --- |
 | More efficient | Scale more efficiently |
 | Less complex to build and run | Allow flexible development and deployment |
 | | Less likely to crash if one component fails |
@@ -540,7 +540,7 @@ The lesson uses a sandbox image: a container is an isolated area where a program
 The lesson places the VM diagram (one OS per VM) next to the container diagram (one shared OS). It then compares nine microservices running in VMs, each needing its own full OS, with the same nine microservices running as containers on a server, with no per-unit OS. Containers are lighter.
 
 | | Virtual machines | Containers |
-|---|---|---|
+| --- | --- | --- |
 | Operating system | Each VM has its own OS | All containers on a machine share one OS |
 | Runs on | A physical machine | A physical *or* virtual machine |
 | Overhead | Each OS uses its own disk, memory, and CPU | Much less; no duplicated OS |
@@ -613,7 +613,7 @@ The practice questions for this lesson weren't captured. Its review prompts ask 
 Quantic's comparison grid:
 
 | Layer | IaaS | PaaS | FaaS | SaaS |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | Operating system | Customer | CSP | CSP | CSP |
 | Supporting software | Customer | CSP | CSP | CSP |
 | Program (application software) | Customer | Customer | Customer | CSP |
@@ -632,7 +632,7 @@ One lesson diagram shows a database's full stack, from bottom to top: **physical
 > Typical examples on the big three CSPs:
 >
 > | Model | AWS | Azure | Google Cloud |
-> |---|---|---|---|
+> | --- | --- | --- | --- |
 > | IaaS | EC2 | Virtual Machines | Compute Engine |
 > | PaaS | Elastic Beanstalk, RDS (managed DB) | App Service, Azure SQL Database | App Engine, Cloud SQL |
 > | FaaS | Lambda | Azure Functions | Cloud Run functions (formerly Cloud Functions) |
@@ -673,7 +673,7 @@ Moira, the new CFO, notes that part of what the company pays Shelley Systems goe
 **What adds to the TCO of hosting:**
 
 | Item | Adds to TCO? | Note |
-|---|---|---|
+| --- | --- | --- |
 | Servers, networking equipment, data storage devices | Yes | "The most obvious part of TCO—the initial outlay to purchase equipment." |
 | Physical space for the datacenter | Yes | Includes modifications such as raised flooring for cable runs. |
 | Software licenses for programs on the servers | Yes | |
@@ -696,7 +696,7 @@ Wrong answer: "lower IT wages in other countries." A company could get that savi
 ### Benefits not directly tied to cost
 
 | Statement | Benefit |
-|---|---|
+| --- | --- |
 | "We can spin up new capability nearly instantly…" | **Faster time to market**, which also allows a more experimental, Agile approach. (Wrong answer: "more time to execute all phases of the SDLC." It's the opposite.) |
 | "We don't have to hire skill sets that aren't central to our business model." | **Improved strategic focus**: "The more cohesive you can make your team, the better they'll perform." (Understanding customer requirements *is* central to the business, so it's the wrong answer.) |
 | "The CSP provides 24/7 response to hardware and network outages." | **Improved customer satisfaction**: less downtime, fewer lost or frustrated customers, and teams freed for work like improving features. (Not "fewer bugs." Bugs come from code errors, not outages.) |
@@ -730,7 +730,7 @@ Key insight: Moira assumed hosting servers were always CAPEX. "But hosting in th
 > **Beyond the course: worked TCO example (hypothetical figures).** Owning a small datacenter for three years:
 >
 > | Item | Type | 3-year cost |
-> |---|---|---|
+> | --- | --- | --- |
 > | Servers, storage, network gear | CAPEX | $120,000 |
 > | Server-room build-out (raised floor, cooling units) | CAPEX | $30,000 |
 > | Power and cooling ($2,000/month) | OPEX | $72,000 |
@@ -758,7 +758,7 @@ Ranking by CSP responsibility:
 > **Beyond the course: worked FaaS-versus-VM break-even (hypothetical prices).** A VM costs $72/month and can handle at most 3,000,000 requests/month. FaaS charges $0.00006 per request, which is 2.5 times the VM's cost per request at full use ($72 / 3,000,000 = $0.000024).
 >
 > | Monthly requests | VM utilization | VM cost | FaaS cost | Cheaper |
-> |---|---|---|---|---|
+> | --- | --- | --- | --- | --- |
 > | 300,000 | 10% | $72 | $18 | FaaS |
 > | 1,200,000 | 40% | $72 | $72 | Break-even |
 > | 2,400,000 | 80% | $72 | $144 | VM |

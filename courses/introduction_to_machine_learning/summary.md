@@ -9,7 +9,7 @@ This guide covers Quantic's *Introduction to Machine Learning*, the first course
 The course has two chapters:
 
 | Chapter | Lessons |
-|---|---|
+| --- | --- |
 | 1. Foundations | 1.1 Machine Learning Foundations, 1.2 Machine Learning Vocab, 1.3 Types of Machine Learning, 1.4 The Machine Learning Process |
 | 2. Hands-on linear regression | 2.1 Linear Regression and the Cost Function, 2.2 Gradient Descent, 2.3 To Jupyter...and Beyond!, 2.4 Coding Our First ML Model |
 
@@ -36,7 +36,7 @@ In a **conventional application**, the computer follows instructions **written b
 Example: to separate spam from legitimate email, you would hand-code rules that send an email to the spam folder when broken. Each rule that *seems* logical turns out to have problems:
 
 | Rule | Problem (Quantic's feedback) |
-|---|---|
+| --- | --- |
 | More than ten typos means spam | Your granny who has trouble spelling loses her messages. |
 | Sent by a machine means spam | Password-reset emails and many other legitimate emails are machine-sent. |
 | Mentions "hot singles in your area" means spam | A good signal, but you would need endless variations of the phrase. |
@@ -151,7 +151,7 @@ A cook wants to predict what each diner will order from their age and hometown, 
 To build the model you need data about **past diners** plus the desired results (the **dishes past diners chose**). The trained model can then **predict the probabilities of a new diner ordering each dish**. A model trained to predict dishes won't learn anything about tips.
 
 | Diner | Age | Hometown | Dish |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Mike | 9 | New York | Ice Cream |
 | Bella | 22 | Rome | Spaghetti |
 | Eze | 41 | Lagos | Jollof |
@@ -219,7 +219,7 @@ Supervised learning
 Practice examples:
 
 | Problem | Type |
-|---|---|
+| --- | --- |
 | AJ's homework model; every answer is A, B, C, or D | Multi-class classification |
 | Will a loan applicant default (given income, credit score, legal history)? | Binary classification (yes/no) |
 | How many ads will a small business buy next year? | Regression (a number) |
@@ -233,7 +233,7 @@ Practice examples:
 The bookcase data has **no label column**:
 
 | Book | # of images | # of pages |
-|---|---|---|
+| --- | --- | --- |
 | Infinite Jest | 12 | 437 |
 | Ulysses | 15 | 392 |
 | War & Peace | 20 | 402 |
@@ -258,7 +258,7 @@ Before running the unsupervised algorithm, you tell it **how many categories** t
 AJ teaches himself to get a snack:
 
 | State | Action | Outcome |
-|---|---|---|
+| --- | --- | --- |
 | Kitchen entrance | Walk to burner | 0 |
 | At the stove | Touch burner | -25 |
 | At the stove | Run backward | 0 |
@@ -274,7 +274,7 @@ RL is behind self-driving cars, superhuman chess AIs, AlphaGo's win over Lee Sed
 ### Quick classification of problems
 
 | Problem | Type |
-|---|---|
+| --- | --- |
 | Group books into themes and moods | Unsupervised (it would become supervised if we specified the themes) |
 | Cluster user-submitted photos by similarity | Unsupervised (no label to predict) |
 | Predict flower species from petal shape, color, pistil length (species given in data) | Supervised |
@@ -346,7 +346,7 @@ Exclude the machine's color and employees' birthdays. One reason to select featu
 **Clean the data.** Quantic's dataset:
 
 | ID | Avg. heat | Last serviced | Age | Broke before? | Will break <=6mo? |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | 0 | 92F | 14mo | -1y | N | N |
 | 1 | 99F | 4mo | 4y | *(blank)* | N |
 | 2 | 134F | 2mo | 36mo | N | Y |
@@ -398,7 +398,7 @@ Overfitting does *not* uncover hidden patterns that make a model more powerful. 
 > **Beyond the course:** The opposite failure is **underfitting**: the model is too simple to capture the real pattern, so it does poorly on training *and* test data. The usual diagnostic:
 >
 > | Training error | Test error | Diagnosis |
-> |---|---|---|
+> | --- | --- | --- |
 > | High | High | Underfitting (high bias) |
 > | Low | Much higher | Overfitting (high variance) |
 > | Low | Similar and low | Good fit |
@@ -452,7 +452,7 @@ ML is **iterative**: the whole workflow is expected to repeat, improving each ti
 ### The dataset: ML 101 Grade Predictor
 
 | minutes studied (x) | SmartCase grade (y) |
-|---|---|
+| --- | --- |
 | 10 | 57 |
 | 24 | 66 |
 | 37 | 79 |
@@ -513,7 +513,7 @@ The extra ½ is there to "make the math easier": it cancels the 2 that appears w
 Data: (1, 1), (3, 3), (5, 5). Model: $f(x) = wx$ (no $b$). Each candidate $w$ gives one cost, and plotting cost against $w$ traces a **U-shaped curve (parabola)**:
 
 | Model | $w$ | Cost (approx., from the course graphs) |
-|---|---|---|
+| --- | --- | --- |
 | $f(x) = 0x$ | 0 | about 5.5 |
 | $f(x) = 0.5x$ | 0.5 | about 1.5 |
 | $f(x) = 1x$ | 1 | **0** (the line passes through every point) |
@@ -620,7 +620,7 @@ $\theta_{new}$ is the updated parameter, $\theta_c$ the current parameter, $\alp
 > **Beyond the course:** Iterating the example on $C(w) = w^2 + 2$ with α = 0.1 shows *why* steps shrink automatically, even though α is fixed:
 >
 > | Step | $w$ | $C'(w) = 2w$ | Step taken $= -\alpha C'(w)$ |
-> |---|---|---|---|
+> | --- | --- | --- | --- |
 > | 0 | 1.000 | 2.000 | −0.200 |
 > | 1 | 0.800 | 1.600 | −0.160 |
 > | 2 | 0.640 | 1.280 | −0.128 |
@@ -698,7 +698,7 @@ The danger is getting stuck in a *local* minimum. The reverse is a trap answer o
 
 ---
 
-## Lesson 2.3: To Jupyter...and Beyond!
+## Lesson 2.3: To Jupyter...and Beyond
 
 **Goals:** get to know Jupyter notebooks through Google Colab; use the core ML libraries NumPy, Matplotlib, and scikit-learn.
 
@@ -1054,7 +1054,7 @@ Only the scikit-learn link below was confirmed with web search. The other resour
 
 **Libraries and tools**
 
-- scikit-learn `train_test_split` reference: https://scikit-learn.org/0.18/modules/generated/sklearn.model_selection.train_test_split.html. This is an older (0.18) version of the reference page, but it documents the function used in the course, including that it accepts lists, NumPy arrays, sparse matrices, or pandas DataFrames and returns the train/test splits in order. The current version is on the same site.
+- scikit-learn `train_test_split` reference: <https://scikit-learn.org/0.18/modules/generated/sklearn.model_selection.train_test_split.html>. This is an older (0.18) version of the reference page, but it documents the function used in the course, including that it accepts lists, NumPy arrays, sparse matrices, or pandas DataFrames and returns the train/test splits in order. The current version is on the same site.
 - *scikit-learn User Guide*, sections "Cross-validation: evaluating estimator performance" and "Imputation of missing values." The standard follow-ups to the course's train/test split and imputation.
 - *NumPy documentation* (`numpy.dot`, broadcasting) and the *Matplotlib Pyplot tutorial*. The official references for the array operations and plotting used in Lessons 2.3–2.4.
 
