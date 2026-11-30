@@ -75,8 +75,8 @@
       "branch": "main",
       "remotes": {
         "origin": {
-          "fetch": "https://github.com/NeilTheSeal/groq-local-proxy.git",
-          "push": "https://github.com/NeilTheSeal/groq-local-proxy.git"
+          "fetch": "git@github.com:NeilTheSeal/groq-local-proxy.git",
+          "push": "git@github.com:NeilTheSeal/groq-local-proxy.git"
         }
       },
       "auto-pull": true
@@ -87,8 +87,8 @@
       "branch": "main",
       "remotes": {
         "origin": {
-          "fetch": "https://github.com/NeilTheSeal/quantic-web-app-interface-design-frontend.git",
-          "push": "https://github.com/NeilTheSeal/quantic-web-app-interface-design-frontend.git"
+          "fetch": "git@github.com:NeilTheSeal/quantic-web-app-interface-design-frontend.git",
+          "push": "git@github.com:NeilTheSeal/quantic-web-app-interface-design-frontend.git"
         }
       },
       "auto-pull": true
@@ -99,8 +99,8 @@
       "branch": "main",
       "remotes": {
         "origin": {
-          "fetch": "https://github.com/NeilTheSeal/quantic-web-app-interface-design-backend.git",
-          "push": "https://github.com/NeilTheSeal/quantic-web-app-interface-design-backend.git"
+          "fetch": "git@github.com:NeilTheSeal/quantic-web-app-interface-design-backend.git",
+          "push": "git@github.com:NeilTheSeal/quantic-web-app-interface-design-backend.git"
         }
       },
       "auto-pull": true
