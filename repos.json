@@ -75,8 +75,8 @@
       "branch": "main",
       "remotes": {
         "origin": {
-          "fetch": "git@github.com:NeilTheSeal/groq-local-proxy.git",
-          "push": "git@github.com:NeilTheSeal/groq-local-proxy.git"
+          "fetch": "https://github.com/NeilTheSeal/groq-local-proxy.git",
+          "push": "https://github.com/NeilTheSeal/groq-local-proxy.git"
         }
       },
       "auto-pull": true
@@ -111,8 +111,8 @@
       "branch": "main",
       "remotes": {
         "origin": {
-          "fetch": "https://github.com/NeilTheSeal/quantic-web-app-interface-design.git",
-          "push": "https://github.com/NeilTheSeal/quantic-web-app-interface-design.git"
+          "fetch": "git@github.com:NeilTheSeal/quantic-web-app-interface-design.git",
+          "push": "git@github.com:NeilTheSeal/quantic-web-app-interface-design.git"
         }
       },
       "auto-pull": true
