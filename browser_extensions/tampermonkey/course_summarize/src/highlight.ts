@@ -24,7 +24,7 @@ const CSS_TEXT = `
 #${PANEL_ID} {
   position: fixed;
   right: 15px;
-  bottom: 100px;
+  bottom: 250px;
   z-index: 999998;
   max-width: 340px;
   max-height: 40vh;

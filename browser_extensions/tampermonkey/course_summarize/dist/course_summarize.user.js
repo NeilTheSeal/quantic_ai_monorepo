@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Quantic Course Capture
 // @namespace    http://tampermonkey.net
-// @version      0.2.3
+// @version      0.2.4
 // @description  Captures Quantic lesson content from the app's API and uploads it to the WebDAV sync server for later summarization.
 // @author       Neil Hendren
 // @updateURL    https://raw.githubusercontent.com/NeilTheSeal/quantic_ai_monorepo/refs/heads/main/browser_extensions/tampermonkey/course_summarize/dist/course_summarize.user.js
@@ -397,7 +397,7 @@
 #${PANEL_ID} {
   position: fixed;
   right: 15px;
-  bottom: 100px;
+  bottom: 250px;
   z-index: 999998;
   max-width: 340px;
   max-height: 40vh;
