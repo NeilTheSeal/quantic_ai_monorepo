@@ -72,7 +72,9 @@ def test_image_blanks_carry_their_image_description() -> None:
 
 
 def test_images_without_a_description_appear_by_label(make_course: Callable[..., Course]) -> None:
-    assert "[Image: shown (no description)]" in render_course(make_course(), {})
+    assert "[Image: shown (description of this image not available)]" in render_course(
+        make_course(), {}
+    )
 
 
 def test_image_jobs_cover_only_ungraded_lessons(make_course: Callable[..., Course]) -> None:

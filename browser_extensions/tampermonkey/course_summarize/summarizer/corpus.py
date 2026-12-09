@@ -102,7 +102,7 @@ def slide_text(frame: JsonObject) -> str:
 def _describe(image: ImageRef, captions: dict[str, str]) -> str:
     caption = captions.get(image.url)
     if caption is None:
-        return f"[Image: {image.label or 'untitled'} (no description)]"
+        return f"[Image: {image.label or 'untitled'} (description of this image not available)]"
     body = caption.strip()
     if body.lower().startswith("decorative"):
         return f"[Image: {body}]"

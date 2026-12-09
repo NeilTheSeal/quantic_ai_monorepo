@@ -168,9 +168,9 @@ def summarize_course(store: Store, slug: str, output_root: Path, services: Servi
             raise
         _put_json(store, working_path(slug, "image_captions.json"), captions)
         if failures:
-            # A summary without its code screenshots would be permanent; stop and let a
-            # re-run retry just the failed images.
-            raise SummaryError(f"{failures} images could not be described; run again to retry")
+            # Usually a format the API can't read (SVG), which a retry won't fix. Failures stay
+            # out of the cache, so the corpus marks them unavailable and a later run retries.
+            log.warning("  %d images could not be described; marking them unavailable", failures)
 
     corpus = render_course(course, captions)
     store.put(working_path(slug, "corpus.md"), corpus.encode(), MARKDOWN)

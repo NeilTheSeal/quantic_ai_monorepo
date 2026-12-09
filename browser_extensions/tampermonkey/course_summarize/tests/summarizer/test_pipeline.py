@@ -187,12 +187,11 @@ def test_descriptions_are_saved_even_when_describing_fails(tmp_path: Path) -> No
     assert recorder.summarized == []
 
 
-def test_failed_image_descriptions_stop_before_the_summary(tmp_path: Path) -> None:
+def test_failed_image_descriptions_do_not_stop_the_summary(tmp_path: Path) -> None:
     store = MemoryStore(captured())
     recorder = Recorder(describe_failures=1)
-    with pytest.raises(SummaryError, match="run again"):
-        summarize_course(store, SLUG, tmp_path, recorder.services())
-    assert recorder.summarized == []
+    summarize_course(store, SLUG, tmp_path, recorder.services())
+    assert len(recorder.summarized) == 1
     assert f"courses/{SLUG}/working/image_captions.json" in store.puts
 
 
